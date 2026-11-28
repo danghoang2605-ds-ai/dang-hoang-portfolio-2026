@@ -101,7 +101,7 @@
 
     // soundings: italic depths in metres, sampled from the field
     g.fillStyle = col.soft;
-    g.font = 'italic 12px "Source Serif 4", Georgia, serif';
+    g.font = 'italic 13px "Noto Serif Display", Georgia, serif';
     g.textAlign = 'center';
     const S = rng(7);
     const cell = portrait ? 56 : 64;

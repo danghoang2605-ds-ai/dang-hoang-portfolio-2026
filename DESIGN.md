@@ -20,8 +20,20 @@ The site is a nautical chart drawn by Hải Đăng ("lighthouse"). Work is chart
 | `--red` / `--green` | #c0242e / #17703f | #ef6a70 / #5cc98a | buoys, status, errors |
 
 ## Type
-- **Archivo** (width axis): expanded caps (`font-stretch:125%`, tracked) for area names, section titles and the cartouche name; normal width for UI.
-- **Source Serif 4**: body text; italic for soundings, numbers, dates and "water" notes.
+- **Noto Serif Display** (width axis): headings at 87.5% width, the name in the cartouche at 62.5% width, italics for numbers, dates and captions.
+- **Be Vietnam Pro**: body and UI. Designed by a Vietnamese foundry, so the diacritics in the Vietnamese version are first-class.
+
+## Scenes (one per section, a voyage from day to night)
+| Section | Scene | Sky | Type on it |
+|---|---|---|---|
+| Soundings | Open water: swell, a far sail, gulls | pale sea mist to shallow blue | ink |
+| Charted work | Storm coast, Hurricane Helene: rain canvas, lightning, fallen trunks | slate to near-black | light |
+| Track | The crossing Hà Nội to Athens: dawn sun, dotted route with a ship | dusk-blue into peach | ink |
+| About | Harbour at dusk: town lights, lighthouse with sweeping beam | peach to plum | panel |
+| Legend | Below the surface: soil, sand, gravel, aquifer with bubbles, clay, two wells | plum into the ground | panel |
+| Message in a bottle | Night beach: twinkling stars, shooting star, crescent moon, bottle | night blue | light |
+
+Sky elements are pinned to the top of a section and ground to the bottom (two SVG windows onto one 1440x900 space), so tall sections never stretch a scene. Canvases and loops only run while their section is on screen; everything stops under reduced motion. Night theme dims every scene and turns all type light.
 
 ## Components
 - **Neatline frame**: 1px ink border + 4px inner gap + inner 1px line (`box-shadow: inset 0 0 0 4px <ground>, inset 0 0 0 5px var(--ink)`). Used on insets (projects), cartouche, keeper panel, dialogs, form, demos.
@@ -30,7 +42,7 @@ The site is a nautical chart drawn by Hải Đăng ("lighthouse"). Work is chart
 - **Track**: magenta vessel track drawn on scroll through diamond position marks.
 - **Light list**: awards as a numbered table.
 - **Legend**: skills as chart-symbol keys (ring = unused, filled magenta = selected).
-- **Buoys**: red can buoys, bobbing; lit = gold glow. 5 hidden + 1 earned by contact.
+- **Buoys**: red can buoys, bobbing; lit = gold glow. Five hidden; all five open the keeper's chest (fireworks, postcard, Harbour run game). Sending a message unlocks the letter in the chest.
 - **Keeper**: docked lighthouse button (blinking eyes, sweeping beams) + neatline panel.
 
 ## Motion

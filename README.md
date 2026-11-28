@@ -10,7 +10,8 @@ The site is drawn as a coastal nautical chart (Dang's Vietnamese name, Hải Đ�
 
 - **Chart hero**: depth contours generated from a seeded noise field (d3-contour, bundled in `assets/vendor/`), soundings, a compass rose, a light flashing its real characteristic (Fl W 4s), a beam that follows the pointer, and a live lat/long readout centred on Athens, GA.
 - **The keeper**: a lighthouse companion docked in the corner. It comments on the section you're in, gives a tour, gives hints, and tracks the buoy hunt.
-- **Buoy hunt**: five buoys hidden in sections plus one lit by getting in touch (sending a message or copying the email). All six light up the coast and unlock a thank-you note.
+- **Scenes**: every section is a place on the voyage (open water, Helene storm coast, the Hà Nội to Athens crossing, harbour at dusk, an aquifer underground, a night beach).
+- **Buoy hunt and chest**: five hidden buoys. Lighting all five fires flares and opens the keeper's chest: a postcard with your name (PNG download), the Harbour run mini game, and a letter that unlocks once you send a message.
 - **Sections in chart language**: Soundings (numbers), Charted work (project insets), Track (experience, drawn as you scroll), Light list (awards), Legend (skills), Message in a bottle (contact).
 - **English / Tiếng Việt** (`?lang=vi`), **presentation mode** (`P`), **search** (`/` or `Ctrl/⌘ K`), case studies with demos, project dialogs with shareable links like `#p/orion`.
 
@@ -29,4 +30,4 @@ python3 -m http.server 8765 &
 node tests/site.test.js   # needs Playwright
 ```
 
-The suite (101 checks) covers dead links, broken images, junk text like `undefined`, both languages, the chart, the keeper and buoy hunt, every case page and demo, presentation mode, the form (with the network mocked, so tests never send email), keyboard use, and the phone layout.
+The suite (110 checks) covers dead links, broken images, junk text like `undefined`, both languages, the chart, the keeper and buoy hunt, every case page and demo, presentation mode, the form (with the network mocked, so tests never send email), keyboard use, and the phone layout.

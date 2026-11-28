@@ -1,18 +1,19 @@
 /* The lighthouse keeper: a docked guide that follows the visitor, plus the buoy hunt.
-   Buoys 1-5 are hidden in sections; buoy 6 is lit by making contact (sending a message
-   or copying the email). Progress is a per-browser convenience in localStorage. */
+   Five buoys are hidden in the sections; lighting all five opens the chest (treasure.js).
+   Sending a message unlocks the letter inside it. Progress lives in localStorage. */
 (function () {
   'use strict';
   const C = window.Core;
   if (!C) return;
   const { $, $$, t, store, REDUCE } = C;
-  const TOTAL = 6;
+  const TOTAL = 5;
   const btn = $('#keeperBtn'), panel = $('#keeperPanel'), say = $('#keeperSay');
   const row = $('#buoyRow'), countEl = $('#buoyCount'), badge = $('#keeperBadge'), actions = $('#keeperActions');
   if (!btn || !panel) return;
 
   let lit = new Set();
   try { (JSON.parse(store.get('buoys') || '[]') || []).forEach((n) => { if (n >= 1 && n <= TOTAL) lit.add(+n); }); } catch (e) { lit = new Set(); }
+  /* the chest on the chart: visible once everything is lit */
   const save = () => store.set('buoys', JSON.stringify([...lit]));
 
   /* ---------- speech ---------- */
@@ -47,7 +48,7 @@
     if (lit.has(n)) return false;
     lit.add(n); save(); render();
     if (lit.size === TOTAL) { reward(); return true; }
-    speak(n === 6 ? 'keeper.contactLit' : 'keeper.lit', { n: lit.size, t: TOTAL }, true);
+    speak('keeper.lit', { n: lit.size, t: TOTAL }, true);
     C.toast(t('keeper.toast', { n: lit.size, t: TOTAL }));
     return true;
   }
@@ -56,6 +57,7 @@
     C.toast(t('keeper.rewardToast'));
     if (window.ChartHero) window.ChartHero.light();
     openPanel();
+    if (window.Treasure) { window.Treasure.fireworks(7000); setTimeout(() => window.Treasure.open('gPost'), REDUCE ? 0 : 2600); }
   }
   $$('.buoy[data-buoy]').forEach((b) => {
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sym-buoy"/></svg>';
@@ -65,9 +67,8 @@
     });
   });
 
-  /* contact lights buoy 6 */
-  document.addEventListener('portfolio:contact', () => earn(6));
-  $$('[data-copy-email]').forEach((b) => b.addEventListener('click', () => earn(6)));
+  /* a message in a bottle earns a letter back */
+  document.addEventListener('portfolio:contact', () => { speak(lit.size === TOTAL ? 'keeper.letterReady' : 'keeper.letterWaiting', null, true); });
 
   /* ---------- panel ---------- */
   function openPanel() {
@@ -96,7 +97,7 @@
   }
   function hint() {
     const next = $$('.buoy[data-buoy]').find((b) => !lit.has(+b.dataset.buoy));
-    if (!next) { speak(lit.has(6) ? 'keeper.reward' : 'keeper.hintContact'); if (!lit.has(6)) document.getElementById('contact').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' }); return; }
+    if (!next) { speak('keeper.reward'); return; }
     next.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
     next.classList.remove('hint'); void next.offsetWidth; next.classList.add('hint');
     speak('keeper.hint');
@@ -107,13 +108,14 @@
       '<button class="btn sm primary" type="button" data-k="tour">' + C.esc(t(stop < 0 ? 'keeper.tour' : 'keeper.next')) + '</button>' +
       '<button class="btn sm" type="button" data-k="hint">' + C.esc(t('keeper.hintBtn')) + '</button>' +
       '<button class="btn sm" type="button" data-k="search">' + C.esc(t('nav.search')) + '</button>' +
-      (done ? '<a class="btn sm" href="mailto:' + C.esc(window.SITE.person.email) + '?subject=' + encodeURIComponent(t('keeper.mailSubject')) + '">' + C.esc(t('keeper.mailBtn')) + '</a>' : '');
+      (done ? '<button class="btn sm gold" type="button" data-k="chest">' + C.esc(t('keeper.chest')) + '</button>' : '');
   }
   actions.addEventListener('click', (e) => {
     const b = e.target.closest('[data-k]'); if (!b) return;
     if (b.dataset.k === 'tour') tour();
     if (b.dataset.k === 'hint') hint();
     if (b.dataset.k === 'search') { closePanel(); document.getElementById('openPalette').click(); }
+    if (b.dataset.k === 'chest' && window.Treasure) window.Treasure.open();
   });
 
   /* section-aware remarks while the panel is open */

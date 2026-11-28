@@ -22,8 +22,8 @@ document.documentElement.dataset.theme=t;})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261128c">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,400..800;1,62.5..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261128d">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -93,7 +93,9 @@ document.documentElement.dataset.theme=t;})();
 </section>
 
 <!-- ===== soundings ===== -->
-<section class="numbers slide" id="numbers" aria-labelledby="numbersTitle">
+<section class="numbers slide has-scene" id="numbers" aria-labelledby="numbersTitle">
+  <div class="scene" data-scene="water" aria-hidden="true"></div>
+  <p class="plate" aria-hidden="true" data-i18n="plate.water"></p>
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sec" id="numbersTitle" data-i18n="num.title">Soundings</h2>
@@ -104,7 +106,9 @@ document.documentElement.dataset.theme=t;})();
 </section>
 
 <!-- ===== work ===== -->
-<section id="work" class="slide" aria-labelledby="workTitle">
+<section id="work" class="slide has-scene on-dark" aria-labelledby="workTitle">
+  <div class="scene" data-scene="storm" aria-hidden="true"></div>
+  <p class="plate" aria-hidden="true" data-i18n="plate.storm"></p>
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sec" id="workTitle" data-i18n="work.title">Charted work</h2>
@@ -118,7 +122,9 @@ document.documentElement.dataset.theme=t;})();
 </section>
 
 <!-- ===== experience ===== -->
-<section id="experience" class="slide" aria-labelledby="expTitle">
+<section id="experience" class="slide has-scene" aria-labelledby="expTitle">
+  <div class="scene" data-scene="dawn" aria-hidden="true"></div>
+  <p class="plate" aria-hidden="true" data-i18n="plate.dawn"></p>
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sec" id="expTitle" data-i18n="exp.title">Track</h2>
@@ -137,8 +143,10 @@ document.documentElement.dataset.theme=t;})();
 </section>
 
 <!-- ===== about ===== -->
-<section id="about" class="slide" aria-labelledby="aboutTitle">
-  <div class="wrap about-grid">
+<section id="about" class="slide has-scene" aria-labelledby="aboutTitle">
+  <div class="scene" data-scene="dusk" aria-hidden="true"></div>
+  <p class="plate" aria-hidden="true" data-i18n="plate.dusk"></p>
+  <div class="wrap"><div class="panel about-grid">
     <div class="about-side">
       <figure class="portrait">
         <img class="headshot" src="assets/img/headshot.webp" alt="Dang Hoang" width="640" height="640" decoding="async">
@@ -167,11 +175,14 @@ document.documentElement.dataset.theme=t;})();
       <button class="buoy inline" type="button" data-buoy="4" data-i18n-attr="aria-label:buoy.aria"></button>
     </div>
   </div>
+</div>
 </section>
 
 <!-- ===== skills legend ===== -->
-<section id="skills" class="slide" aria-labelledby="skillsTitle">
-  <div class="wrap">
+<section id="skills" class="slide has-scene" aria-labelledby="skillsTitle">
+  <div class="scene" data-scene="ground" aria-hidden="true"></div>
+  <p class="plate" aria-hidden="true" data-i18n="plate.ground"></p>
+  <div class="wrap"><div class="panel">
     <div class="sec-head">
       <h2 class="sec" id="skillsTitle" data-i18n="skills.title">Legend</h2>
       <p class="sec-note" data-i18n="skills.note">Pick a tool to see where I used it.</p>
@@ -182,10 +193,13 @@ document.documentElement.dataset.theme=t;})();
     </div>
     <button class="buoy inline right" type="button" data-buoy="5" data-i18n-attr="aria-label:buoy.aria"></button>
   </div>
+</div>
 </section>
 
 <!-- ===== contact ===== -->
-<section id="contact" class="slide" aria-labelledby="contactTitle">
+<section id="contact" class="slide has-scene on-dark" aria-labelledby="contactTitle">
+  <div class="scene" data-scene="night" aria-hidden="true"></div>
+  <p class="plate" aria-hidden="true" data-i18n="plate.night"></p>
   <div class="wrap contact-grid">
     <div>
       <h2 class="sec" id="contactTitle" data-i18n="contact.title">Message in a bottle</h2>
@@ -304,6 +318,44 @@ document.documentElement.dataset.theme=t;})();
   </div>
 </dialog>
 
+<!-- the chest (reward) -->
+<dialog class="sheet chest" id="treasure" aria-labelledby="chestTitle">
+  <div class="sheet-in">
+    <div class="sheet-bar">
+      <h2 class="chest-title" id="chestTitle" data-i18n="gift.title">The keeper's chest</h2>
+      <button class="tool sq" type="button" id="treasureClose" data-i18n-attr="aria-label:pd.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="chest-in">
+      <p class="chest-lead" data-i18n="gift.lead"></p>
+      <div class="chest-tabs" role="tablist" data-i18n-attr="aria-label:gift.title">
+        <button type="button" role="tab" id="tPost" aria-controls="gPost" aria-selected="true" data-i18n="gift.tPost">Postcard</button>
+        <button type="button" role="tab" id="tGame" aria-controls="gGame" aria-selected="false" tabindex="-1" data-i18n="gift.tGame">Harbour run</button>
+        <button type="button" role="tab" id="tLetter" aria-controls="gLetter" aria-selected="false" tabindex="-1" data-i18n="gift.tLetter">Letter</button>
+        <button type="button" role="tab" id="tLights" aria-controls="gLights" aria-selected="false" tabindex="-1" data-i18n="gift.tLights">Lights</button>
+      </div>
+      <div class="chest-panel" id="gPost" role="tabpanel" aria-labelledby="tPost">
+        <canvas id="postcard" width="1500" height="1000" class="postcard" role="img" data-i18n-attr="aria-label:gift.cardAria"></canvas>
+        <div class="post-row">
+          <label class="label" for="gName" data-i18n="gift.nameLbl">Your name on the card</label>
+          <input id="gName" type="text" maxlength="40" autocomplete="name">
+          <button class="btn primary" type="button" id="gDownload" data-i18n="gift.download">Download postcard</button>
+        </div>
+      </div>
+      <div class="chest-panel" id="gGame" role="tabpanel" aria-labelledby="tGame" hidden>
+        <canvas id="harbour" class="harbour" width="640" height="420" role="img" data-i18n-attr="aria-label:game.aria"></canvas>
+        <p class="game-help" data-i18n="game.help"></p>
+      </div>
+      <div class="chest-panel letter" id="gLetter" role="tabpanel" aria-labelledby="tLetter" hidden>
+        <div id="letterBody"></div>
+      </div>
+      <div class="chest-panel" id="gLights" role="tabpanel" aria-labelledby="tLights" hidden>
+        <p data-i18n="gift.lightsLead"></p>
+        <button class="btn primary" type="button" id="gReplay" data-i18n="gift.replay">Light the sky again</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- shared symbols -->
@@ -318,13 +370,15 @@ document.documentElement.dataset.theme=t;})();
   </symbol>
 </svg>
 
-<script src="assets/vendor/d3-array.min.js?v=20261128c"></script>
-<script src="assets/vendor/d3-contour.min.js?v=20261128c"></script>
-<script src="assets/js/data.js?v=20261128c"></script>
-<script src="assets/js/i18n.js?v=20261128c"></script>
-<script src="assets/js/core.js?v=20261128c"></script>
-<script src="assets/js/chart.js?v=20261128c"></script>
-<script src="assets/js/app.js?v=20261128c"></script>
-<script src="assets/js/keeper.js?v=20261128c"></script>
+<script src="assets/vendor/d3-array.min.js?v=20261128d"></script>
+<script src="assets/vendor/d3-contour.min.js?v=20261128d"></script>
+<script src="assets/js/data.js?v=20261128d"></script>
+<script src="assets/js/i18n.js?v=20261128d"></script>
+<script src="assets/js/core.js?v=20261128d"></script>
+<script src="assets/js/chart.js?v=20261128d"></script>
+<script src="assets/js/app.js?v=20261128d"></script>
+<script src="assets/js/scenes.js?v=20261128d"></script>
+<script src="assets/js/treasure.js?v=20261128d"></script>
+<script src="assets/js/keeper.js?v=20261128d"></script>
 </body>
 </html>

@@ -384,3 +384,49 @@ Object.assign(window.I18N.ui.vi, {
   'keeper.s.skills': 'Phần chú giải giải thích các ký hiệu. Chọn một công cụ, mọi nơi đã dùng nó sẽ sáng lên.',
   'keeper.s.contact': 'Thư trong chai. Gửi một lời nhắn, hoặc copy email, sẽ thắp chiếc phao cuối cùng.'
 });
+
+/* Scenes, chest and game */
+Object.assign(window.I18N.ui.en, {
+  'plate.water': 'Plate I · Open water', 'plate.storm': 'Plate II · Storm coast, Hurricane Helene', 'plate.dawn': 'Plate III · The crossing, Hà Nội to Athens',
+  'plate.dusk': 'Plate IV · Harbour at dusk', 'plate.ground': 'Plate V · Below the surface: an aquifer and two wells', 'plate.night': 'Plate VI · Night beach',
+  'keeper.hello': "Hello. I keep this light. Five buoys are hidden around Dang's chart. Light all five and my chest opens. Want the tour?",
+  'keeper.reward': "All five buoys are lit and the coast is shining. The chest is open: a postcard with your name, a little boat game, and the lights. Write to Dang and a letter will be waiting in there too.",
+  'keeper.rewardToast': 'All five buoys lit. The chest is open.',
+  'keeper.chest': 'Open the chest', 'keeper.letterWaiting': 'Your bottle is on its way. A letter is waiting in my chest; light all five buoys to open it.',
+  'keeper.letterReady': 'Your bottle arrived. There is a letter for you in the chest.',
+  'keeper.hint': "There's an unlit buoy right here. Look for the small red marker.",
+  'keeper.s.contact': 'Message in a bottle. Send one and a letter comes back, waiting in my chest.',
+  'gift.title': "The keeper's chest", 'gift.lead': 'You lit every buoy. Take what you like.',
+  'gift.tPost': 'Postcard', 'gift.tGame': 'Harbour run', 'gift.tLetter': 'Letter', 'gift.tLights': 'Lights',
+  'gift.nameLbl': 'Your name on the card', 'gift.download': 'Download postcard', 'gift.cardAria': 'Postcard preview',
+  'gift.cardTitle': 'Greetings from the lighthouse', 'gift.cardBody': '{name} explored the whole chart and lit all five buoys. Thank you for sailing this far.',
+  'gift.cardAnon': 'A fellow sailor', 'gift.dlFail': 'Download failed. Try right-click, Save image.',
+  'gift.letterLocked': 'This letter opens after you send Dang a message in a bottle.', 'gift.letterGo': 'Write a message',
+  'gift.letter': "Thank you for writing. I read every message that comes through this site myself.\n\nI drew this chart because my name, Hải Đăng, means lighthouse, and most of my work is about seeing something early: a nodule on an X-ray, a forest flattened by a storm, a well nobody has tested yet.\n\nWhether you wrote about an internship, a research idea or just to say hello, I will reply from danghai.hoang.work@gmail.com, usually within two days. Thank you for sailing all the way here.",
+  'gift.lightsLead': 'Fire the flares one more time over the chart.', 'gift.replay': 'Light the sky again',
+  'game.aria': 'Harbour run game', 'game.help': 'Steer with ← → or drag. Collect buoys, avoid rocks, reach the harbour. Space or tap to start.',
+  'game.ready': 'Harbour run', 'game.how': 'Space or tap to start', 'game.won': 'Safe in harbour!', 'game.lost': 'Ran aground',
+  'game.score': 'Buoys collected: {l} · best {b} · tap to sail again', 'game.hud': 'Harbour {p}% · buoys {l} · hull {h}'
+});
+Object.assign(window.I18N.ui.vi, {
+  'plate.water': 'Tranh I · Biển khơi', 'plate.storm': 'Tranh II · Bờ biển sau bão Helene', 'plate.dawn': 'Tranh III · Hải trình Hà Nội đến Athens',
+  'plate.dusk': 'Tranh IV · Bến cảng lúc hoàng hôn', 'plate.ground': 'Tranh V · Dưới mặt đất: tầng nước ngầm và hai giếng', 'plate.night': 'Tranh VI · Bãi biển đêm',
+  'keeper.hello': 'Chào bạn, mình là người gác ngọn đèn này. Có năm chiếc phao giấu quanh hải đồ của Đăng. Thắp đủ năm chiếc thì rương của mình sẽ mở. Đi tham quan một vòng nhé?',
+  'keeper.reward': 'Cả năm phao đã sáng, cả bờ biển rực lên rồi. Rương đã mở: bưu thiếp có tên bạn, trò chơi lái thuyền nhỏ, và pháo sáng. Viết thư cho Đăng thì trong rương còn có một lá thư hồi âm.',
+  'keeper.rewardToast': 'Đủ năm phao. Rương đã mở.',
+  'keeper.chest': 'Mở rương', 'keeper.letterWaiting': 'Chai thư của bạn đang trôi đi. Có một lá thư chờ trong rương; thắp đủ năm phao để mở nhé.',
+  'keeper.letterReady': 'Chai thư đã tới. Trong rương có thư hồi âm cho bạn.',
+  'keeper.hint': 'Có một phao chưa sáng ngay đây. Tìm chiếc phao nhỏ màu đỏ nhé.',
+  'keeper.s.contact': 'Thư trong chai. Gửi một lời nhắn, sẽ có thư hồi âm chờ bạn trong rương.',
+  'gift.title': 'Rương của người gác đèn', 'gift.lead': 'Bạn đã thắp hết các phao. Quà là của bạn.',
+  'gift.tPost': 'Bưu thiếp', 'gift.tGame': 'Về cảng', 'gift.tLetter': 'Lá thư', 'gift.tLights': 'Pháo sáng',
+  'gift.nameLbl': 'Tên bạn trên bưu thiếp', 'gift.download': 'Tải bưu thiếp', 'gift.cardAria': 'Xem trước bưu thiếp',
+  'gift.cardTitle': 'Lời chào từ ngọn hải đăng', 'gift.cardBody': '{name} đã khám phá cả tấm hải đồ và thắp đủ năm chiếc phao. Cảm ơn bạn đã đi cùng tới tận đây.',
+  'gift.cardAnon': 'Một người bạn đi biển', 'gift.dlFail': 'Tải không được. Bạn bấm chuột phải và chọn Lưu ảnh nhé.',
+  'gift.letterLocked': 'Lá thư này mở sau khi bạn gửi cho Đăng một lời nhắn trong chai.', 'gift.letterGo': 'Viết lời nhắn',
+  'gift.letter': 'Cảm ơn bạn đã viết cho mình. Mọi lời nhắn gửi qua trang này mình đều tự đọc.\n\nMình vẽ tấm hải đồ này vì tên mình, Hải Đăng, nghĩa là ngọn hải đăng, và phần lớn công việc của mình là nhìn ra điều gì đó sớm: một nốt mờ trên phim X-quang, một cánh rừng bị bão quật đổ, một cái giếng chưa ai xét nghiệm.\n\nDù bạn viết về thực tập, một ý tưởng nghiên cứu hay chỉ để chào, mình sẽ trả lời từ danghai.hoang.work@gmail.com, thường trong hai ngày. Cảm ơn bạn đã đi cùng tới tận đây.',
+  'gift.lightsLead': 'Bắn pháo sáng thêm một lần nữa trên hải đồ.', 'gift.replay': 'Thắp sáng bầu trời lần nữa',
+  'game.aria': 'Trò chơi về cảng', 'game.help': 'Lái bằng ← → hoặc kéo. Nhặt phao, tránh đá ngầm, về tới cảng. Bấm Space hoặc chạm để bắt đầu.',
+  'game.ready': 'Về cảng', 'game.how': 'Bấm Space hoặc chạm để bắt đầu', 'game.won': 'Đã về cảng an toàn!', 'game.lost': 'Mắc cạn rồi',
+  'game.score': 'Phao nhặt được: {l} · kỷ lục {b} · chạm để chơi lại', 'game.hud': 'Tới cảng {p}% · phao {l} · thân tàu {h}'
+});
