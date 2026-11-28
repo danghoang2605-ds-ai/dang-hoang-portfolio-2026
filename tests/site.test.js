@@ -57,6 +57,7 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   ok(!(await p.textContent('#pdTitle')).includes('Orion'), 'ArrowRight goes to next project');
   await p.keyboard.press('Escape');
   ok(!(await p.evaluate(() => document.getElementById('projDialog').open)), 'Escape closes dialog');
+  await p.waitForFunction(() => !location.hash.startsWith('#p/') && document.body.style.overflow === '', null, { timeout: 3000 }).catch(() => {});
   ok(!p.url().includes('#p/'), 'hash cleared on close');
   ok(await p.evaluate(() => document.activeElement.closest('.proj')?.dataset.id === 'orion'), 'focus returns to the card');
   ok(await p.evaluate(() => document.body.style.overflow === ''), 'page scroll unlocked after close');
