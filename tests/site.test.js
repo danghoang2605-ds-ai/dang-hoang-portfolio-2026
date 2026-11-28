@@ -237,6 +237,14 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   await k.reload({ waitUntil: 'networkidle' });
   ok((await k.textContent('#keeperBadge')) === '1/5', 'buoy progress survives reload');
   ok(await k.evaluate(() => window.Scenes && window.Scenes.count === 6), 'six section scenes are built');
+  ok(await k.evaluate(() => !!window.Smooth && document.documentElement.classList.contains('lenis')), 'inertial scrolling is active on desktop');
+  await k.evaluate(() => document.getElementById('numbers').scrollIntoView());
+  await k.waitForFunction(() => [...document.querySelectorAll('#numbers .soundings > li')].every((li) => getComputedStyle(li).opacity === '1') && [...document.querySelectorAll('.num-btn .n')].map((n) => n.textContent).join('|') === window.SITE.numbers.map((x) => x.n).join('|'), null, { timeout: 5000 }).catch(() => {});
+  ok(await k.evaluate(() => [...document.querySelectorAll('.num-btn .n')].map((n) => n.textContent).join('|') === window.SITE.numbers.map((x) => x.n).join('|')), 'soundings count up and land on the exact values');
+  ok(await k.evaluate(() => [...document.querySelectorAll('#numbers .soundings > li')].every((li) => getComputedStyle(li).opacity === '1')), 'revealed content ends fully visible');
+  await k.evaluate(() => document.getElementById('experience').scrollIntoView());
+  await k.waitForFunction(() => { const p = document.querySelector('.nav-pill'), a = document.querySelector('.nav-links a.active'); return !!(p && a) && Math.abs(p.getBoundingClientRect().left - a.getBoundingClientRect().left) < 3; }, null, { timeout: 4000 }).catch(() => {});
+  ok(await k.evaluate(() => { const p = document.querySelector('.nav-pill'), a = document.querySelector('.nav-links a.active'); return !!(p && a) && Math.abs(p.getBoundingClientRect().left - a.getBoundingClientRect().left) < 3; }), 'nav indicator glides to the active section');
   ok(await k.evaluate(() => [...document.querySelectorAll('.scene')].every((s) => s.querySelector('svg'))), 'every scene has its illustration');
   await k.click('#keeperBtn');
   await k.click('#keeperActions [data-k="hint"]');

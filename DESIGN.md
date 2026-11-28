@@ -47,3 +47,12 @@ Sky elements are pinned to the top of a section and ground to the bottom (two SV
 
 ## Motion
 One authored moment: the chart "develops" (blur to sharp), the area name letters in, the cartouche is plotted. Then only living-chart motion: the light flashes its characteristic, the beam follows the pointer, the track draws on scroll, buoys bob. Everything is off under `prefers-reduced-motion`.
+
+## Material and motion (v4)
+- **Paper, not frames**: cards, panels, dialogs and the keeper are rounded paper (`--radius: 22px`) with one hairline (`--hair`) and a three-layer soft shadow (`--soft`, `--soft-hi` on hover). The old double neatline frames are gone.
+- **Glass where things float**: the nav, the title block on the chart, the sounding tiles and segmented controls use `backdrop-filter` blur. `prefers-reduced-transparency` makes them solid.
+- **Pills that answer the press**: buttons, chips, tags and tabs are pills; they lift on hover and scale to 0.97 on press.
+- **Inertial scroll**: Lenis (bundled in `assets/vendor/`, MIT) on desktop pointers; touch keeps native momentum. `motion.js` routes every programmatic scroll through Lenis so jumps (tour, hints, search) never fight a glide.
+- **Arrivals**: content eases in once as it scrolls into view (opacity, 32px rise, blur) with a short stagger; sounding numbers count up; dialogs materialize (blur + scale) instead of cutting in; the nav indicator glides between sections; day/night spreads as a circle from the switch (View Transitions).
+- **Seamless voyage**: each scene's sky begins on the colour the previous scene ended on, and the chart fades into the open water.
+- Everything above is off under `prefers-reduced-motion`.

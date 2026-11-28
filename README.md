@@ -30,4 +30,4 @@ python3 -m http.server 8765 &
 node tests/site.test.js   # needs Playwright
 ```
 
-The suite (110 checks) covers dead links, broken images, junk text like `undefined`, both languages, the chart, the keeper and buoy hunt, every case page and demo, presentation mode, the form (with the network mocked, so tests never send email), keyboard use, and the phone layout.
+The suite (114 checks) covers dead links, broken images, junk text like `undefined`, both languages, the chart, the keeper and buoy hunt, every case page and demo, presentation mode, the form (with the network mocked, so tests never send email), keyboard use, and the phone layout.
