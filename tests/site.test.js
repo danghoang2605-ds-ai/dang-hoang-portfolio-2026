@@ -78,7 +78,7 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   ok(await p.evaluate(() => document.getElementById('palette').open), '/ opens search');
   await p.keyboard.type('groundwater');
   await p.keyboard.press('Enter');
-  await p.waitForTimeout(100);
+  await p.waitForFunction(() => document.getElementById('projDialog').open, null, { timeout: 3000 }).catch(() => {});
   ok((await p.textContent('#pdTitle')).toLowerCase().includes('groundwater'), 'search + Enter opens the project');
   await p.keyboard.press('Escape');
   await p.keyboard.press('Control+k');
@@ -92,7 +92,7 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
 
   // numbers -> experience role
   await p.click('.num-btn >> nth=3');
-  await p.waitForTimeout(400);
+  await p.waitForFunction(() => document.activeElement.id === 'role-isofh', null, { timeout: 3000 }).catch(() => {});
   ok(await p.evaluate(() => document.activeElement.id === 'role-isofh'), 'number 15 → 3 min focuses the iSOFH role');
 
   // experience filter
@@ -108,6 +108,7 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   const after = await p.getAttribute('html', 'data-theme');
   ok(before !== after, 'theme toggles');
   await p.reload({ waitUntil: 'networkidle' });
+  await p.waitForFunction(() => !!document.querySelector('.proj'));
   ok(await p.getAttribute('html', 'data-theme') === after, 'theme survives reload');
 
   // copy email
