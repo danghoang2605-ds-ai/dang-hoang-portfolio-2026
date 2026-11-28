@@ -77,8 +77,7 @@ window.SITE = {
       points: [
         'Faculty-led team building LiDAR and camera perception pipelines for onboard and roadside sensing.'
       ],
-      skills: ['Python', 'PyTorch', 'OpenCV'],
-      project: 'drive'
+      skills: ['Python', 'PyTorch', 'OpenCV']
     },
     {
       id: 'isofh', type: 'industry',
@@ -108,6 +107,8 @@ window.SITE = {
         'Integrated 8+ APIs, including OCR and speech-to-text, so intake runs from an ID scan and voice notes instead of manual typing.',
         'Top proposal score in the competition: 86.5/100.'
       ],
+      role: 'Built the decision support system and integrated the intake APIs (OCR, speech-to-text).',
+      results: [['30 s', 'to rebuild a treatment history'], ['86.5/100', 'top proposal score'], ['8+', 'APIs integrated (OCR, speech-to-text)']],
       skills: ['Python', 'JavaScript', 'Transformers'],
       links: [['GitHub', 'https://github.com/danghoang2605-ds-ai/medparcours-ai']]
     },
@@ -125,6 +126,9 @@ window.SITE = {
         'A geometric classifier separates merchantable stems from debris. 25% of objects hold 56% of the volume, which tells salvage crews where to start.',
         'First author on the manuscript for Forests (MDPI). I run the 5-person team as project manager.'
       ],
+      role: 'Project manager and ML engineer for a 5-person team; first author on the manuscript.',
+      results: [['21,205', 'storm-felled objects counted'], ['14,237 m³', 'estimated timber volume'], ['478.7 ha', 'surveyed from drone imagery'], ['56%', 'of volume in 25% of objects']],
+      demo: 'frustum',
       skills: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV', 'Roboflow', 'Google Colab', 'GeoPandas'],
       links: [['PERSEUS', 'https://perseus.uga.edu/']]
     },
@@ -140,6 +144,8 @@ window.SITE = {
         'Moved inference to AWS and cut per-image latency by about 35% while holding 93% detection accuracy.',
         'LangChain RAG extraction over 12,000+ scanned records at 94% accuracy replaced manual entry for EHR digitization and ICD-10 claims.'
       ],
+      role: 'AI engineer intern on the healthcare AI team.',
+      results: [['93%', 'detection accuracy'], ['~35%', 'lower per-image latency on AWS'], ['94%', 'extraction accuracy on 12,000+ records']],
       skills: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV', 'LangChain', 'AWS'],
       links: []
     },
@@ -156,6 +162,8 @@ window.SITE = {
         'Comparing gradient boosting with linear regression, and using SHAP to explain which features drive each prediction.',
         'Case studies: Montana smelting and Pennsylvania acid mine drainage.'
       ],
+      role: 'Undergraduate research assistant: built the dataset and the models.',
+      results: [['196,525', 'USGS records after cleaning'], ['1,637', 'monitoring sites'], ['43M', 'Americans rely on private wells']],
       skills: ['Python', 'Pandas', 'GeoPandas', 'scikit-learn', 'SHAP', 'SQL'],
       links: [['Dutta Lab', 'https://duttalab.franklinresearch.uga.edu/']]
     },
@@ -173,6 +181,8 @@ window.SITE = {
         'A RAG assistant answers course-planning questions in plain English.',
         'Serverless build, shipped in 7 days, with zero hosting cost.'
       ],
+      role: 'Reverse-engineered the Bulletin API, built the course map, and built the RAG assistant.',
+      results: [['14,092', 'courses mapped'], ['7 days', 'from idea to launch'], ['$0', 'hosting cost']],
       skills: ['Python', 'Transformers', 'JavaScript'],
       links: [['GitHub', 'https://github.com/ugacogsci/semantic-course-map']]
     },
@@ -190,6 +200,9 @@ window.SITE = {
         'Recommended a flag at 3 repeat visits for early care coordination.',
         'Won Best Visualization out of 24 teams.'
       ],
+      role: 'Analysis of the 7.6M encounters and the care-coordination proposal.',
+      results: [['7.6M', 'encounters analyzed'], ['48 h', 'competition window'], ['Best of 24', 'teams, for visualization']],
+      demo: 'datafest',
       skills: ['R', 'RStudio', 'SQL'],
       links: [['Slides (PDF)', 'datafest.pdf']]
     },
@@ -205,6 +218,8 @@ window.SITE = {
         'Android app in Java with an MVVM architecture and real-time daily net-flow tracking.',
         'Beta-tested by 500+ students.'
       ],
+      role: 'Product developer: chatbot and Android app.',
+      results: [['500+', 'student beta testers'], ['~7 s', 'per sourced answer']],
       skills: ['Java', 'LangChain', 'Python'],
       links: [['Slides (PDF)', 'budgetmate.pdf'], ['GitHub', 'https://github.com/danghoang2605-ds-ai/BudgetMate']]
     },
@@ -222,43 +237,16 @@ window.SITE = {
         'Cut testing turnaround by 45%.',
         'Gold Medal at INOVA 2024, the 48th International Invention Show.'
       ],
+      role: 'Builder: computer-vision pipeline and dashboard.',
+      results: [['45%', 'faster testing turnaround'], ['Gold', 'INOVA 2024']],
       skills: ['Python', 'YOLOv8', 'OpenCV', 'HTML/CSS'],
       links: [['Slides (PDF)', 'smartsight.pdf'], ['GitHub', 'https://github.com/danghoang2605-ds-ai/smart-sight-vision-testing']]
-    },
-    {
-      id: 'drive', wip: true,
-      title: 'DRIVE: vehicle & roadside perception', short: 'DRIVE',
-      context: 'Vertically Integrated Projects', dates: 'May 2026 – Present', img: 'drive',
-      cats: ['vision'],
-      summary: 'A faculty-led team building LiDAR and camera perception pipelines for onboard and roadside sensing. In progress.',
-      body: 'Early-stage research. More here once there are results worth showing.',
-      points: [
-        'LiDAR and camera perception pipelines for onboard and roadside sensing.',
-        'Working toward behavior prediction and trajectory forecasting from fused sensor data.'
-      ],
-      skills: ['Python', 'PyTorch', 'OpenCV'],
-      links: []
-    },
-    {
-      id: 'weather',
-      title: 'Weather forecast app', short: 'Weather app',
-      context: 'Personal project', dates: '', img: 'weather',
-      cats: ['apps', 'data'],
-      summary: 'Pulls live data from the OpenWeather API into MySQL for querying and history, packaged with Docker so it runs the same anywhere.',
-      body: 'A small full-stack project for practicing APIs, SQL, and containers end to end.',
-      points: [
-        'Fetches live weather from the OpenWeather API and stores it in MySQL for queries and historical tracking.',
-        'Fully containerized with Docker for a reproducible setup.',
-        'Simple web front end for browsing the data.'
-      ],
-      skills: ['Docker', 'MySQL', 'SQL', 'HTML/CSS', 'JavaScript'],
-      links: [['GitHub', 'https://github.com/danghoang2605-ds-ai/weather-forecast-app']]
     }
   ],
 
   categories: {
     healthcare: 'Healthcare', vision: 'Computer vision', llm: 'LLMs & RAG',
-    geo: 'Geospatial', data: 'Data analysis', apps: 'Apps'
+    geo: 'Geospatial', data: 'Data analysis', apps: 'Apps & tools'
   },
 
   /* Numbers that link back to the work they came from */

@@ -35,7 +35,7 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   for (const h of new Set(local)) { const r = await p.request.get(new globalThis.URL(h, URL).href); ok(r.ok(), 'local link exists: ' + h); }
 
   // all projects rendered, all images load
-  ok(await p.locator('.proj').count() === 10, '10 project cards');
+  ok(await p.locator('.proj').count() === 8, '8 project cards');
   await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } });
   await p.waitForTimeout(500);
   const broken = await p.evaluate(() => [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => i.src));
@@ -45,7 +45,7 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   // filter
   await p.click('#filters [data-cat="geo"]');
   ok(await p.locator('.proj:not(.dim)').count() === 2, 'Geospatial filter shows 2');
-  ok((await p.textContent('#workCount')).includes('2 of 10'), 'count text updates');
+  ok((await p.textContent('#workCount')).includes('2 of 8'), 'count text updates');
   await p.click('#filters [data-cat="all"]');
 
   // project dialog: open, next, deep link, close returns focus
@@ -125,6 +125,51 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   await p.fill('#cf-msg', 'Hello there, this is a test.');
   await p.click('#contactForm button[type=submit]');
   ok(await p.locator('.field.invalid').count() === 1, 'incomplete email is caught');
+  let posts = 0, body = null;
+  await p.route('https://formsubmit.co/**', async (route) => { posts++; body = route.request().postDataJSON(); await new Promise(r => setTimeout(r, 300)); route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' }); });
+  await p.fill('#cf-email', 'a@b.co');
+  await p.click('#topics [data-topic="Research"]');
+  await p.click('#contactForm button[type=submit]');
+  await p.click('#contactForm button[type=submit]', { force: true }).catch(() => {});
+  await p.click('#contactForm button[type=submit]', { force: true }).catch(() => {});
+  await p.waitForFunction(() => document.getElementById('formStatus').classList.contains('ok'), null, { timeout: 4000 }).catch(() => {});
+  ok(posts === 1, 'triple-click sends exactly one message (sent ' + posts + ')');
+  ok(body && body.topic === 'Research' && body.email === 'a@b.co' && body.message.length > 10, 'form posts name, email, topic, message');
+  ok((await p.textContent('#formStatus')).includes('Thanks'), 'success message shown');
+  ok(await p.inputValue('#cf-name') === '', 'form resets after sending');
+  await p.unroute('https://formsubmit.co/**');
+  await p.route('https://formsubmit.co/**', (route) => route.fulfill({ status: 500, body: 'x' }));
+  await p.fill('#cf-name', 'T'); await p.fill('#cf-email', 'a@b.co'); await p.fill('#cf-msg', 'Another test message');
+  await p.click('#contactForm button[type=submit]');
+  await p.waitForFunction(() => document.getElementById('formStatus').classList.contains('err'), null, { timeout: 4000 }).catch(() => {});
+  ok((await p.textContent('#formStatus')).includes('danghai.hoang.work@gmail.com'), 'server error tells visitor to email directly');
+  await p.unroute('https://formsubmit.co/**');
+
+  // language switch
+  await p.click('#langBtn');
+  ok(await p.getAttribute('html', 'lang') === 'vi', 'language switches to Vietnamese');
+  ok((await p.textContent('#workTitle')) === 'Dự án tiêu biểu', 'headings translated');
+  ok((await p.textContent('.proj[data-id="fallentree"] h3')).includes('bão Helene'), 'project content translated');
+  ok((await p.textContent('#numList')).includes('21.205'), 'numbers use Vietnamese format');
+  await p.keyboard.press('/'); await p.keyboard.type('bao helene'); 
+  ok(await p.locator('.pal-item').count() > 0, 'Vietnamese search works without diacritics');
+  await p.keyboard.press('Escape');
+  const viJunk = await p.evaluate(() => /\b(undefined|null|NaN)\b|\b(nav|work|exp|form|pd|pal|skills)\.[a-z]+/.test(document.body.innerText));
+  ok(!viJunk, 'no missing translation keys or junk in Vietnamese');
+  await p.reload({ waitUntil: 'networkidle' });
+  ok(await p.getAttribute('html', 'lang') === 'vi', 'language survives reload');
+  await p.click('#langBtn');
+  ok(await p.getAttribute('html', 'lang') === 'en', 'switches back to English');
+
+  // presentation mode
+  await p.evaluate(() => scrollTo(0, 0));
+  await p.keyboard.press('p');
+  ok(await p.evaluate(() => document.body.classList.contains('presenting')), 'P starts presentation mode');
+  ok(await p.isVisible('#presentBar'), 'presentation controls visible');
+  await p.keyboard.press('ArrowRight'); await p.waitForTimeout(900);
+  ok((await p.textContent('#prPos')).startsWith('Slide 2'), 'arrow moves to slide 2 (' + await p.textContent('#prPos') + ')');
+  await p.keyboard.press('Escape');
+  ok(!(await p.evaluate(() => document.body.classList.contains('presenting'))), 'Escape leaves presentation mode');
 
   // deep link on load
   const p2 = await ctx.newPage();
@@ -133,6 +178,38 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   const p3 = await ctx.newPage();
   await p3.goto(URL + '#p/<img src=x onerror=alert(1)>', { waitUntil: 'networkidle' });
   ok(!(await p3.evaluate(() => document.getElementById('projDialog').open)), 'bogus hash is ignored');
+
+  // case study pages
+  const cs = await ctx.newPage();
+  const ce = []; cs.on('pageerror', e => ce.push(e.message)); cs.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') ce.push(m.text()); });
+  for (const id of ['medparcours','fallentree','clinical','groundwater','orion','datafest','budgetmate','smartsight']) {
+    await cs.goto(URL + 'case.html?p=' + id, { waitUntil: 'networkidle' });
+    const h1 = await cs.textContent('h1');
+    ok(h1 && h1.length > 3 && !/undefined|null/.test(await cs.evaluate(() => document.body.innerText)), 'case page renders: ' + id);
+  }
+  await cs.goto(URL + 'case.html?p=fallentree', { waitUntil: 'networkidle' });
+  const v0 = await cs.textContent('#vF');
+  await cs.fill('#rL', '24');
+  const v1 = await cs.textContent('#vF');
+  ok(v0 !== v1, 'frustum demo recomputes on slider change');
+  // V = pi*L/12*(D1^2+D1D2+D2^2) at L=24, D1=.45, D2=.18 = 1.985
+  ok(v1.startsWith('1.985'), 'frustum volume is correct (' + v1 + ')');
+  await cs.fill('#rD2', '90');
+  ok(await cs.inputValue('#rD2') === '45', 'top diameter cannot exceed base');
+  await cs.click('[role="tab"] >> nth=3');
+  ok((await cs.textContent('#pText')).includes('skeleton'), 'pipeline stepper switches step');
+  await cs.keyboard.press('ArrowRight');
+  ok(await cs.evaluate(() => document.activeElement.id === 'ps-5'), 'arrow keys move between steps');
+  await cs.goto(URL + 'case.html?p=datafest', { waitUntil: 'networkidle' });
+  await cs.click('#ddToggle');
+  ok(await cs.isVisible('#ddTable') && !(await cs.isVisible('#ddChart')), 'chart switches to table view');
+  ok((await cs.textContent('#ddTable')).includes('96%'), 'table holds the data');
+  await cs.goto(URL + 'case.html?p=nope', { waitUntil: 'networkidle' });
+  ok((await cs.textContent('h1')).includes('does not exist'), 'unknown case id shows a friendly message');
+  await cs.goto(URL + 'case.html?p=orion&lang=vi', { waitUntil: 'networkidle' });
+  ok((await cs.textContent('h1')).includes('bản đồ'), '?lang=vi opens case page in Vietnamese');
+  ok(ce.length === 0, 'no errors on case pages ' + JSON.stringify(ce));
+  await cs.evaluate(() => localStorage.setItem('lang', 'en'));
 
   // phone: menu
   const ph = await b.newContext({ viewport: { width: 390, height: 844 } });
@@ -149,7 +226,8 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   const small = await m.evaluate(() => [...document.querySelectorAll('button, a.btn, .chip, .skill')].filter(el => { const r = el.getBoundingClientRect(); return r.width && r.height < 32; }).map(el => el.textContent.trim()).slice(0, 5));
   ok(small.length === 0, 'tap targets ≥ 32px tall ' + small.join('|'));
 
-  ok(errs.length === 0, 'no console errors or failed requests ' + JSON.stringify(errs));
+  const realErrs = errs.filter((e) => !/formsubmit|status of 500/.test(e)); // the 500 is the mocked failure above
+  ok(realErrs.length === 0, 'no console errors or failed requests ' + JSON.stringify(realErrs));
   await b.close();
   console.log(failed ? `\n${failed} FAILED` : '\nALL PASSED');
   process.exit(failed ? 1 : 0);

@@ -6,17 +6,21 @@ Personal portfolio for Dang Hoang, Data Science & Mathematics at the University 
 
 ## What's on the page
 
-- **Search** (`/` or `Ctrl/⌘ K`): jump to any project, role, or skill, copy the email, open the resume, switch theme.
-- **Project details** open in a dialog with previous/next (arrow keys) and a shareable link like `#p/orion`.
-- **Skills explorer**: pick a tool to list every project and role that used it and highlight them on the page.
-- **Numbers from the work**: each figure opens the project or role it came from.
-- **Experience filter** (Industry / Research), light and dark themes, a contact form with inline validation.
+- **English / Tiếng Việt**: the language button switches the whole site. Share a Vietnamese link with `?lang=vi`.
+- **Presentation mode** (`P` or the screen icon): full screen, ↓ scrolls through a section, → jumps to the next, Esc exits.
+- **Case studies** (`case.html?p=<id>`): problem, what I built, results, role, tools. Interactive demos on two of them: the fallen-tree pipeline stepper and frustum volume calculator, and the DataFest chart with a table view.
+- **Search** (`/` or `Ctrl/⌘ K`): projects, roles, skills, and actions (copy email, resume, language, theme, present).
+- **Project details** open in a dialog with previous/next and a shareable link like `#p/orion`.
+- **Skills explorer**, **linked numbers**, experience filter, light and dark themes.
+- **Contact form** sends straight to email through FormSubmit.
 
 ## Updating content
 
-Everything you'd edit lives in `assets/js/data.js`: experience, projects, skills, awards, leadership. Skill names in a project's `skills` list must match the names in `skills` for the explorer to link them. Project images go in `assets/img/<img>.webp`; a project with no image gets a drawn placeholder.
+- English content: `assets/js/data.js`. Vietnamese content and all interface text: `assets/js/i18n.js` (anything missing there falls back to English).
+- Skill names in a project's `skills` list must match the names in `skills` for the explorer to link them.
+- Project images go in `assets/img/<img>.webp`; a project with no image gets a drawn placeholder.
 
-To get form messages in your inbox instead of opening the visitor's email app, paste a Formspree or Web3Forms endpoint into `FORM_ENDPOINT` in `assets/js/app.js`.
+**Contact form setup (one time):** send yourself a test message from the live site. FormSubmit emails an activation link to danghai.hoang.work@gmail.com; click it, and every later message arrives in your inbox.
 
 ## Tests
 
@@ -25,4 +29,4 @@ python3 -m http.server 8765 &
 node tests/site.test.js   # needs Playwright
 ```
 
-The suite checks for dead links, broken images, junk text like `undefined`, every interactive feature, keyboard use, and the phone layout.
+The suite (85 checks) covers dead links, broken images, junk text like `undefined`, both languages, every case page and demo, presentation mode, the form (with the network mocked, so tests never send email), keyboard use, and the phone layout.
