@@ -64,7 +64,7 @@
     }, { rootMargin: '-35% 0px -60% 0px' });
     spyTargets.forEach((tg) => tg && io.observe(tg));
   }
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  const onScroll = () => { nav.classList.toggle('scrolled', scrollY > 8); document.body.classList.toggle('past-hero', scrollY > innerHeight * 0.55); };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 

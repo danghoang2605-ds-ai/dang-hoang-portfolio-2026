@@ -42,8 +42,16 @@
       b.setAttribute('aria-label', t(on ? 'buoy.lit' : 'buoy.aria'));
     });
     document.body.classList.toggle('all-lit', n === TOTAL);
+    syncOcean();
     renderActions();
   }
+  /* the 3D buoys mirror the same state */
+  function syncOcean() {
+    if (!window.Ocean) return;
+    for (let i = 1; i <= TOTAL; i++) window.Ocean.setLit(i, lit.has(i));
+    window.Ocean.setAllLit(lit.size === TOTAL);
+  }
+  addEventListener('ocean:ready', syncOcean);
   function earn(n) {
     if (lit.has(n)) return false;
     lit.add(n); save(); render();
@@ -98,7 +106,9 @@
   function hint() {
     const next = $$('.buoy[data-buoy]').find((b) => !lit.has(+b.dataset.buoy));
     if (!next) { speak('keeper.reward'); return; }
-    next.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
+    // buoys float on the sea; bring their stretch of water into view
+    const sec = document.getElementById(next.dataset.section || 'top');
+    if (sec) sec.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
     next.classList.remove('hint'); void next.offsetWidth; next.classList.add('hint');
     speak('keeper.hint');
   }

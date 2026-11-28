@@ -430,3 +430,31 @@ Object.assign(window.I18N.ui.vi, {
   'game.ready': 'Về cảng', 'game.how': 'Bấm Space hoặc chạm để bắt đầu', 'game.won': 'Đã về cảng an toàn!', 'game.lost': 'Mắc cạn rồi',
   'game.score': 'Phao nhặt được: {l} · kỷ lục {b} · chạm để chơi lại', 'game.hud': 'Tới cảng {p}% · phao {l} · thân tàu {h}'
 });
+
+/* The sea edition */
+Object.assign(window.I18N.ui.en, {
+  'hero.means': '“lighthouse” in Vietnamese', 'hero.scroll': 'Scroll to sail', 'hero.cta': 'See the work',
+  'foot.chart': 'Sailed from Athens, GA',
+  'keeper.hello': 'Hello. I keep this light. Five buoys are floating out on the water as you sail down the page. Click one to light it; light all five and my chest opens.',
+  'keeper.hint': 'There is an unlit buoy on this stretch of water. Look for the ring pulsing on the sea.',
+  'keeper.s.top': "That's my lighthouse out on the headland. Scroll and the boat sails toward it.",
+  'keeper.s.numbers': 'Six numbers from the work. Click any to open the project it came from.',
+  'keeper.s.work': 'The projects. Open one for details or read its case study; two of them have demos you can play with.',
+  'keeper.s.experience': 'The route so far, from Hà Nội to Athens. Filter it by industry or research.',
+  'keeper.s.about': 'Who Dang is, plus every award, numbered like lights on a chart.',
+  'keeper.s.skills': 'Pick a tool and every place it was used lights up.',
+  'buoy.aria': 'Unlit buoy on the water. Light it.'
+});
+Object.assign(window.I18N.ui.vi, {
+  'hero.means': 'là tên mình, nghĩa là “ngọn hải đăng”', 'hero.scroll': 'Cuộn để ra khơi', 'hero.cta': 'Xem dự án',
+  'foot.chart': 'Khởi hành từ Athens, GA',
+  'keeper.hello': 'Chào bạn, mình gác ngọn đèn này. Có năm chiếc phao trôi trên mặt biển khi bạn cuộn xuống. Bấm vào phao để thắp; thắp đủ năm chiếc thì rương của mình sẽ mở.',
+  'keeper.hint': 'Có một phao chưa sáng ở vùng biển này. Tìm vòng sáng đang nhấp nháy trên mặt nước nhé.',
+  'keeper.s.top': 'Kia là ngọn hải đăng của mình trên mỏm đá. Cuộn xuống, con thuyền sẽ tiến lại gần.',
+  'keeper.s.numbers': 'Sáu con số từ các dự án. Bấm vào để mở dự án tương ứng.',
+  'keeper.s.work': 'Các dự án. Mở để xem chi tiết hoặc đọc case study; hai dự án có demo để thử.',
+  'keeper.s.experience': 'Chặng đường tới giờ, từ Hà Nội tới Athens. Lọc theo doanh nghiệp hoặc nghiên cứu.',
+  'keeper.s.about': 'Đăng là ai, cùng mọi giải thưởng, đánh số như đèn biển trên hải đồ.',
+  'keeper.s.skills': 'Chọn một công cụ, mọi nơi đã dùng nó sẽ sáng lên.',
+  'buoy.aria': 'Phao chưa sáng trên mặt biển. Bấm để thắp.'
+});

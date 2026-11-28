@@ -55,8 +55,9 @@
   function drawPostcard(cv, name) {
     const g = cv.getContext('2d'), Wc = cv.width, Hc = cv.height;
     const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-    g.fillStyle = '#f5ecd0'; g.fillRect(0, 0, Wc, Hc);
-    const chart = $('#chartCanvas');
+    g.fillStyle = '#f5ecd6'; g.fillRect(0, 0, Wc, Hc);
+    g.fillStyle = '#0b1424'; g.fillRect(40, 40, Wc * 0.58, Hc - 80);
+    const chart = window.Ocean ? window.Ocean.snapshot() : null;
     const ix = 40, iy = 40, iw = Wc * 0.58, ih = Hc - 80;
     if (chart && chart.width) {
       const sw = chart.width, sh = chart.height, k = Math.max(iw / sw, ih / sh);
@@ -74,15 +75,15 @@
     g.font = '600 13px "Be Vietnam Pro", sans-serif'; g.textAlign = 'center'; g.fillText('HẢI ĐĂNG', sx + 70, sy + 156);
     // postmark
     g.strokeStyle = 'rgba(23,32,43,.55)'; g.lineWidth = 2; g.beginPath(); g.arc(sx - 30, sy + 120, 48, 0, 7); g.stroke();
-    g.font = 'italic 14px "Noto Serif Display", serif'; g.fillStyle = 'rgba(23,32,43,.7)'; g.fillText('ATHENS GA', sx - 30, sy + 116); g.fillText(new Date().getFullYear(), sx - 30, sy + 134);
+    g.font = 'italic 14px "Bodoni Moda", serif'; g.fillStyle = 'rgba(23,32,43,.7)'; g.fillText('ATHENS GA', sx - 30, sy + 116); g.fillText(new Date().getFullYear(), sx - 30, sy + 134);
     // text
     const tx = ix + iw + 40, tw = Wc - tx - 40;
     g.textAlign = 'left'; g.fillStyle = '#17202b';
-    g.font = '600 44px "Noto Serif Display", serif';
+    g.font = '600 44px "Bodoni Moda", serif';
     wrap(g, t('gift.cardTitle'), tx, 300, tw, 50);
     g.font = '400 22px "Be Vietnam Pro", sans-serif'; g.fillStyle = '#384350';
     const y2 = wrap(g, t('gift.cardBody', { name: name || t('gift.cardAnon') }), tx, 430, tw, 32);
-    g.font = 'italic 24px "Noto Serif Display", serif'; g.fillStyle = '#a8115f';
+    g.font = 'italic 24px "Bodoni Moda", serif'; g.fillStyle = '#a8115f';
     g.fillText('— Dang Hoang', tx, y2 + 40);
     g.font = '500 15px "Be Vietnam Pro", sans-serif'; g.fillStyle = '#556170';
     g.fillText('danghoang2605-ds-ai.github.io/dang-hoang-portfolio-2026', tx, Hc - 50);
@@ -145,7 +146,7 @@
       g.fillStyle = 'rgba(255,255,255,.15)'; g.fillRect(0, Hg - 4, Wg, 4); g.fillStyle = '#ffd84d'; g.fillRect(0, Hg - 4, Wg * k, 4);
       if (state !== 'run') {
         g.fillStyle = 'rgba(11,16,15,.72)'; g.fillRect(0, 0, Wg, Hg);
-        g.fillStyle = '#f2f6f2'; g.textAlign = 'center'; g.font = '600 26px "Noto Serif Display", serif';
+        g.fillStyle = '#f2f6f2'; g.textAlign = 'center'; g.font = '600 26px "Bodoni Moda", serif';
         g.fillText(t(state === 'won' ? 'game.won' : state === 'lost' ? 'game.lost' : 'game.ready'), Wg / 2, Hg / 2 - 10);
         g.font = '15px "Be Vietnam Pro", sans-serif';
         g.fillText(state === 'won' ? t('game.score', { l: lights, b: best }) : t('game.how'), Wg / 2, Hg / 2 + 22);

@@ -1,58 +1,37 @@
 ---
-world: coastal-nautical-chart
-modes: { day: paper chart, night: ECDIS night palette }
+world: night-sea-lighthouse
+modes: { dark: night, light: dusk }
 ---
-# Design system: the coastal chart
+# Design system: the sea at night
 
-The site is a nautical chart drawn by Hải Đăng ("lighthouse"). Work is charted, not carded.
+One world. A real-time WebGL sea sits behind the whole page (`assets/js/ocean.js`, Three.js 0.170 bundled in `assets/vendor/`). Dang's name, Hải Đăng, means lighthouse; the lighthouse stands on a headland, its beam sweeping the water. The page floats on the sea.
 
-## Colour (by chart role)
-| Token | Day | Night | Role |
-|---|---|---|---|
-| `--paper` / `--sea-0` | #f2f6f2 | #0b100f | deep water, page ground |
-| `--sea-1` | #dcecef | #0f1c1d | shallow band, Soundings and Legend sections |
-| `--sea-2` | #c3dfea | #122629 | shallower band, Contact section |
-| `--sea-3` | #a3cde3 | #163036 | shallowest band |
-| `--tidal` | #bfd3a4 | #1b281b | intertidal |
-| `--land` / `--land-2` | #eddca5 / #f5ecd0 | #29251a / #16140f | land, cartouche, Track section |
-| `--ink` | #17202b | #d3dccd | all type and rules |
-| `--magenta` | #a8115f | #ec6bb0 | lights, notes, primary action, selection (the only accent) |
-| `--red` / `--green` | #c0242e / #17703f | #ef6a70 / #5cc98a | buoys, status, errors |
+## Scene
+- **Sky**: shader gradient, sun (dusk) or moon (night) with halo, procedural stars that twinkle and fade at the horizon.
+- **Sea**: 4 directional waves in the vertex shader; Fresnel sky reflection, glitter path, the lighthouse beam raking the swell, fog into the horizon.
+- **Lighthouse**: red/white banded tower on low-poly rocks, lantern with glow sprite and point light, two additive cones as the beam (one turn / 12 s).
+- **Buoys**: five red buoys ride the same wave function as the shader. Clicking one (in 3D, or its tracking button) lights it. All five = the keeper's chest.
+- **Camera**: flies a Catmull-Rom path as you scroll, eased (no jumps), with a little pointer parallax.
+- **Day/night**: the theme switch blends dusk and night palettes over ~1 s.
+- **Performance**: adaptive quality steps resolution (100/80/62/50%) and then 30 fps if frames run slow; rendering pauses when the tab is hidden or a dialog covers the page. No WebGL: a static night gradient and plain buoy buttons.
+
+## Colour
+| Token | Value | Role |
+|---|---|---|
+| `--night` | #070b12 | page ground under the sea |
+| `--card` / `--card-hi` / `--card-solid` | rgba(10,15,24,.80) / rgba(16,23,35,.92) / #0d131d | surfaces floating on the sea |
+| `--ink` | #f1ebdd | sand-white type |
+| `--muted` / `--faint` | #c3bcae / #958f84 | secondary type |
+| `--lamp` | #ffc967 | the lighthouse lamp: the only accent (primary action, selection, lit things) |
+| `--line` / `--line-2` | sand at 11% / 24% | hairlines |
+| `--sea` / `--red` / `--green` | #7fb2c2 / #ef6a70 / #79d6a3 | chart second series, errors, status |
 
 ## Type
-- **Noto Serif Display** (width axis): headings at 87.5% width, the name in the cartouche at 62.5% width, italics for numbers, dates and captions.
-- **Be Vietnam Pro**: body and UI. Designed by a Vietnamese foundry, so the diacritics in the Vietnamese version are first-class.
+- **Bodoni Moda** for display (name, headings, numbers, italics for captions). Optical size pinned to `opsz 22` so hairlines survive 1x screens and projectors.
+- **Be Vietnam Pro** for body and UI (designed in Vietnam; first-class Vietnamese diacritics).
 
-## Scenes (one per section, a voyage from day to night)
-| Section | Scene | Sky | Type on it |
-|---|---|---|---|
-| Soundings | Open water: swell, a far sail, gulls | pale sea mist to shallow blue | ink |
-| Charted work | Storm coast, Hurricane Helene: rain canvas, lightning, fallen trunks | slate to near-black | light |
-| Track | The crossing Hà Nội to Athens: dawn sun, dotted route with a ship | dusk-blue into peach | ink |
-| About | Harbour at dusk: town lights, lighthouse with sweeping beam | peach to plum | panel |
-| Legend | Below the surface: soil, sand, gravel, aquifer with bubbles, clay, two wells | plum into the ground | panel |
-| Message in a bottle | Night beach: twinkling stars, shooting star, crescent moon, bottle | night blue | light |
-
-Sky elements are pinned to the top of a section and ground to the bottom (two SVG windows onto one 1440x900 space), so tall sections never stretch a scene. Canvases and loops only run while their section is on screen; everything stops under reduced motion. Night theme dims every scene and turns all type light.
-
-## Components
-- **Neatline frame**: 1px ink border + 4px inner gap + inner 1px line (`box-shadow: inset 0 0 0 4px <ground>, inset 0 0 0 5px var(--ink)`). Used on insets (projects), cartouche, keeper panel, dialogs, form, demos.
-- **Chart hero**: canvas depth bands from a seeded noise field (`assets/vendor/d3-contour`), soundings, graticule; SVG ink layer with the light (Fl W 4s), beam and compass rose; live lat/long readout.
-- **Soundings**: italic serif numbers on `--sea-1`.
-- **Track**: magenta vessel track drawn on scroll through diamond position marks.
-- **Light list**: awards as a numbered table.
-- **Legend**: skills as chart-symbol keys (ring = unused, filled magenta = selected).
-- **Buoys**: red can buoys, bobbing; lit = gold glow. Five hidden; all five open the keeper's chest (fireworks, postcard, Harbour run game). Sending a message unlocks the letter in the chest.
-- **Keeper**: docked lighthouse button (blinking eyes, sweeping beams) + neatline panel.
-
-## Motion
-One authored moment: the chart "develops" (blur to sharp), the area name letters in, the cartouche is plotted. Then only living-chart motion: the light flashes its characteristic, the beam follows the pointer, the track draws on scroll, buoys bob. Everything is off under `prefers-reduced-motion`.
-
-## Material and motion (v4)
-- **Paper, not frames**: cards, panels, dialogs and the keeper are rounded paper (`--radius: 22px`) with one hairline (`--hair`) and a three-layer soft shadow (`--soft`, `--soft-hi` on hover). The old double neatline frames are gone.
-- **Glass where things float**: the nav, the title block on the chart, the sounding tiles and segmented controls use `backdrop-filter` blur. `prefers-reduced-transparency` makes them solid.
-- **Pills that answer the press**: buttons, chips, tags and tabs are pills; they lift on hover and scale to 0.97 on press.
-- **Inertial scroll**: Lenis (bundled in `assets/vendor/`, MIT) on desktop pointers; touch keeps native momentum. `motion.js` routes every programmatic scroll through Lenis so jumps (tour, hints, search) never fight a glide.
-- **Arrivals**: content eases in once as it scrolls into view (opacity, 32px rise, blur) with a short stagger; sounding numbers count up; dialogs materialize (blur + scale) instead of cutting in; the nav indicator glides between sections; day/night spreads as a circle from the switch (View Transitions).
-- **Seamless voyage**: each scene's sky begins on the colour the previous scene ended on, and the chart fades into the open water.
-- Everything above is off under `prefers-reduced-motion`.
+## Surfaces and motion
+- Cards: one hairline, radius 20, three-layer shadow. No blur over the moving sea except the nav (performance).
+- Pills for every control; press scales to .97, hover lifts 1px.
+- Inertial scroll (Lenis) with every programmatic scroll routed through it; content eases in once (opacity, rise, blur); numbers count up; dialogs materialize; the nav indicator glides; day/night spreads as a circle from the switch.
+- Everything stops under `prefers-reduced-motion`; `prefers-reduced-transparency` makes glass solid.

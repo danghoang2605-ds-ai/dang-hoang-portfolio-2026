@@ -14,7 +14,7 @@ A real person with range and judgment, not a template: research that matters (st
 ## Brand commitments
 - Name: "Hải Đăng" means lighthouse. The lighthouse is the personal emblem; it should be a living, interactive guide, not a static figure.
 - Exploration is rewarded: collectibles (e.g. keys/lights) found across the site unlock a reward.
-- Must not look generic or AI-generated ("vibe coded"): no default dark-navy + cyan glow, no card grids as structure.
+- Must not look generic or AI-generated ("vibe coded"): no default dark-navy + cyan glow, no hand-drawn programmer art; one coherent world (a real-time 3D sea with the lighthouse), restraint over clutter.
 - Facts only from the resume; no invented numbers.
 - Bilingual EN/VI, accessible, works on phones, presentation mode kept.
 

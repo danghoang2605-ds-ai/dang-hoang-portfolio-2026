@@ -6,14 +6,13 @@ Personal portfolio for Dang Hoang, Data Science & Mathematics at the University 
 
 ## What's on the page
 
-The site is drawn as a coastal nautical chart (Dang's Vietnamese name, Hải Đăng, means lighthouse). Day = paper chart, night = ECDIS night palette. See `DESIGN.md`.
+A real-time 3D sea (WebGL, Three.js) sits behind the whole site: a lighthouse on a headland with a sweeping beam (Dang's Vietnamese name, Hải Đăng, means lighthouse), waves, stars, dusk or night. Scrolling flies the camera across the water. See `DESIGN.md`.
 
-- **Chart hero**: depth contours generated from a seeded noise field (d3-contour, bundled in `assets/vendor/`), soundings, a compass rose, a light flashing its real characteristic (Fl W 4s), a beam that follows the pointer, and a live lat/long readout centred on Athens, GA.
-- **The keeper**: a lighthouse companion docked in the corner. It comments on the section you're in, gives a tour, gives hints, and tracks the buoy hunt.
-- **Scenes**: every section is a place on the voyage (open water, Helene storm coast, the Hà Nội to Athens crossing, harbour at dusk, an aquifer underground, a night beach).
-- **Buoy hunt and chest**: five hidden buoys. Lighting all five fires flares and opens the keeper's chest: a postcard with your name (PNG download), the Harbour run mini game, and a letter that unlocks once you send a message.
-- **Sections in chart language**: Soundings (numbers), Charted work (project insets), Track (experience, drawn as you scroll), Light list (awards), Legend (skills), Message in a bottle (contact).
+- **Buoy hunt**: five red buoys float on the sea. Click them in the scene to light them. All five fire flares and open the keeper's chest: a postcard with your name (PNG), the Harbour run mini game, and a letter that unlocks once you send a message.
+- **The keeper**: a lighthouse companion in the corner that talks about the section you're in, gives a tour and hints.
+- **Sections**: Soundings (numbers), Charted work, Track (experience), About with the Light list (awards), Legend (skills), Message in a bottle (contact).
 - **English / Tiếng Việt** (`?lang=vi`), **presentation mode** (`P`), **search** (`/` or `Ctrl/⌘ K`), case studies with demos, project dialogs with shareable links like `#p/orion`.
+- **Smooth on weak machines**: the sea lowers its own resolution and frame rate if frames run slow, pauses when hidden, and falls back to a static night sky without WebGL.
 
 ## Updating content
 
@@ -30,4 +29,4 @@ python3 -m http.server 8765 &
 node tests/site.test.js   # needs Playwright
 ```
 
-The suite (114 checks) covers dead links, broken images, junk text like `undefined`, both languages, the chart, the keeper and buoy hunt, every case page and demo, presentation mode, the form (with the network mocked, so tests never send email), keyboard use, and the phone layout.
+The suite (113 checks) covers dead links, broken images, junk text like `undefined`, both languages, the 3D sea, the keeper and buoy hunt, every case page and demo, presentation mode, the form (with the network mocked, so tests never send email), keyboard use, and the phone layout.
