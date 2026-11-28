@@ -95,7 +95,7 @@
     const b = $('#themeBtn');
     if (b) b.setAttribute('aria-label', t(th === 'dark' ? 'nav.toLight' : 'nav.toDark'));
     const meta = $('meta[name="theme-color"]');
-    if (meta) meta.content = th === 'dark' ? '#0b1020' : '#f5f3ee';
+    if (meta) meta.content = th === 'dark' ? '#0b100f' : '#f2f6f2';
     if (save) store.set('theme', th);
   }
   const toggleTheme = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);

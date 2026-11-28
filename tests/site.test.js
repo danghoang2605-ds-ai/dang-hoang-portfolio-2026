@@ -148,7 +148,7 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   // language switch
   await p.click('#langBtn');
   ok(await p.getAttribute('html', 'lang') === 'vi', 'language switches to Vietnamese');
-  ok((await p.textContent('#workTitle')) === 'Dự án tiêu biểu', 'headings translated');
+  ok((await p.textContent('#workTitle')) === 'Hải đồ dự án', 'headings translated');
   ok((await p.textContent('.proj[data-id="fallentree"] h3')).includes('bão Helene'), 'project content translated');
   ok((await p.textContent('#numList')).includes('21.205'), 'numbers use Vietnamese format');
   await p.keyboard.press('/'); await p.keyboard.type('bao helene'); 
@@ -210,6 +210,45 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   ok((await cs.textContent('h1')).includes('bản đồ'), '?lang=vi opens case page in Vietnamese');
   ok(ce.length === 0, 'no errors on case pages ' + JSON.stringify(ce));
   await cs.evaluate(() => localStorage.setItem('lang', 'en'));
+
+  // chart + keeper + buoys
+  const k = await ctx.newPage();
+  const ke = []; k.on('pageerror', e => ke.push(e.message)); k.on('console', m => { if (m.type() === 'error') ke.push(m.text()); });
+  await k.goto(URL, { waitUntil: 'networkidle' });
+  await k.evaluate(() => { localStorage.removeItem('buoys'); localStorage.setItem('lang', 'en'); });
+  await k.reload({ waitUntil: 'networkidle' });
+  const painted = await k.evaluate(() => { const c = document.getElementById('chartCanvas'); const g = c.getContext('2d'); const d = g.getImageData(0, 0, c.width, c.height).data; const seen = new Set(); for (let i = 0; i < d.length; i += 4 * 997) seen.add(d[i] + ',' + d[i + 1] + ',' + d[i + 2]); return seen.size; });
+  ok(painted > 6, 'chart canvas is drawn with several depth bands (' + painted + ' colours sampled)');
+  ok(await k.evaluate(() => !!(window.d3 && d3.contours)), 'contour library loads from the site itself');
+  const ls = await k.evaluate(() => { const r = document.querySelector('.light-sym').getBoundingClientRect(); return r.width < 60 && r.height < 60; });
+  ok(ls, 'light symbol keeps its chart size');
+  await k.hover('#chart', { position: { x: 300, y: 200 } });
+  ok(/°.*N.*°.*W/.test(await k.textContent('#readout')), 'coordinate readout shows lat/long');
+  ok((await k.textContent('#keeperBadge')) === '0/6', 'keeper starts at 0/6');
+  await k.click('#keeperBtn');
+  ok(await k.isVisible('#keeperPanel'), 'keeper panel opens');
+  await k.keyboard.press('Escape');
+  ok(!(await k.isVisible('#keeperPanel')), 'Escape closes keeper panel');
+  await k.click('.buoy[data-buoy="1"]', { force: true });
+  await k.click('.buoy[data-buoy="1"]', { force: true });
+  ok((await k.textContent('#keeperBadge')) === '1/6', 'lighting a buoy counts once (double click does not double count)');
+  await k.click('.cartouche [data-copy-email]');
+  ok((await k.textContent('#keeperBadge')) === '2/6', 'copying the email lights the contact buoy');
+  await k.reload({ waitUntil: 'networkidle' });
+  ok((await k.textContent('#keeperBadge')) === '2/6', 'buoy progress survives reload');
+  await k.click('#keeperBtn');
+  await k.click('#keeperActions [data-k="hint"]');
+  await k.waitForTimeout(800);
+  ok(await k.evaluate(() => { const b = document.querySelector('.buoy.hint'); if (!b) return false; const r = b.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }), 'hint scrolls an unlit buoy into view');
+  for (const n of [2, 3, 4, 5]) await k.click('.buoy[data-buoy="' + n + '"]', { force: true });
+  ok(await k.evaluate(() => document.body.classList.contains('all-lit')), 'all six buoys unlock the reward state');
+  ok((await k.textContent('#keeperSay')).includes('Thank you'), 'keeper delivers the reward message');
+  ok(await k.locator('#keeperActions a[href^="mailto:"]').count() === 1, 'reward offers a mail link');
+  await k.click('#langBtn');
+  ok((await k.textContent('#keeperSay')).includes('Cảm ơn'), 'keeper speaks Vietnamese after switching');
+  await k.click('#langBtn');
+  await k.evaluate(() => localStorage.removeItem('buoys'));
+  ok(ke.length === 0, 'no errors in chart/keeper ' + JSON.stringify(ke));
 
   // phone: menu
   const ph = await b.newContext({ viewport: { width: 390, height: 844 } });

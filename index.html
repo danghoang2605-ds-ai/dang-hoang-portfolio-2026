@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dang Hoang | Data Science &amp; ML</title>
-<meta name="description" content="Dang Hoang studies Data Science and Mathematics at the University of Georgia and builds ML systems for healthcare, computer vision, and geospatial research.">
+<meta name="description" content="Dang Hoang studies Data Science and Mathematics at the University of Georgia and builds ML systems for storms, water, and patients.">
 <meta name="author" content="Dang Hoang">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#eef4f2">
 <link rel="canonical" href="https://danghoang2605-ds-ai.github.io/dang-hoang-portfolio-2026/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danghoang2605-ds-ai.github.io/dang-hoang-portfolio-2026/">
 <meta property="og:title" content="Dang Hoang, Data Science & ML">
-<meta property="og:description" content="ML systems for healthcare, computer vision, and geospatial research.">
+<meta property="og:description" content="ML for storms, water, and patients. A charted portfolio.">
 <meta property="og:image" content="https://danghoang2605-ds-ai.github.io/dang-hoang-portfolio-2026/assets/img/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <script>
 (function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
-if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+if(t!=='dark'&&t!=='light')t='light';
 document.documentElement.dataset.theme=t;})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -31,11 +31,8 @@ document.documentElement.dataset.theme=t;})();
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="logo" href="#top" aria-label="Dang Hoang">
-      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <path class="lm-beam" d="M13.4 11.2 2.5 6.4M13.4 13.6H2.5M13.4 16 2.5 20.8M18.6 11.2l10.9-4.8M18.6 13.6h10.9M18.6 16l10.9 4.8"/>
-        <path class="lm-body" d="M13.2 10.5h5.6v3.8h-5.6zM12.4 14.3h7.2l1.6 13.2H10.8zM11.6 19h8.8M16 7.2v3.3M14.2 7.2h3.6M8.6 27.5h14.8"/>
-      </svg>
-      <span>Dang Hoang</span>
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#sym-light"/></svg>
+      <span class="logo-t">Dang Hoang</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#work" data-i18n="nav.work">Work</a>
@@ -45,20 +42,19 @@ document.documentElement.dataset.theme=t;})();
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="nav-tools">
-      <button class="search-btn" id="openPalette" type="button" data-i18n-attr="aria-label:nav.searchAria">
+      <button class="tool" id="openPalette" type="button" data-i18n-attr="aria-label:nav.searchAria">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
-        <span class="search-label" data-i18n="nav.search">Search</span>
-        <kbd class="kbd" id="kbdHint">/</kbd>
+        <span class="tool-t" data-i18n="nav.search">Search</span>
       </button>
-      <button class="text-btn" id="langBtn" type="button" data-i18n-attr="aria-label:nav.langAria" lang="vi"><span class="lang-full" data-i18n="nav.lang">Tiếng Việt</span><span class="lang-short" aria-hidden="true" data-i18n="nav.langShort">VI</span></button>
-      <button class="icon-btn" id="presentBtn" type="button" data-i18n-attr="aria-label:nav.presentAria;title:nav.presentAria">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M10 8.5v4l3.5-2z"/></svg>
+      <button class="tool" id="langBtn" type="button" data-i18n-attr="aria-label:nav.langAria" lang="vi"><span class="lang-full" data-i18n="nav.lang">Tiếng Việt</span><span class="lang-short" aria-hidden="true" data-i18n="nav.langShort">VI</span></button>
+      <button class="tool sq" id="presentBtn" type="button" data-i18n-attr="aria-label:nav.presentAria;title:nav.presentAria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M10 8.5v4l3.5-2z"/></svg>
       </button>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme">
+      <button class="tool sq" id="themeBtn" type="button" aria-label="Switch to night chart">
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <button class="tool sq menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
@@ -73,90 +69,81 @@ document.documentElement.dataset.theme=t;})();
 </header>
 
 <main id="main">
-<section class="hero slide" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
+<!-- ===== chart hero ===== -->
+<section class="hero slide" id="top" aria-labelledby="heroName">
+  <div class="chart" id="chart">
+    <canvas id="chartCanvas" aria-hidden="true"></canvas>
+    <svg class="chart-ink" id="chartInk" aria-hidden="true"></svg>
+    <p class="area-name" aria-hidden="true">H Ả I &nbsp; Đ Ă N G</p>
+    <p class="readout" id="readout" aria-hidden="true"></p>
+    <div class="cartouche">
       <p class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Open to Summer 2027 internships in AI/ML and data science</span></p>
-      <h1><span data-i18n="hero.h1a">I build ML systems for </span><span class="hl" data-i18n="hero.h1b">healthcare, vision</span><span data-i18n="hero.h1c"> and geospatial research.</span></h1>
-      <p class="lead" data-i18n="hero.lead">I study Data Science and Mathematics at UGA's Morehead Honors College.</p>
+      <h1 id="heroName">Dang Hoang</h1>
+      <p class="thesis"><span data-i18n="hero.h1a">I build ML systems for </span><em data-i18n="hero.h1b">storms, water and patients</em><span data-i18n="hero.h1c">.</span></p>
+      <p class="lead" data-i18n="hero.lead"></p>
       <div class="cta-row">
-        <a class="btn primary" href="#work" data-i18n="hero.cta">See the work</a>
+        <a class="btn primary" href="#work" data-i18n="hero.cta">See the charted work</a>
         <a class="btn" href="DangHoang_Resume.pdf" target="_blank" rel="noopener" data-i18n="hero.resume">Resume (PDF)</a>
         <button class="btn" type="button" data-copy-email data-i18n="hero.copy">Copy email</button>
       </div>
-      <p class="hero-links">
-        <a href="https://github.com/danghoang2605-ds-ai" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/dang-hoang-048a6637a/" target="_blank" rel="noopener">LinkedIn</a>
-        <span class="muted" data-i18n="hero.loc">Athens, Georgia</span>
-      </p>
+      <p class="cart-foot"><span data-i18n="hero.loc">Athens, Georgia</span> · <a href="https://github.com/danghoang2605-ds-ai" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/dang-hoang-048a6637a/" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
-    <figure class="lh" id="lighthouse" data-i18n-attr="aria-label:lh.aria">
-      <svg viewBox="0 0 420 440" aria-hidden="true">
-        <defs>
-          <linearGradient id="bmR" x1="0" x2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
-          <linearGradient id="bmL" x1="1" x2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
-          <radialGradient id="glow"><stop offset="0" stop-color="currentColor" stop-opacity=".5"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
-        </defs>
-        <g class="lh-light">
-          <g class="lh-beams" id="beams">
-            <polygon points="210,138 420,92 420,184" fill="url(#bmR)"/>
-            <polygon points="210,138 0,92 0,184" fill="url(#bmL)"/>
-          </g>
-          <circle cx="210" cy="138" r="46" fill="url(#glow)"/>
-          <circle cx="210" cy="138" r="7" fill="currentColor"/>
-        </g>
-        <g class="lh-line">
-          <path d="M210 74v14M203 74h14M190 116 210 90l20 26ZM193 116h34v42h-34ZM204 116v42M216 116v42M178 158h64v10h-64ZM178 150h64M178 158v-8M188 158v-8M198 158v-8M208 158v-8M218 158v-8M228 158v-8M242 158v-8M187 168h46l14 196h-74ZM184 210h52M181 260h58M177 312h66M203 230h14v22h-14ZM201 286h18v24h-18ZM206 340h8v24h-8Z"/>
-        </g>
-        <g class="lh-rock"><path d="M120 364h180l26 22H96ZM150 364l-12 22M262 364l14 22"/></g>
-        <g class="lh-sea">
-          <path d="M30 404q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/>
-          <path class="f" d="M60 424q20-7 40 0t40 0 40 0 40 0 40 0 40 0 40 0"/>
-        </g>
-      </svg>
-      <figcaption><b lang="vi">Hải Đăng</b> <span data-i18n="lh.caption">means “lighthouse” in Vietnamese</span></figcaption>
-    </figure>
+    <button class="buoy" type="button" data-buoy="1" style="--bx:78%;--by:70%" data-i18n-attr="aria-label:buoy.aria"></button>
   </div>
 </section>
 
+<!-- ===== soundings ===== -->
 <section class="numbers slide" id="numbers" aria-labelledby="numbersTitle">
   <div class="wrap">
-    <h2 class="sec-sm" id="numbersTitle" data-i18n="num.title">Numbers from the work</h2>
-    <p class="sec-note" data-i18n="num.note">Each one opens the project it came from.</p>
-    <ul class="num-list" id="numList"></ul>
+    <div class="sec-head">
+      <h2 class="sec" id="numbersTitle" data-i18n="num.title">Soundings</h2>
+      <p class="sec-note" data-i18n="num.note">Depths measured in the work. Each one opens the project it came from.</p>
+    </div>
+    <ul class="soundings" id="numList"></ul>
   </div>
 </section>
 
+<!-- ===== work ===== -->
 <section id="work" class="slide" aria-labelledby="workTitle">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="sec" id="workTitle" data-i18n="work.title">Selected work</h2>
+      <h2 class="sec" id="workTitle" data-i18n="work.title">Charted work</h2>
       <p class="sec-note" id="workCount" aria-live="polite"></p>
     </div>
     <div class="filters" id="filters" role="toolbar" data-i18n-attr="aria-label:work.filterAria"></div>
-    <div class="proj-grid" id="projGrid"></div>
+    <div class="insets" id="projGrid"></div>
+    <button class="buoy inline" type="button" data-buoy="2" data-i18n-attr="aria-label:buoy.aria"></button>
     <noscript><p>This list needs JavaScript. The <a href="DangHoang_Resume.pdf">resume PDF</a> has the same projects.</p></noscript>
   </div>
 </section>
 
+<!-- ===== experience ===== -->
 <section id="experience" class="slide" aria-labelledby="expTitle">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="sec" id="expTitle" data-i18n="exp.title">Experience</h2>
+      <h2 class="sec" id="expTitle" data-i18n="exp.title">Track</h2>
       <div class="seg" id="expFilter" role="radiogroup" data-i18n-attr="aria-label:exp.aria">
         <button type="button" role="radio" aria-checked="true" data-type="all" data-i18n="exp.all">All</button>
         <button type="button" role="radio" aria-checked="false" data-type="industry" data-i18n="exp.industry">Industry</button>
         <button type="button" role="radio" aria-checked="false" data-type="research" data-i18n="exp.research">Research</button>
       </div>
     </div>
-    <ol class="timeline" id="timeline"></ol>
+    <div class="track-wrap">
+      <svg class="track-line" id="trackLine" aria-hidden="true" preserveAspectRatio="none"><path id="trackPath"/></svg>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+    <button class="buoy inline right" type="button" data-buoy="3" data-i18n-attr="aria-label:buoy.aria"></button>
   </div>
 </section>
 
+<!-- ===== about ===== -->
 <section id="about" class="slide" aria-labelledby="aboutTitle">
   <div class="wrap about-grid">
     <div class="about-side">
-      <img class="headshot" src="assets/img/headshot.webp" alt="Dang Hoang" width="640" height="640" decoding="async">
+      <figure class="portrait">
+        <img class="headshot" src="assets/img/headshot.webp" alt="Dang Hoang" width="640" height="640" decoding="async">
+        <figcaption data-i18n="about.photoCap">Athens, Georgia. More field photos coming.</figcaption>
+      </figure>
       <dl class="edu">
         <dt data-i18n="edu.degree">Degree</dt><dd data-i18n="edu.degreeV">B.S. Data Science &amp; Mathematics, minor in Business</dd>
         <dt data-i18n="edu.school">School</dt><dd data-i18n="edu.schoolV">University of Georgia, Morehead Honors College</dd>
@@ -167,42 +154,49 @@ document.documentElement.dataset.theme=t;})();
     </div>
     <div class="about-main">
       <h2 class="sec" id="aboutTitle" data-i18n="about.title">About</h2>
-      <p data-i18n="about.p1"></p>
-      <p data-i18n="about.p2"></p>
-      <p data-i18n="about.p3"></p>
-      <h3 class="sub" data-i18n="about.awards">Awards</h3>
-      <ul class="awards" id="awards"></ul>
+      <p class="about-p" data-i18n="about.p1"></p>
+      <p class="about-p" data-i18n="about.p2"></p>
+      <p class="about-p" data-i18n="about.p3"></p>
+      <h3 class="sub" data-i18n="about.awards">Light list</h3>
+      <table class="light-list">
+        <thead><tr><th scope="col" data-i18n="ll.no">No.</th><th scope="col" data-i18n="ll.name">Award</th><th scope="col" data-i18n="ll.from">Awarded by</th></tr></thead>
+        <tbody id="awards"></tbody>
+      </table>
       <h3 class="sub" data-i18n="about.leadership">Leadership</h3>
       <ul class="lead-list" id="leadership"></ul>
+      <button class="buoy inline" type="button" data-buoy="4" data-i18n-attr="aria-label:buoy.aria"></button>
     </div>
   </div>
 </section>
 
+<!-- ===== skills legend ===== -->
 <section id="skills" class="slide" aria-labelledby="skillsTitle">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="sec" id="skillsTitle" data-i18n="skills.title">Skills, with receipts</h2>
+      <h2 class="sec" id="skillsTitle" data-i18n="skills.title">Legend</h2>
       <p class="sec-note" data-i18n="skills.note">Pick a tool to see where I used it.</p>
     </div>
     <div class="skills-grid">
       <div class="skill-groups" id="skillGroups"></div>
       <aside class="skill-result" id="skillResult" aria-live="polite"></aside>
     </div>
+    <button class="buoy inline right" type="button" data-buoy="5" data-i18n-attr="aria-label:buoy.aria"></button>
   </div>
 </section>
 
+<!-- ===== contact ===== -->
 <section id="contact" class="slide" aria-labelledby="contactTitle">
   <div class="wrap contact-grid">
     <div>
-      <h2 class="sec" id="contactTitle" data-i18n="contact.title">Let's talk</h2>
+      <h2 class="sec" id="contactTitle" data-i18n="contact.title">Message in a bottle</h2>
       <p class="lead" data-i18n="contact.lead"></p>
       <div class="email-row">
         <a class="email" href="mailto:danghai.hoang.work@gmail.com">danghai.hoang.work@gmail.com</a>
         <button class="btn sm" type="button" data-copy-email data-i18n="contact.copy">Copy</button>
       </div>
-      <p class="hero-links">
-        <a href="https://www.linkedin.com/in/dang-hoang-048a6637a/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/danghoang2605-ds-ai" target="_blank" rel="noopener">GitHub</a>
+      <p class="cart-foot">
+        <a href="https://www.linkedin.com/in/dang-hoang-048a6637a/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://github.com/danghoang2605-ds-ai" target="_blank" rel="noopener">GitHub</a> ·
         <a href="DangHoang_Resume.pdf" target="_blank" rel="noopener" data-i18n="hero.resume">Resume (PDF)</a>
       </p>
     </div>
@@ -239,17 +233,45 @@ document.documentElement.dataset.theme=t;})();
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>© 2026 Dang Hoang</span>
-    <span class="muted foot-keys"><kbd class="kbd">/</kbd> <span data-i18n="foot.search">to search</span> · <kbd class="kbd">P</kbd> <span data-i18n="foot.present">to present</span></span>
+    <span>© 2026 Dang Hoang · <span data-i18n="foot.chart">Chart drawn in Athens, GA</span></span>
+    <span class="foot-keys"><kbd class="kbd">/</kbd> <span data-i18n="foot.search">to search</span> · <kbd class="kbd">P</kbd> <span data-i18n="foot.present">to present</span></span>
     <a href="#top" data-i18n="foot.top">Back to top</a>
   </div>
 </footer>
 
+<!-- ===== lighthouse keeper (companion) ===== -->
+<div class="keeper" id="keeper">
+  <section class="keeper-panel" id="keeperPanel" hidden aria-labelledby="kpTitle">
+    <header class="kp-head">
+      <h2 id="kpTitle" data-i18n="keeper.title">The keeper</h2>
+      <button class="tool sq" type="button" id="keeperClose" data-i18n-attr="aria-label:pd.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <p class="kp-say" id="keeperSay" aria-live="polite"></p>
+    <div class="kp-buoys">
+      <p class="kp-label"><span data-i18n="keeper.buoys">Buoys lit</span> <b id="buoyCount">0/6</b></p>
+      <ol class="buoy-row" id="buoyRow"></ol>
+    </div>
+    <div class="kp-actions" id="keeperActions"></div>
+  </section>
+  <button class="keeper-btn" id="keeperBtn" type="button" aria-expanded="false" aria-controls="keeperPanel" data-i18n-attr="aria-label:keeper.open">
+    <svg viewBox="0 0 64 64" aria-hidden="true" class="keeper-svg">
+      <g class="k-beams"><path d="M32 18 64 10v16Z"/><path d="M32 18 0 10v16Z"/></g>
+      <g class="k-body">
+        <path d="M32 6v4M28 6h8"/><path d="M26 15 32 9l6 6Z"/><path d="M27 15h10v7H27Z"/>
+        <path d="M24 22h16v3H24Z"/><path d="M27 25h10l3 31H24Z"/><path d="M26 36h12M25 46h14"/><path d="M18 56h28"/>
+      </g>
+      <circle class="k-lamp" cx="32" cy="18.5" r="2.4"/>
+      <g class="k-eyes"><circle cx="29.5" cy="31" r="1.1"/><circle cx="34.5" cy="31" r="1.1"/></g>
+    </svg>
+    <span class="keeper-badge" id="keeperBadge">0/6</span>
+  </button>
+</div>
+
 <!-- presentation controls -->
 <div class="present-bar" id="presentBar" hidden>
-  <button class="icon-btn" type="button" id="prPrev" data-i18n-attr="aria-label:pd.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="tool sq" type="button" id="prPrev" data-i18n-attr="aria-label:pd.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
   <span class="present-pos" id="prPos" aria-live="polite"></span>
-  <button class="icon-btn" type="button" id="prNext" data-i18n-attr="aria-label:pd.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <button class="tool sq" type="button" id="prNext" data-i18n-attr="aria-label:pd.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   <span class="present-hint" data-i18n="present.hint"></span>
   <button class="btn sm" type="button" id="prExit" data-i18n="present.exit">Exit</button>
 </div>
@@ -258,11 +280,11 @@ document.documentElement.dataset.theme=t;})();
 <dialog class="sheet" id="projDialog" aria-labelledby="pdTitle">
   <div class="sheet-in">
     <div class="sheet-bar">
-      <button class="icon-btn" type="button" id="pdPrev" data-i18n-attr="aria-label:pd.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-      <button class="icon-btn" type="button" id="pdNext" data-i18n-attr="aria-label:pd.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button class="tool sq" type="button" id="pdPrev" data-i18n-attr="aria-label:pd.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="tool sq" type="button" id="pdNext" data-i18n-attr="aria-label:pd.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       <span class="sheet-pos" id="pdPos"></span>
       <button class="btn sm" type="button" id="pdShare" data-i18n="pd.share">Copy link</button>
-      <button class="icon-btn" type="button" id="pdClose" data-i18n-attr="aria-label:pd.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button class="tool sq" type="button" id="pdClose" data-i18n-attr="aria-label:pd.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div id="pdBody"></div>
   </div>
@@ -284,9 +306,25 @@ document.documentElement.dataset.theme=t;})();
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- shared symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sym-light" viewBox="0 0 32 32">
+    <path class="sym-flare" d="M16 15c-2.4-3-3.6-6.4-3.6-8.6a3.6 3.6 0 0 1 7.2 0c0 2.2-1.2 5.6-3.6 8.6Z"/>
+    <circle class="sym-dot" cx="16" cy="18" r="2.2"/>
+    <path class="sym-base" d="M9 27h14M12 27l2.2-6.5h3.6L20 27"/>
+  </symbol>
+  <symbol id="sym-buoy" viewBox="0 0 24 24">
+    <path class="b-body" d="M7 18h10l-2-9H9Z"/><path class="b-top" d="M12 9V5M10 5h4"/><path class="b-water" d="M3 20q2.25-1.5 4.5 0t4.5 0 4.5 0 4.5 0"/>
+  </symbol>
+</svg>
+
+<script src="assets/vendor/d3-array.min.js"></script>
+<script src="assets/vendor/d3-contour.min.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/core.js"></script>
+<script src="assets/js/chart.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/keeper.js"></script>
 </body>
 </html>

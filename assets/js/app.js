@@ -123,10 +123,11 @@
       ? '<div class="proj-media"><img src="assets/img/' + esc(p.img) + '.webp" alt="" loading="lazy" decoding="async" width="1400" height="788"></div>'
       : '<div class="proj-media ph" aria-hidden="true">' + placeholder(p) + '</div>';
     const badge = p.award ? '<span class="badge">' + ICON.award + esc(p.award) + '</span>' : '';
+    const no = String(S.projects.indexOf(p0) + 1).padStart(2, '0');
     return '<article class="proj' + (p.featured ? ' featured' : '') + '" data-id="' + esc(p.id) + '">' +
       '<button class="proj-open" type="button" aria-haspopup="dialog">' + media +
       '<div class="proj-body">' +
-      '<div class="proj-meta"><span>' + esc(p.context) + '</span>' + (p.dates ? '<span>' + esc(p.dates) + '</span>' : '') + badge + '</div>' +
+      '<div class="proj-meta"><span class="inset-no">No. ' + no + '</span><span>' + esc(p.context) + '</span>' + (p.dates ? '<span>' + esc(p.dates) + '</span>' : '') + badge + '</div>' +
       '<h3>' + esc(p.title) + '</h3>' +
       '<p>' + esc(p.summary) + '</p>' +
       '<div class="tags">' + p.skills.map((s) => '<span class="tag' + (s === activeSkill ? ' hit' : '') + '" data-skill="' + esc(s) + '">' + esc(s) + '</span>').join('') + '</div>' +
@@ -265,9 +266,40 @@
     }).join('');
   }
   tlEl.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openProject(b.dataset.open, b); });
+
+  /* track line: a vessel track through each position, drawn as the section scrolls */
+  const trackSvg = $('#trackLine'), trackPath = $('#trackPath');
+  function layoutTrack() {
+    if (!trackSvg) return;
+    const box = trackSvg.parentElement.getBoundingClientRect();
+    const pts = $$('.tl:not([hidden])', tlEl).map((li) => { const r = li.getBoundingClientRect(); return [14, r.top - box.top + 14]; });
+    trackSvg.setAttribute('viewBox', '0 0 40 ' + Math.max(1, Math.round(box.height)));
+    if (pts.length < 2) { trackPath.setAttribute('d', ''); delete trackPath.dataset.len; return; }
+    let d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (let i = 1; i < pts.length; i++) {
+      const y0 = pts[i - 1][1], y1 = pts[i][1], my = (y0 + y1) / 2, bend = i % 2 ? 30 : 2;
+      d += ' C' + bend + ' ' + my + ' ' + bend + ' ' + my + ' ' + pts[i][0] + ' ' + y1;
+    }
+    trackPath.setAttribute('d', d);
+    const len = trackPath.getTotalLength();
+    trackPath.style.strokeDasharray = len;
+    trackPath.dataset.len = len;
+    drawTrack();
+  }
+  function drawTrack() {
+    if (!trackPath || !trackPath.dataset.len) return;
+    const len = +trackPath.dataset.len;
+    const r = tlEl.getBoundingClientRect();
+    const k = REDUCE ? 1 : Math.max(0, Math.min(1, (innerHeight * 0.75 - r.top) / Math.max(1, r.height)));
+    trackPath.style.strokeDashoffset = (len * (1 - k)).toFixed(1);
+    $$('.tl:not([hidden])', tlEl).forEach((li) => li.classList.toggle('reached', REDUCE || li.getBoundingClientRect().top < innerHeight * 0.75));
+  }
+  addEventListener('scroll', drawTrack, { passive: true });
+  addEventListener('resize', () => requestAnimationFrame(layoutTrack));
   radioGroup($('#expFilter'), (b) => {
     expType = b.dataset.type;
     $$('.tl', tlEl).forEach((li) => { li.hidden = !(expType === 'all' || li.dataset.type === expType); });
+    layoutTrack();
   });
   function showRole(id) {
     const li = $('#role-' + id); if (!li) return;
@@ -325,8 +357,8 @@
   function renderAbout() {
     $('#awards').innerHTML = S.awards.map((a0, i) => {
       const a = C.award(a0, i);
-      return '<li>' + ICON.award + '<div><div class="t">' + esc(a.t) + '</div><div class="s">' + esc(a.s) +
-        (a.ref ? ' · <button type="button" data-open="' + esc(a.ref) + '">' + esc(t('about.seeProject')) + '</button>' : '') + '</div></div></li>';
+      return '<tr><td class="ll-no">' + (i + 1) + '</td><td class="ll-t">' + esc(a.t) +
+        (a.ref ? ' <button type="button" data-open="' + esc(a.ref) + '">' + esc(t('about.seeProject')) + '</button>' : '') + '</td><td class="ll-s">' + esc(a.s) + '</td></tr>';
     }).join('');
     $('#leadership').innerHTML = S.leadership.map((l0, i) => {
       const l = C.lead(l0, i);
@@ -387,13 +419,14 @@
         });
         const out = await res.json().catch(() => ({}));
         if (!res.ok || String(out.success) === 'false') {
-          if (/activat/i.test(out.message || '')) { setStatus(t('form.activate'), 'ok'); f.reset(); return; }
+          if (/activat/i.test(out.message || '')) { setStatus(t('form.activate'), 'ok'); f.reset(); document.dispatchEvent(new CustomEvent('portfolio:contact')); return; }
           throw new Error(out.message || 'status ' + res.status);
         }
         f.reset(); count.textContent = '0 / ' + msg.maxLength;
         $$('#topics [role="radio"]').forEach((b, i) => { b.setAttribute('aria-checked', String(i === 0)); b.tabIndex = i === 0 ? 0 : -1; });
         $('#cf-topic').value = 'Internship';
         setStatus(t('form.ok', { name: data.name }), 'ok');
+        document.dispatchEvent(new CustomEvent('portfolio:contact'));
       } catch (err) {
         setStatus(t('form.fail', { email: S.person.email }), 'err');
       } finally {
@@ -570,6 +603,8 @@
     if (current && dlg.open) renderProject(current);
   }
   renderAll();
-  C.onLang(() => { renderAll(); if (pal.open) renderPal(); });
+  requestAnimationFrame(layoutTrack);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutTrack);
+  C.onLang(() => { renderAll(); requestAnimationFrame(layoutTrack); if (pal.open) renderPal(); });
   routeHash();
 })();

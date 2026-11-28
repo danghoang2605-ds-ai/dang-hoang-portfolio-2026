@@ -324,3 +324,63 @@ window.I18N = {
     ]
   }
 };
+
+/* Chart edition: section names, keeper, buoys */
+Object.assign(window.I18N.ui.en, {
+  'hero.h1a': 'I build ML systems for ', 'hero.h1b': 'storms, water and patients', 'hero.h1c': '.',
+  'hero.cta': 'See the charted work',
+  'nav.toLight': 'Switch to day chart', 'nav.toDark': 'Switch to night chart',
+  'num.title': 'Soundings', 'num.note': 'Depths measured in the work. Each one opens the project it came from.',
+  'work.title': 'Charted work', 'exp.title': 'Track', 'skills.title': 'Legend', 'about.awards': 'Light list',
+  'll.no': 'No.', 'll.name': 'Award', 'll.from': 'Awarded by',
+  'about.photoCap': 'Athens, Georgia. More field photos coming.',
+  'contact.title': 'Message in a bottle', 'foot.chart': 'Chart drawn in Athens, GA',
+  'buoy.aria': 'Unlit buoy. Light it.', 'buoy.lit': 'Buoy lit',
+  'keeper.open': 'Open the lighthouse keeper', 'keeper.title': 'The keeper', 'keeper.buoys': 'Buoys lit',
+  'keeper.buoyOn': 'Buoy {n}: lit', 'keeper.buoyOff': 'Buoy {n}: not found yet',
+  'keeper.hello': "Hello. I keep this light. Six buoys are hidden around Dang's chart: five in the sections, and one you light by getting in touch. Want the tour?",
+  'keeper.lit': 'Buoy lit. That makes {n} of {t}.', 'keeper.contactLit': 'Contact made, so the last kind of buoy is lit: {n} of {t}.',
+  'keeper.already': 'That one is already burning.', 'keeper.toast': 'Buoy lit · {n}/{t}',
+  'keeper.reward': "Every buoy is lit and the whole coast is shining. Thank you for exploring this far. Hải Đăng is Dang's name; it means lighthouse. If you write to say you found them all, he will know you read everything.",
+  'keeper.rewardToast': 'All six buoys lit. The coast is lit up.',
+  'keeper.tour': 'Take the tour', 'keeper.next': 'Next stop', 'keeper.hintBtn': 'Hint',
+  'keeper.hint': "There's an unlit buoy right here. Look for the small red marker.",
+  'keeper.hintContact': 'Five found. The last one lights when you get in touch: send a message or copy the email.',
+  'keeper.mailBtn': 'Tell Dang you found them', 'keeper.mailSubject': 'I lit all six buoys',
+  'keeper.s.top': 'This is the chart. Move your pointer over it: the beam follows, and the readout shows where you are near Athens, Georgia.',
+  'keeper.s.numbers': 'Soundings are the depths printed on a chart. These six are measured in the work; click any to open its project.',
+  'keeper.s.work': 'Each inset is a project. Open one for details, or read the case study. Fallen trees and DataFest have demos you can play with.',
+  'keeper.s.experience': 'The track line is the route so far, from Hanoi to Athens. Filter it by industry or research.',
+  'keeper.s.about': 'The light list is every award, numbered like real lights on a chart.',
+  'keeper.s.skills': 'The legend explains the symbols. Pick a tool and every place it was used lights up.',
+  'keeper.s.contact': 'Message in a bottle. Sending one, or copying the email, lights the last buoy.'
+});
+Object.assign(window.I18N.ui.vi, {
+  'hero.h1a': 'Mình xây hệ thống ML cho ', 'hero.h1b': 'bão, nước và bệnh nhân', 'hero.h1c': '.',
+  'hero.cta': 'Xem hải đồ dự án',
+  'nav.toLight': 'Chuyển sang hải đồ ngày', 'nav.toDark': 'Chuyển sang hải đồ đêm',
+  'num.title': 'Độ sâu', 'num.note': 'Những con số đo được trong công việc. Bấm vào mỗi số để mở dự án tương ứng.',
+  'work.title': 'Hải đồ dự án', 'exp.title': 'Hải trình', 'skills.title': 'Chú giải', 'about.awards': 'Danh sách đèn biển',
+  'll.no': 'Số', 'll.name': 'Giải thưởng', 'll.from': 'Đơn vị trao',
+  'about.photoCap': 'Athens, Georgia. Ảnh thực địa sẽ được bổ sung.',
+  'contact.title': 'Thư trong chai', 'foot.chart': 'Hải đồ vẽ tại Athens, GA',
+  'buoy.aria': 'Phao chưa sáng. Bấm để thắp.', 'buoy.lit': 'Phao đã sáng',
+  'keeper.open': 'Mở người gác hải đăng', 'keeper.title': 'Người gác đèn', 'keeper.buoys': 'Phao đã thắp',
+  'keeper.buoyOn': 'Phao {n}: đã sáng', 'keeper.buoyOff': 'Phao {n}: chưa tìm thấy',
+  'keeper.hello': 'Chào bạn, mình là người gác ngọn đèn này. Có sáu chiếc phao giấu quanh hải đồ của Đăng: năm chiếc trong các phần, chiếc cuối sáng lên khi bạn liên lạc. Đi tham quan một vòng nhé?',
+  'keeper.lit': 'Đã thắp một phao. Vậy là {n}/{t}.', 'keeper.contactLit': 'Đã liên lạc, phao cuối cùng sáng lên: {n}/{t}.',
+  'keeper.already': 'Phao này đã sáng rồi.', 'keeper.toast': 'Đã thắp phao · {n}/{t}',
+  'keeper.reward': 'Tất cả phao đã sáng, cả bờ biển rực lên rồi. Cảm ơn bạn đã khám phá tới tận đây. Hải Đăng là tên của Đăng, nghĩa là ngọn hải đăng. Nếu bạn viết thư báo đã tìm đủ, Đăng sẽ biết bạn đã đọc hết mọi thứ.',
+  'keeper.rewardToast': 'Đủ sáu phao. Cả bờ biển đã sáng.',
+  'keeper.tour': 'Tham quan', 'keeper.next': 'Điểm tiếp theo', 'keeper.hintBtn': 'Gợi ý',
+  'keeper.hint': 'Có một phao chưa sáng ngay đây. Tìm chiếc phao nhỏ màu đỏ nhé.',
+  'keeper.hintContact': 'Bạn đã tìm được năm. Chiếc cuối sáng khi bạn liên lạc: gửi lời nhắn hoặc copy email.',
+  'keeper.mailBtn': 'Báo Đăng là bạn đã tìm đủ', 'keeper.mailSubject': 'Mình đã thắp đủ sáu phao',
+  'keeper.s.top': 'Đây là hải đồ. Di chuột trên đó: tia sáng sẽ đi theo, và góc dưới hiện tọa độ quanh Athens, Georgia.',
+  'keeper.s.numbers': 'Trên hải đồ, các con số độ sâu được in khắp mặt nước. Sáu con số này đo từ chính các dự án; bấm vào để mở.',
+  'keeper.s.work': 'Mỗi khung là một dự án. Mở để xem chi tiết, hoặc đọc case study. Dự án cây đổ và DataFest có demo để bạn thử.',
+  'keeper.s.experience': 'Đường hải trình là chặng đường tới giờ, từ Hà Nội tới Athens. Lọc theo doanh nghiệp hoặc nghiên cứu.',
+  'keeper.s.about': 'Danh sách đèn biển là các giải thưởng, đánh số như đèn thật trên hải đồ.',
+  'keeper.s.skills': 'Phần chú giải giải thích các ký hiệu. Chọn một công cụ, mọi nơi đã dùng nó sẽ sáng lên.',
+  'keeper.s.contact': 'Thư trong chai. Gửi một lời nhắn, hoặc copy email, sẽ thắp chiếc phao cuối cùng.'
+});

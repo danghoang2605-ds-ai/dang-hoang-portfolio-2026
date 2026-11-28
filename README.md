@@ -6,13 +6,13 @@ Personal portfolio for Dang Hoang, Data Science & Mathematics at the University 
 
 ## What's on the page
 
-- **English / Tiếng Việt**: the language button switches the whole site. Share a Vietnamese link with `?lang=vi`.
-- **Presentation mode** (`P` or the screen icon): full screen, ↓ scrolls through a section, → jumps to the next, Esc exits.
-- **Case studies** (`case.html?p=<id>`): problem, what I built, results, role, tools. Interactive demos on two of them: the fallen-tree pipeline stepper and frustum volume calculator, and the DataFest chart with a table view.
-- **Search** (`/` or `Ctrl/⌘ K`): projects, roles, skills, and actions (copy email, resume, language, theme, present).
-- **Project details** open in a dialog with previous/next and a shareable link like `#p/orion`.
-- **Skills explorer**, **linked numbers**, experience filter, light and dark themes.
-- **Contact form** sends straight to email through FormSubmit.
+The site is drawn as a coastal nautical chart (Dang's Vietnamese name, Hải Đăng, means lighthouse). Day = paper chart, night = ECDIS night palette. See `DESIGN.md`.
+
+- **Chart hero**: depth contours generated from a seeded noise field (d3-contour, bundled in `assets/vendor/`), soundings, a compass rose, a light flashing its real characteristic (Fl W 4s), a beam that follows the pointer, and a live lat/long readout centred on Athens, GA.
+- **The keeper**: a lighthouse companion docked in the corner. It comments on the section you're in, gives a tour, gives hints, and tracks the buoy hunt.
+- **Buoy hunt**: five buoys hidden in sections plus one lit by getting in touch (sending a message or copying the email). All six light up the coast and unlock a thank-you note.
+- **Sections in chart language**: Soundings (numbers), Charted work (project insets), Track (experience, drawn as you scroll), Light list (awards), Legend (skills), Message in a bottle (contact).
+- **English / Tiếng Việt** (`?lang=vi`), **presentation mode** (`P`), **search** (`/` or `Ctrl/⌘ K`), case studies with demos, project dialogs with shareable links like `#p/orion`.
 
 ## Updating content
 
@@ -29,4 +29,4 @@ python3 -m http.server 8765 &
 node tests/site.test.js   # needs Playwright
 ```
 
-The suite (85 checks) covers dead links, broken images, junk text like `undefined`, both languages, every case page and demo, presentation mode, the form (with the network mocked, so tests never send email), keyboard use, and the phone layout.
+The suite (101 checks) covers dead links, broken images, junk text like `undefined`, both languages, the chart, the keeper and buoy hunt, every case page and demo, presentation mode, the form (with the network mocked, so tests never send email), keyboard use, and the phone layout.
