@@ -199,6 +199,8 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   ok((await cs.textContent('#ddTable')).includes('96%'), 'table holds the data');
   await cs.goto(URL + 'case.html?p=nope', { waitUntil: 'networkidle' });
   ok((await cs.textContent('h1')).includes('does not exist'), 'unknown case id shows a friendly message');
+  await cs.goto(URL + 'case.html?p=medparcours', { waitUntil: 'networkidle' });
+  ok(/commons\.wikimedia\.org/.test(await cs.getAttribute('.case-img figcaption a', 'href') || ''), 'temporary photos carry their credit and source link');
   ok(ce.length === 0, 'no errors on case pages ' + JSON.stringify(ce));
 
   // chart + keeper + buoys

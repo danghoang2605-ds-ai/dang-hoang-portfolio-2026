@@ -152,7 +152,7 @@
       '<p class="lead">' + esc(p.summary) + '</p>' +
       (p.results ? '<dl class="results">' + p.results.map((r) => '<div><dt>' + esc(r[1]) + '</dt><dd>' + esc(r[0]) + '</dd></div>').join('') + '</dl>' : '') +
       '</header>' +
-      (p.img ? '<figure class="case-img wrap"><img src="assets/img/' + esc(p.img) + '.webp" alt="" width="1400" height="788"></figure>' : '') +
+      (p.img ? '<figure class="case-img wrap"><img src="assets/img/' + esc(p.img) + '.webp" alt="" width="1400" height="788">' + (p.credit ? '<figcaption><a href="' + esc(p.credit.url) + '" target="_blank" rel="noopener">' + esc(p.credit.text) + '</a></figcaption>' : '') + '</figure>' : '') +
       '<div class="wrap case-grid">' +
       '<div class="case-body">' +
       '<section><h2>' + esc(t('case.problem')) + '</h2><p>' + esc(p.body) + '</p></section>' +

@@ -32,10 +32,12 @@ One world. A real-time WebGL sea sits behind the whole page (`assets/js/ocean.js
 
 ## Type
 - **Bodoni Moda** for display (name, headings, numbers, italics for captions). Optical size pinned to `opsz 22` so hairlines survive 1x screens and projectors.
-- **Be Vietnam Pro** for body and UI (designed in Vietnam; first-class Vietnamese diacritics).
+- **Be Vietnam Pro** for body and UI.
+- **Nothing You Could Do** (handwriting) for exactly two marks: the hero note "Hải Đăng means lighthouse" with its self-drawing arrow toward the lighthouse, and the signature at the end of About. Keep it to marks a person would actually write; never body text.
 
 ## Surfaces and motion
 - Projects without a picture get a lamp-lit night plate with a large italic plate number.
+- Lamp light: on hover, a soft gold glow follows the pointer across cards.
 - Cards: one hairline, radius 20, three-layer shadow. No blur over the moving sea except the nav (performance).
 - Pills for every control; press scales to .97, hover lifts 1px.
 - Inertial scroll (Lenis) with every programmatic scroll routed through it; content eases in once (opacity, rise, blur); numbers count up; dialogs materialize; the nav indicator glides; day/night spreads as a circle from the switch.

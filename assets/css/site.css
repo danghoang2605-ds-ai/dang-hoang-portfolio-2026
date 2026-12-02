@@ -607,3 +607,10 @@ html.no-webgl #seaBtn{display:none}
 .proj::after,.num-btn::after,.tl::after,.panel::after,.form::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s var(--ease);
   background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(255,201,103,.085),transparent 45%)}
 .proj:hover::after,.num-btn:hover::after,.tl:hover::after,.panel:hover::after,.form:hover::after{opacity:1}
+
+/* photo credits (stock and archive images until Dang's own photos arrive) */
+.proj-media,.pd-media{position:relative}
+.credit{position:absolute;right:10px;bottom:8px;z-index:2;font-size:10.5px;line-height:1.2;color:rgba(241,235,221,.82);background:rgba(7,11,18,.55);padding:3px 8px;border-radius:999px;text-decoration:none;backdrop-filter:blur(4px)}
+.credit:hover{color:var(--ink);background:rgba(7,11,18,.8)}
+.case-img figcaption{margin-top:10px;font-size:13px;color:var(--faint)}
+.case-img figcaption a{color:var(--faint)}

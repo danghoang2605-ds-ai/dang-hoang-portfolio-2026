@@ -97,7 +97,8 @@ window.SITE = {
     {
       id: 'medparcours', featured: true,
       title: 'MedParcours AI', award: '1st Place',
-      context: 'Vietnamese Students HackAIthon', dates: 'Mar – Sep 2026',
+      context: 'Vietnamese Students HackAIthon', dates: 'Mar – Sep 2026', img: 'medparcours',
+      credit: { text: 'Treatment chart of Elizabeth Hughes, 1922 · Thomas Fisher Rare Book Library, CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Chart_for_Elizabeth_Hughes_(12308739143).jpg' },
       cats: ['healthcare', 'llm'],
       summary: "Clinical decision support that rebuilds a patient's treatment history from scattered records in 30 seconds, with dosing and contraindication checks run by fixed rules.",
       body: 'I wanted the LLM kept away from anything safety-critical. It reads and summarizes; plain rules decide doses.',

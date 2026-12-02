@@ -141,7 +141,7 @@
   function projCard(p0) {
     const p = C.proj(p0);
     const media = p.img
-      ? '<div class="proj-media"><img src="assets/img/' + esc(p.img) + '.webp" alt="" loading="lazy" decoding="async" width="1400" height="788"></div>'
+      ? '<div class="proj-media"><img src="assets/img/' + esc(p.img) + '.webp" alt="" loading="lazy" decoding="async" width="1400" height="788">' + (p.credit ? '<span class="credit">' + esc(p.credit.text) + '</span>' : '') + '</div>'
       : '<div class="proj-media ph" aria-hidden="true">' + placeholder(p) + '</div>';
     const badge = p.award ? '<span class="badge">' + ICON.award + esc(p.award) + '</span>' : '';
     const no = String(S.projects.indexOf(p0) + 1).padStart(2, '0');
@@ -204,7 +204,7 @@
     }).join('');
     const role = S.experience.find((e) => e.project === p.id);
     pdBody.innerHTML =
-      (p.img ? '<div class="pd-media"><img src="assets/img/' + esc(p.img) + '.webp" alt="" width="1400" height="788"></div>' : '') +
+      (p.img ? '<figure class="pd-media"><img src="assets/img/' + esc(p.img) + '.webp" alt="" width="1400" height="788">' + (p.credit ? '<a class="credit" href="' + esc(p.credit.url) + '" target="_blank" rel="noopener">' + esc(p.credit.text) + '</a>' : '') + '</figure>' : '') +
       '<div class="pd">' +
       '<div class="proj-meta"><span>' + esc(p.context) + '</span>' + (p.dates ? '<span>' + esc(p.dates) + '</span>' : '') +
       (p.award ? '<span class="badge">' + ICON.award + esc(p.award) + '</span>' : '') + '</div>' +
