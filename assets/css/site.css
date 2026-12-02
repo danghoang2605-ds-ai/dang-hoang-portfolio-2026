@@ -60,7 +60,6 @@ html.no-webgl #ocean{display:none}
 
 /* ===== type ===== */
 .sec{font-family:var(--display);font-weight:500;font-size:clamp(46px,6.6vw,96px);line-height:.95;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-html[lang="vi"] .sec{line-height:1.08;letter-spacing:-.01em}
 .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:56px}
 .sec-note{font-family:var(--display);font-style:italic;font-size:20px;color:var(--muted);max-width:42ch;text-shadow:0 1px 16px rgba(0,0,0,.5)}
 h3.sub{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:-.01em;margin:56px 0 18px}
@@ -129,8 +128,8 @@ h3.sub{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:
 .mobile-menu[hidden]{display:none}
 .mobile-menu a{font-family:var(--display);font-size:28px;text-decoration:none;padding:10px 2px;border-bottom:1px solid var(--line)}
 .mobile-menu a:last-child{border-bottom:0}
-.lang-short{display:none}
-@media(max-width:1080px){.tool-t,.lang-full{display:none}.lang-short{display:inline}#openPalette,#langBtn{width:40px;justify-content:center;padding:0}}
+
+@media(max-width:1080px){.tool-t{display:none}#openPalette{width:40px;justify-content:center;padding:0}}
 @media(max-width:900px){.nav-links{display:none}.nav-tools{margin-left:auto}.menu-btn{display:inline-flex!important}}
 @media(min-width:901px){.mobile-menu{display:none!important}}
 @media(max-width:400px){#presentBtn{display:none}}
@@ -440,7 +439,6 @@ dialog::backdrop{background:rgba(3,5,9,.62);backdrop-filter:blur(6px);animation:
 .back-link{border:0}
 .case-head{padding-top:72px;padding-bottom:32px}
 .case-head h1{font-family:var(--display);font-weight:500;font-size:clamp(46px,7vw,100px);line-height:.95;letter-spacing:-.025em;margin:14px 0 22px;max-width:16ch;text-wrap:balance}
-html[lang="vi"] .case-head h1{line-height:1.08}
 .case-head .lead{font-family:var(--display);font-size:22px;line-height:1.45;max-width:58ch;color:var(--muted)}
 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:36px}
 .results>div{padding:20px 22px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column-reverse;gap:6px}

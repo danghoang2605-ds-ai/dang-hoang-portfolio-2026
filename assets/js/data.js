@@ -86,7 +86,7 @@ window.SITE = {
       context: 'Health-tech company whose hospital information system runs in 30+ facilities for 4M+ patients.',
       points: [
         'Built LLM tools that draft discharge summaries and daily progress notes from 16,000 encounter notes. Report time for physicians across Hanoi facilities dropped from 15 minutes to 3.',
-        'Built a patient-facing chatbot that answers 500 questions a day on departments, schedules, and insurance, taking repetitive calls off the reception desk. Also shipped a 3D indoor map piloted at 10+ hospitals.'
+        'Built a patient-facing chatbot that answers 500 questions a day on departments, schedules, and insurance, so the reception desk gets fewer repeat calls. I also shipped a 3D indoor map, piloted at 10+ hospitals.'
       ],
       skills: ['Python', 'Transformers']
     }
@@ -99,7 +99,7 @@ window.SITE = {
       title: 'MedParcours AI', award: '1st Place',
       context: 'Vietnamese Students HackAIthon', dates: 'Mar – Sep 2026',
       cats: ['healthcare', 'llm'],
-      summary: "Clinical decision support that rebuilds a patient's treatment history from fragmented records in 30 seconds. A deterministic rule engine, not the LLM, handles dosing and contraindication checks.",
+      summary: "Clinical decision support that rebuilds a patient's treatment history from scattered records in 30 seconds, with dosing and contraindication checks run by fixed rules.",
       body: 'I wanted the LLM kept away from anything safety-critical. It reads and summarizes; plain rules decide doses.',
       points: [
         "Rebuilds a patient's treatment history from fragmented records in 30 seconds.",
@@ -124,7 +124,7 @@ window.SITE = {
         'Roboflow polygon annotation plus cross-photo matching on raw, ungeoreferenced imagery to avoid counting the same tree twice.',
         'Geometric post-processing (mask skeletons with orthogonal width profiles) estimates each stem as a frustum to get volume: 14,237 m³ in total.',
         'A geometric classifier separates merchantable stems from debris. 25% of objects hold 56% of the volume, which tells salvage crews where to start.',
-        'First author on the manuscript for Forests (MDPI). I run the 5-person team as project manager.'
+        'Written up as a first-author manuscript for Forests (MDPI).'
       ],
       role: 'Project manager and ML engineer for a 5-person team; first author on the manuscript.',
       results: [['21,205', 'storm-felled objects counted'], ['14,237 m³', 'estimated timber volume'], ['478.7 ha', 'surveyed from drone imagery'], ['56%', 'of volume in 25% of objects']],
@@ -181,7 +181,7 @@ window.SITE = {
         'A RAG assistant answers course-planning questions in plain English.',
         'Serverless build, shipped in 7 days, with zero hosting cost.'
       ],
-      role: 'Reverse-engineered the Bulletin API, built the course map, and built the RAG assistant.',
+      role: 'Reverse-engineered the Bulletin API and built the course map and the RAG assistant.',
       results: [['14,092', 'courses mapped'], ['7 days', 'from idea to launch'], ['$0', 'hosting cost']],
       skills: ['Python', 'Transformers', 'JavaScript'],
       links: [['GitHub', 'https://github.com/ugacogsci/semantic-course-map']]
@@ -192,7 +192,7 @@ window.SITE = {
       award: 'Best Visualization',
       context: 'ASA DataFest 2026, 24 teams', dates: 'Apr 2026', img: 'datafest',
       cats: ['healthcare', 'data'],
-      summary: 'From 7.6M encounters in 48 hours: the top 10% of 947,000 patients drive repeat chronic care. 96% of them repeat a diagnosis 5+ times, against 25% of everyone else.',
+      summary: 'In 48 hours of work on 7.6M encounters, we found that the top 10% of 947,000 patients drive repeat chronic care: 96% of them repeat a diagnosis five or more times, against 25% of everyone else.',
       body: 'We proposed flagging patients at their third repeat visit so care coordination starts before the pattern sets in.',
       points: [
         'Analyzed 7.6M patient encounters for 947,000 patients in 48 hours.',
@@ -200,7 +200,7 @@ window.SITE = {
         'Recommended a flag at 3 repeat visits for early care coordination.',
         'Won Best Visualization out of 24 teams.'
       ],
-      role: 'Analysis of the 7.6M encounters and the care-coordination proposal.',
+      role: 'Ran the analysis of the 7.6M encounters and proposed the early flag.',
       results: [['7.6M', 'encounters analyzed'], ['48 h', 'competition window'], ['Best of 24', 'teams, for visualization']],
       demo: 'datafest',
       skills: ['R', 'RStudio', 'SQL'],
@@ -218,7 +218,7 @@ window.SITE = {
         'Android app in Java with an MVVM architecture and real-time daily net-flow tracking.',
         'Beta-tested by 500+ students.'
       ],
-      role: 'Product developer: chatbot and Android app.',
+      role: 'Built the chatbot and the Android app.',
       results: [['500+', 'student beta testers'], ['~7 s', 'per sourced answer']],
       skills: ['Java', 'LangChain', 'Python'],
       links: [['Slides (PDF)', 'budgetmate.pdf'], ['GitHub', 'https://github.com/danghoang2605-ds-ai/BudgetMate']]
@@ -237,7 +237,7 @@ window.SITE = {
         'Cut testing turnaround by 45%.',
         'Gold Medal at INOVA 2024, the 48th International Invention Show.'
       ],
-      role: 'Builder: computer-vision pipeline and dashboard.',
+      role: 'Built the computer-vision pipeline and the dashboard.',
       results: [['45%', 'faster testing turnaround'], ['Gold', 'INOVA 2024']],
       skills: ['Python', 'YOLOv8', 'OpenCV', 'HTML/CSS'],
       links: [['Slides (PDF)', 'smartsight.pdf'], ['GitHub', 'https://github.com/danghoang2605-ds-ai/smart-sight-vision-testing']]
@@ -281,7 +281,7 @@ window.SITE = {
   leadership: [
     { role: 'Executive Board, Finance Chair', org: 'AI at UGA', dates: 'May 2026 – Present', note: "Run the club's budget and lead its PERSEUS drone-imagery research team." },
     { role: 'Data Analytics Member', org: 'Equifax E-LAG Program, Atlanta', dates: 'Jan 2026 – Present', note: "Data analytics track of Equifax's student leadership program." },
-    { role: 'Peer Tutor: math, CS, statistics', org: 'UGA Office of Student Success and Achievement', dates: 'Apr 2026 – Present', note: 'Tutor students in calculus, statistics, and programming courses.' },
+    { role: 'Peer Tutor in math, CS and statistics', org: 'UGA Office of Student Success and Achievement', dates: 'Apr 2026 – Present', note: 'Tutor students in calculus, statistics and programming courses.' },
     { role: 'Student Ambassador', org: 'Franklin College of Arts & Sciences', dates: 'Mar 2026 – Present', note: 'Show prospective students and families around the college at tours and recruiting events.' }
   ]
 };

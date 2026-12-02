@@ -9,7 +9,7 @@
   const main = $('#main');
   const id = new URLSearchParams(location.search).get('p');
   const idx = S.projects.findIndex((p) => p.id === id);
-  const fmt = (n, d) => new Intl.NumberFormat(C.lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: d == null ? 2 : d, minimumFractionDigits: d == null ? 0 : d }).format(n);
+  const fmt = (n, d) => new Intl.NumberFormat('en-US', { maximumFractionDigits: d == null ? 2 : d, minimumFractionDigits: d == null ? 0 : d }).format(n);
 
   /* ---------- demos ---------- */
   const demos = {

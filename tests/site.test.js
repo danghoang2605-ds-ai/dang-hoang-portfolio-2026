@@ -84,7 +84,7 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   await p.keyboard.press('Escape');
   await p.keyboard.press('Control+k');
   await p.keyboard.type('zzzz-nothing');
-  ok((await p.textContent('#palList')).includes('No matches'), 'empty search state');
+  ok((await p.textContent('#palList')).includes('Nothing matches'), 'empty search state');
   await p.keyboard.press('Escape');
   await p.keyboard.press('Control+k');
   await p.keyboard.type('Hai Dang');
@@ -146,21 +146,13 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   ok((await p.textContent('#formStatus')).includes('danghai.hoang.work@gmail.com'), 'server error tells visitor to email directly');
   await p.unroute('https://formsubmit.co/**');
 
-  // language switch
-  await p.click('#langBtn');
-  ok(await p.getAttribute('html', 'lang') === 'vi', 'language switches to Vietnamese');
-  ok((await p.textContent('#workTitle')) === 'Hải đồ dự án', 'headings translated');
-  ok((await p.textContent('.proj[data-id="fallentree"] h3')).includes('bão Helene'), 'project content translated');
-  ok((await p.textContent('#numList')).includes('21.205'), 'numbers use Vietnamese format');
-  await p.keyboard.press('/'); await p.keyboard.type('bao helene'); 
-  ok(await p.locator('.pal-item').count() > 0, 'Vietnamese search works without diacritics');
-  await p.keyboard.press('Escape');
-  const viJunk = await p.evaluate(() => /\b(undefined|null|NaN)\b|\b(nav|work|exp|form|pd|pal|skills)\.[a-z]+/.test(document.body.innerText));
-  ok(!viJunk, 'no missing translation keys or junk in Vietnamese');
-  await p.reload({ waitUntil: 'networkidle' });
-  ok(await p.getAttribute('html', 'lang') === 'vi', 'language survives reload');
-  await p.click('#langBtn');
-  ok(await p.getAttribute('html', 'lang') === 'en', 'switches back to English');
+  // one language: English only, no leftover keys or language switch
+  ok(await p.locator('#langBtn').count() === 0, 'no language switch on the page');
+  ok(await p.getAttribute('html', 'lang') === 'en', 'page language is English');
+  const keyJunk = await p.evaluate(() => /\b(undefined|null|NaN)\b|\b(nav|work|exp|form|pd|pal|skills|keeper|gift|hero)\.[a-z]+/.test(document.body.innerText));
+  ok(!keyJunk, 'no missing text keys or junk on the page');
+  await p.goto(URL + '?lang=vi', { waitUntil: 'networkidle' });
+  ok((await p.textContent('#workTitle')) === 'Selected work', 'an old ?lang=vi link still shows the English site');
 
   // presentation mode
   await p.evaluate(() => scrollTo(0, 0));
@@ -207,16 +199,13 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   ok((await cs.textContent('#ddTable')).includes('96%'), 'table holds the data');
   await cs.goto(URL + 'case.html?p=nope', { waitUntil: 'networkidle' });
   ok((await cs.textContent('h1')).includes('does not exist'), 'unknown case id shows a friendly message');
-  await cs.goto(URL + 'case.html?p=orion&lang=vi', { waitUntil: 'networkidle' });
-  ok((await cs.textContent('h1')).includes('bản đồ'), '?lang=vi opens case page in Vietnamese');
   ok(ce.length === 0, 'no errors on case pages ' + JSON.stringify(ce));
-  await cs.evaluate(() => localStorage.setItem('lang', 'en'));
 
   // chart + keeper + buoys
   const k = await ctx.newPage({ acceptDownloads: true });
   const ke = []; k.on('pageerror', e => ke.push(e.message)); k.on('console', m => { if (m.type() === 'error') ke.push(m.text()); });
   await k.goto(URL, { waitUntil: 'networkidle' });
-  await k.evaluate(() => { localStorage.removeItem('buoys'); localStorage.removeItem('letter'); localStorage.setItem('lang', 'en'); });
+  await k.evaluate(() => { localStorage.removeItem('buoys'); localStorage.removeItem('letter'); });
   await k.reload({ waitUntil: 'networkidle' });
   // the sea: WebGL world, or a graceful static fallback where WebGL is missing
   await k.waitForFunction(() => window.Ocean || document.documentElement.classList.contains('no-webgl'), null, { timeout: 8000 }).catch(() => {});
@@ -279,13 +268,10 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   await k.waitForTimeout(1200);
   ok((await k.evaluate(() => document.getElementById('harbour').getContext('2d').getImageData(10, 400, 1, 1).data[0])) >= 0, 'harbour run starts without errors');
   await k.click('#tLetter');
-  ok((await k.textContent('#letterBody')).includes('opens after'), 'letter is locked until the visitor writes');
+  ok((await k.textContent('#letterBody')).includes('opens once'), 'letter is locked until the visitor writes');
   await k.evaluate(() => document.dispatchEvent(new CustomEvent('portfolio:contact')));
-  ok((await k.textContent('#letterBody')).includes('Thank you for writing'), 'sending a message unlocks the letter');
+  ok((await k.textContent('#letterBody')).includes('Thanks for writing'), 'sending a message unlocks the letter');
   await k.click('#treasureClose');
-  await k.click('#langBtn');
-  ok((await k.textContent('#keeperSay')).length > 10 && (await k.evaluate(() => document.documentElement.lang)) === 'vi', 'keeper speaks Vietnamese after switching');
-  await k.click('#langBtn');
   await k.evaluate(() => { localStorage.removeItem('buoys'); localStorage.removeItem('letter'); });
   ok(ke.length === 0, 'no errors in chart/keeper ' + JSON.stringify(ke));
 

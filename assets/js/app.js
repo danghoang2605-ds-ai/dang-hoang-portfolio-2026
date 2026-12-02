@@ -503,7 +503,6 @@
     const actions = [
       { g: G('actions'), t: t('pal.a.email'), s: S.person.email, run: C.copyEmail },
       { g: G('actions'), t: t('pal.a.resume'), s: S.person.resume, run: () => window.open(S.person.resume, '_blank', 'noopener') },
-      { g: G('actions'), t: t('pal.a.lang'), s: t('pal.a.langS'), run: C.toggleLang },
       { g: G('actions'), t: t('pal.a.present'), s: t('pal.a.presentS'), run: startPresent },
       { g: G('actions'), t: t('pal.a.theme'), s: t('pal.a.themeS'), run: C.toggleTheme },
       { g: G('actions'), t: 'GitHub', s: 'github.com/danghoang2605-ds-ai', run: () => window.open(S.person.github, '_blank', 'noopener') },

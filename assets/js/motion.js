@@ -113,12 +113,11 @@
     const m = text.match(/\d[\d.,]*/);
     if (!m) return;
     const raw = m[0];
-    const vi = document.documentElement.lang === 'vi';
-    const group = vi ? '.' : ',', dec = vi ? ',' : '.';
+    const group = ',', dec = '.';
     const decimals = raw.includes(dec) ? raw.split(dec)[1].length : 0;
     const value = parseFloat(raw.split(group).join('').replace(dec, '.'));
     if (!isFinite(value)) return;
-    const fmt = new Intl.NumberFormat(vi ? 'vi-VN' : 'en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    const fmt = new Intl.NumberFormat('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
     const t0 = performance.now(), dur = 1400;
     (function tick(now) {
       const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
