@@ -130,6 +130,17 @@
   armNums();
   if (C) C.onLang(armNums);
 
+  /* ---------- lamp light: a soft glow follows the pointer across cards ---------- */
+  if (matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest && e.target.closest('.proj, .num-btn, .tl, .panel, .form');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
   /* ---------- nav indicator glides between links ---------- */
   const links = document.querySelector('.nav-links');
   if (links) {

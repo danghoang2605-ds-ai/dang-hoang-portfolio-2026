@@ -218,7 +218,7 @@ window.I18N = {
       "game.lost": "Ran aground",
       "game.score": "Buoys collected: {l} · best {b} · tap to sail again",
       "game.hud": "Harbour {p}% · buoys {l} · hull {h}",
-      "hero.means": "“lighthouse” in Vietnamese",
+      "hero.means": "means lighthouse",
       "hero.scroll": "Scroll to sail",
       "sea.pause": "Pause the sea",
       "sea.play": "Let the sea move again",

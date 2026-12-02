@@ -159,11 +159,11 @@
       '<section><h2>' + esc(t('case.built')) + '</h2><ul class="case-list">' + p.points.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></section>' +
       ds.map((d) => d.html).join('') +
       '</div>' +
-      '<aside class="case-side">' +
+      '<div class="case-side">' +
       (p.role ? '<div><h2>' + esc(t('case.role')) + '</h2><p>' + esc(p.role) + '</p></div>' : '') +
       '<div><h2>' + esc(t('case.tools')) + '</h2><div class="tags">' + p.skills.map((s) => '<span class="tag">' + esc(s) + '</span>').join('') + '</div></div>' +
       (links ? '<div><h2>' + esc(t('case.links')) + '</h2><ul class="case-links">' + links + '</ul></div>' : '') +
-      '</aside></div>' +
+      '</div></div>' +
       '<nav class="wrap case-next" aria-label="' + esc(t('case.next')) + '"><a href="case.html?p=' + encodeURIComponent(next.id) + '"><span class="k">' + esc(t('case.next')) + '</span><span class="v">' + esc(next.short || next.title) + ' →</span></a></nav>' +
       '</article>';
     const im = $('.case-img img', main); if (im) im.addEventListener('error', () => im.parentElement.remove());
