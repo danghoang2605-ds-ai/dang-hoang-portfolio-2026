@@ -12,6 +12,7 @@ A real-time 3D sea (WebGL, Three.js) sits behind the whole site: a lighthouse on
 - **The keeper**: a lighthouse companion in the corner that talks about the section you're in, gives a tour and hints.
 - **Sections**: Soundings (numbers), Charted work, Track (experience), About with the Light list (awards), Legend (skills), Message in a bottle (contact).
 - **English / Tiếng Việt** (`?lang=vi`), **presentation mode** (`P`), **search** (`/` or `Ctrl/⌘ K`), case studies with demos, project dialogs with shareable links like `#p/orion`.
+- **Touch the water** and it ripples; the **pause button** in the menu stills the sea (and remembers).
 - **Smooth on weak machines**: the sea lowers its own resolution and frame rate if frames run slow, pauses when hidden, and falls back to a static night sky without WebGL.
 
 ## Updating content
@@ -29,4 +30,4 @@ python3 -m http.server 8765 &
 node tests/site.test.js   # needs Playwright
 ```
 
-The suite (113 checks) covers dead links, broken images, junk text like `undefined`, both languages, the 3D sea, the keeper and buoy hunt, every case page and demo, presentation mode, the form (with the network mocked, so tests never send email), keyboard use, and the phone layout.
+The suite (117 checks) covers dead links, broken images, junk text like `undefined`, both languages, the 3D sea, the keeper and buoy hunt, every case page and demo, presentation mode, the form (with the network mocked, so tests never send email), keyboard use, and the phone layout.

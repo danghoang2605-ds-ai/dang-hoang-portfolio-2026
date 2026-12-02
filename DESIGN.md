@@ -13,6 +13,10 @@ One world. A real-time WebGL sea sits behind the whole page (`assets/js/ocean.js
 - **Buoys**: five red buoys ride the same wave function as the shader. Clicking one (in 3D, or its tracking button) lights it. All five = the keeper's chest.
 - **Camera**: flies a Catmull-Rom path as you scroll, eased (no jumps), with a little pointer parallax.
 - **Day/night**: the theme switch blends dusk and night palettes over ~1 s.
+- **Touch the water**: clicking or tapping open water sends out a ripple ring (up to four at once, in the vertex shader); the cursor becomes a hand over a buoy.
+- **Pause**: the pause button in the nav stills the sea in place (its own clock, so nothing rewinds) and is remembered; required for continuously moving content (WCAG 2.2.2).
+- **First paint**: the page background is the same sky gradient as the scene and the canvas fades in after its first frame, so there is no black flash.
+- **Phones**: the hero keeps to name, line and actions so the lighthouse shows between them.
 - **Performance**: adaptive quality steps resolution (100/80/62/50%) and then 30 fps if frames run slow; rendering pauses when the tab is hidden or a dialog covers the page. No WebGL: a static night gradient and plain buoy buttons.
 
 ## Colour
@@ -31,6 +35,7 @@ One world. A real-time WebGL sea sits behind the whole page (`assets/js/ocean.js
 - **Be Vietnam Pro** for body and UI (designed in Vietnam; first-class Vietnamese diacritics).
 
 ## Surfaces and motion
+- Projects without a picture get a lamp-lit night plate with a large italic plate number.
 - Cards: one hairline, radius 20, three-layer shadow. No blur over the moving sea except the nav (performance).
 - Pills for every control; press scales to .97, hover lifts 1px.
 - Inertial scroll (Lenis) with every programmatic scroll routed through it; content eases in once (opacity, rise, blur); numbers count up; dialogs materialize; the nav indicator glides; day/night spreads as a circle from the switch.

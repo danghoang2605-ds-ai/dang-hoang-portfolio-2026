@@ -68,6 +68,27 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ---------- pause the sea (moving content needs a pause control) ---------- */
+  (function () {
+    const btn = $('#seaBtn');
+    if (!btn) return;
+    const label = () => {
+      const on = !!(window.Ocean && window.Ocean.paused());
+      btn.setAttribute('aria-pressed', String(on));
+      const key = on ? 'sea.play' : 'sea.pause';
+      btn.setAttribute('aria-label', t(key)); btn.setAttribute('title', t(key));
+    };
+    btn.addEventListener('click', () => {
+      if (!window.Ocean) return;
+      window.Ocean.setPaused(!window.Ocean.paused());
+      label();
+      C.toast(t(window.Ocean.paused() ? 'sea.pausedToast' : 'sea.playToast'));
+    });
+    addEventListener('ocean:ready', label);
+    if (window.Ocean) label();
+    C.onLang(label);
+  })();
+
   /* ---------- lighthouse ---------- */
   (function () {
     const lh = $('#lighthouse');
@@ -116,7 +137,7 @@
 
   /* ---------- projects ---------- */
   const grid = $('#projGrid'), filtersEl = $('#filters');
-  const placeholder = (p) => '<span>' + esc(p.short || p.title) + '<small>' + esc(p.context) + '</small></span>';
+  const placeholder = (p) => '<span class="ph-no" aria-hidden="true">' + String(S.projects.findIndex((x) => x.id === p.id) + 1).padStart(2, '0') + '</span><span class="ph-t">' + esc(p.short || p.title) + '<small>' + esc(p.context) + '</small></span>';
   function projCard(p0) {
     const p = C.proj(p0);
     const media = p.img

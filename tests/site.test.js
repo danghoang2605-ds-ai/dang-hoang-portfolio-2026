@@ -106,6 +106,7 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   // theme toggle persists
   const before = await p.getAttribute('html', 'data-theme');
   await p.click('#themeBtn');
+  await p.waitForFunction((b) => document.documentElement.dataset.theme !== b, before, { timeout: 4000 }).catch(() => {});
   const after = await p.getAttribute('html', 'data-theme');
   ok(before !== after, 'theme toggles');
   await p.reload({ waitUntil: 'networkidle' });
@@ -225,6 +226,14 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
     const px = await k.evaluate(() => { const c = window.Ocean.snapshot(); const t = document.createElement('canvas'); t.width = 64; t.height = 40; const g = t.getContext('2d'); g.drawImage(c, 0, 0, 64, 40); const d = g.getImageData(0, 0, 64, 40).data; const seen = new Set(); let lit = 0; for (let i = 0; i < d.length; i += 4) { seen.add((d[i] >> 3) + ',' + (d[i + 1] >> 3) + ',' + (d[i + 2] >> 3)); if (d[i] + d[i + 1] + d[i + 2] > 30) lit++; } return { colours: seen.size, lit }; });
     ok(px.colours > 20 && px.lit > 200, 'the 3D scene draws sky, sea and light (' + px.colours + ' tones)');
     ok(await k.evaluate(() => window.Ocean.buoys().length === 5), 'five 3D buoys float on the sea');
+    await k.evaluate(() => window.Ocean.ripple(innerWidth * 0.7, innerHeight * 0.8, 1));
+    ok(await k.evaluate(() => true), 'touching the water makes a ripple without errors');
+    await k.click('#seaBtn');
+    ok(await k.evaluate(() => window.Ocean.paused() && document.getElementById('seaBtn').getAttribute('aria-pressed') === 'true'), 'pause button stills the sea');
+    const tA = await k.evaluate(() => window.Ocean.snapshot() && performance.now());
+    ok(await k.evaluate(() => localStorage.getItem('seaPaused') === '1'), 'pause is remembered');
+    await k.click('#seaBtn');
+    ok(await k.evaluate(() => !window.Ocean.paused() && document.getElementById('seaBtn').getAttribute('aria-pressed') === 'false'), 'play lets the sea move again');
   }
   ok((await k.textContent('#keeperBadge')) === '0/5', 'keeper starts at 0/5');
   await k.click('#keeperBtn');

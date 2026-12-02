@@ -2,7 +2,7 @@
    Dusk (light theme) or night (dark theme) over a shader ocean, a lighthouse on a
    headland with a sweeping beam, and five buoys you can light. Scrolling flies the
    camera along a path; everything eases, nothing jumps. */
-import * as THREE from '../vendor/three.module.min.js?v=20261129b';
+import * as THREE from '../vendor/three.module.min.js?v=20261202a';
 
 const canvas = document.getElementById('ocean');
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,7 +41,8 @@ function start() {
     uBeamDir: { value: new THREE.Vector3(1, 0, 0) },
     uLight: { value: new THREE.Vector3(-34, 15.5, -150) },
     uLit: { value: 0 },
-    uCam: { value: new THREE.Vector3() }
+    uCam: { value: new THREE.Vector3() },
+    uRip: { value: [new THREE.Vector4(0, 0, -99, 0), new THREE.Vector4(0, 0, -99, 0), new THREE.Vector4(0, 0, -99, 0), new THREE.Vector4(0, 0, -99, 0)] }
   };
   for (const k of ['zenith', 'mid', 'horizon', 'fog', 'deep', 'shallow', 'sun']) {
     U['uD_' + k] = { value: col(PAL.dusk[k]) };
@@ -122,6 +123,7 @@ function start() {
     uniforms: U,
     vertexShader: `
       ${WAVE_GLSL}
+      uniform vec4 uRip[4];
       varying vec3 vWorld; varying vec3 vNormal;
       void main(){
         initW(); initS();
@@ -134,6 +136,18 @@ function start() {
           dx += c * W[i].x; dz += c * W[i].y;
         }
         // calm far water so the horizon reads as a line, not noise
+        // rings where the visitor touched the water: x, z, start time, strength
+        for(int j=0;j<4;j++){
+          float age = uTime - uRip[j].z;
+          if(age > 0.0 && age < 7.0){
+            vec2 dv = p.xz - uRip[j].xy; float d = length(dv) + 1e-3;
+            float front = d - age * 7.0;
+            float env = exp(-front * front * 0.06) * exp(-age * 0.55) * uRip[j].w;
+            h += 0.55 * env * sin(front * 1.3);
+            float slope = 0.55 * env * 1.3 * cos(front * 1.3);
+            dx += slope * dv.x / d; dz += slope * dv.y / d;
+          }
+        }
         float fade = 1.0 - smoothstep(180.0, 420.0, length(p.xz));
         p.y += h * fade;
         vNormal = normalize(vec3(-dx * fade, 1.0, -dz * fade));
@@ -341,20 +355,53 @@ function start() {
   }
   function setAllLit(on) { U.uLit.value = on ? 1 : 0; kick(); }
 
-  /* clicks on the 3D buoys themselves */
+  /* the open water answers: buoys light on click, the sea ripples where you touch it */
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  addEventListener('click', (e) => {
-    if (e.target !== document.body && !e.target.closest('main, .hero')) return;
-    if (e.target.closest('a,button,input,textarea,dialog,.panel,.proj,.form,.card')) return;
-    ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  const waterPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitPt = new THREE.Vector3();
+  const onWater = (t) => (t === document.body || !!t.closest('main, .hero')) && !t.closest('a,button,input,textarea,label,dialog,.panel,.proj,.form,.card,.tl,.num-btn,.sec,.sec-head,.hero-in > *,.skill-result,.contact-grid > div');
+  function pick(x, y) {
+    ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const hit = ray.intersectObjects(buoys, true)[0];
+    return ray.intersectObjects(buoys, true)[0];
+  }
+  let ripI = 0;
+  function ripple(x, y, strength) {
+    if (still()) return;
+    ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    if (!ray.ray.intersectPlane(waterPlane, hitPt)) return;
+    U.uRip.value[ripI].set(hitPt.x, hitPt.z, U.uTime.value, strength);
+    ripI = (ripI + 1) % 4;
+    kick();
+  }
+  addEventListener('click', (e) => {
+    if (!onWater(e.target)) return;
+    const hit = pick(e.clientX, e.clientY);
     if (hit) { const b = hit.object.userData.buoy; const btn = b && document.querySelector('.buoy[data-buoy="' + b.userData.n + '"]'); if (btn) btn.click(); }
+    ripple(e.clientX, e.clientY, hit ? 0.6 : 1);
   });
+  let hoverT = 0;
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || ++hoverT % 3) return;
+    const over = onWater(e.target) && !!pick(e.clientX, e.clientY);
+    document.body.classList.toggle('over-buoy', over);
+  }, { passive: true });
 
   /* ---------- loop ---------- */
   const clock = new THREE.Clock();
-  let running = true, idleFrames = 0;
+  let running = true, idleFrames = 0, first = true;
+  // the sea keeps its own clock so pausing freezes it in place instead of rewinding
+  let seaT = 0;
+  let paused = false;
+  try { paused = localStorage.getItem('seaPaused') === '1'; } catch (e) { paused = false; }
+  const still = () => REDUCE || paused;
+  function setPaused(on) {
+    paused = !!on;
+    try { localStorage.setItem('seaPaused', paused ? '1' : '0'); } catch (e) { /* private mode */ }
+    document.documentElement.classList.toggle('sea-paused', paused);
+    kick();
+  }
+  document.documentElement.classList.toggle('sea-paused', paused);
   function kick() { idleFrames = 0; if (!running) { running = true; clock.getDelta(); requestAnimationFrame(frame); } }
   addEventListener('scroll', kick, { passive: true });
   addEventListener('pointermove', kick, { passive: true });
@@ -383,10 +430,12 @@ function start() {
     const t0 = performance.now();
     const dt = Math.min(0.05, clock.getDelta());
     const t = clock.elapsedTime;
-    if (!REDUCE) U.uTime.value = t;
+    if (!still()) seaT += dt;
+    U.uTime.value = seaT;
 
     // ease scroll progress and pointer: the camera glides, never jumps
     const ease = REDUCE ? 1 : 1 - Math.exp(-dt * 3.2);
+    const ts = seaT;
     curP += (targetP - curP) * ease;
     mouseS.lerp(mouse, REDUCE ? 1 : 1 - Math.exp(-dt * 2.5));
     U.uNight.value += (nightTarget - U.uNight.value) * (REDUCE ? 1 : 1 - Math.exp(-dt * 2));
@@ -394,38 +443,41 @@ function start() {
     camPos.copy(PATH.getPointAt(curP));
     camLook.copy(LOOK.getPointAt(curP));
     camera.position.set(camPos.x + mouseS.x * 2.2, camPos.y - mouseS.y * 1.2, camPos.z);
+    // tall phone screens: tilt down at the start so the horizon and lighthouse sit above the text
+    if (camera.aspect < 0.8) camLook.y -= 3 * Math.max(0, 1 - curP * 4);
     camera.lookAt(camLook);
     U.uCam.value.copy(camera.position);
 
     // beam sweeps (one turn every 12 s)
-    const a = REDUCE ? 0.6 : t * (Math.PI * 2 / 12);
+    const a = 0.6 + ts * (Math.PI * 2 / 12);
     beamGroup.rotation.y = a;
     U.uBeamDir.value.set(Math.cos(a), 0, -Math.sin(a));
-    lampGlow.material.opacity = 0.75 + 0.25 * Math.sin(t * 3);
+    lampGlow.material.opacity = 0.75 + 0.25 * Math.sin(ts * 3);
 
     // buoys ride the swell
     buoys.forEach((b, i) => {
       const bp = b.userData.base;
-      const w = waveAt(bp.x, bp.z, REDUCE ? 0 : t);
+      const w = waveAt(bp.x, bp.z, ts);
       b.position.set(bp.x, w.h - 0.35, bp.z);
       b.rotation.set(w.nz * 0.6, 0, -w.nx * 0.6);
       const k = b.userData.lightK += ((b.userData.lit ? 1 : 0) - b.userData.lightK) * (1 - Math.exp(-dt * 4));
-      b.userData.glow.material.opacity = k * (0.8 + 0.2 * Math.sin(t * 4 + i));
-      b.userData.ring.material.opacity = (1 - k) * (0.25 + 0.25 * Math.sin(t * 2 + i));
+      b.userData.glow.material.opacity = k * (0.8 + 0.2 * Math.sin(ts * 4 + i));
+      b.userData.ring.material.opacity = (1 - k) * (0.25 + 0.25 * Math.sin(ts * 2 + i));
     });
 
     renderer.render(scene, camera);
+    if (first) { first = false; canvas.classList.add('ready'); }
     syncProxies();
     adapt(performance.now() - t0);
 
     // stop drawing when nothing moves (reduced motion), otherwise keep the sea alive
-    if (REDUCE) { idleFrames++; if (idleFrames > 40 && Math.abs(targetP - curP) < 1e-4) { running = false; return; } }
+    if (still()) { idleFrames++; if (idleFrames > 40 && Math.abs(targetP - curP) < 1e-4 && Math.abs(nightTarget - U.uNight.value) < 1e-3) { running = false; return; } }
     requestAnimationFrame(frame);
   }
 
   resize();
   requestAnimationFrame(frame);
   document.documentElement.classList.add('has-ocean');
-  window.Ocean = { setLit, setAllLit, placeBuoys, quality: () => ({ level, fps30: !!minGap }), snapshot() { renderer.render(scene, camera); return canvas; }, buoys: () => buoys.map((b) => ({ n: b.userData.n, lit: b.userData.lit })) };
+  window.Ocean = { setLit, setAllLit, placeBuoys, setPaused, paused: () => paused, ripple, quality: () => ({ level, fps30: !!minGap }), snapshot() { renderer.render(scene, camera); return canvas; }, buoys: () => buoys.map((b) => ({ n: b.userData.n, lit: b.userData.lit })) };
   window.dispatchEvent(new Event('ocean:ready'));
 }

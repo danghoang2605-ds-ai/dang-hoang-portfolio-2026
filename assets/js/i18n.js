@@ -458,3 +458,14 @@ Object.assign(window.I18N.ui.vi, {
   'keeper.s.skills': 'Chọn một công cụ, mọi nơi đã dùng nó sẽ sáng lên.',
   'buoy.aria': 'Phao chưa sáng trên mặt biển. Bấm để thắp.'
 });
+
+Object.assign(window.I18N.ui.en, {
+  'sea.pause': 'Pause the sea', 'sea.play': 'Let the sea move again',
+  'sea.pausedToast': 'The sea is still. Press play to let it move.', 'sea.playToast': 'The sea is moving again.',
+  'keeper.s.top': "That's my lighthouse out on the headland. Scroll and the boat sails toward it. Tap the open water and it ripples."
+});
+Object.assign(window.I18N.ui.vi, {
+  'sea.pause': 'Tạm dừng biển', 'sea.play': 'Cho biển chuyển động lại',
+  'sea.pausedToast': 'Biển đã lặng. Bấm phát để sóng chạy lại.', 'sea.playToast': 'Biển đã chuyển động lại.',
+  'keeper.s.top': 'Kia là ngọn hải đăng của mình trên mỏm đá. Cuộn xuống, con thuyền sẽ tiến lại gần. Chạm vào mặt nước trống sẽ thấy gợn sóng.'
+});

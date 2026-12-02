@@ -181,7 +181,7 @@ h3.sub{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:
 .proj-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.92);transition:transform 1.2s var(--spring),filter .5s}
 .proj:hover .proj-media img{transform:scale(1.05);filter:none}
 .proj-media.ph{display:flex;align-items:flex-end;padding:22px;background:radial-gradient(120% 90% at 80% 10%,rgba(255,201,103,.16),transparent 60%),linear-gradient(160deg,#16233a,#0b111b)}
-.proj-media.ph span{font-family:var(--display);font-size:34px;font-weight:500;line-height:1;letter-spacing:-.01em}
+.proj-media.ph .ph-t{position:relative;font-family:var(--display);font-size:34px;font-weight:500;line-height:1;letter-spacing:-.01em}
 .proj-media.ph small{display:block;font-family:var(--display);font-style:italic;font-size:16px;color:var(--lamp);margin-top:6px}
 .proj-body{padding:24px 26px 10px;display:flex;flex-direction:column;gap:10px;flex:1}
 .proj-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12.5px;color:var(--faint)}
@@ -563,3 +563,30 @@ html.lenis,html.lenis body{height:auto}
 /* Bodoni hairlines vanish at 1x (projectors, plain laptop screens) when optical sizing picks
    the display master. Pin a sturdier optical size everywhere. */
 html{font-optical-sizing:none;font-variation-settings:"opsz" 22}
+
+/* ===== v2 polish ===== */
+/* the sea fades in over a sky of the same colour: no black flash, no pop */
+html{background:linear-gradient(180deg,#02040a 0,#0a1428 45%,#1e3450 62%,#06101a 100%) fixed}
+html[data-theme="light"]{background:linear-gradient(180deg,#1d2a4a 0,#6b5a7e 40%,#f0a47a 58%,#0e2a3a 70%,#0a1a26 100%) fixed}
+#ocean{opacity:0;transition:opacity 1.6s var(--ease)}
+#ocean.ready{opacity:1}
+body.over-buoy{cursor:pointer}
+
+/* pause control */
+.i-play{display:none}
+html.sea-paused .i-pause{display:none}
+html.sea-paused .i-play{display:block}
+html.sea-paused #seaBtn{color:var(--lamp);border-color:rgba(255,201,103,.45)}
+html.no-webgl #seaBtn{display:none}
+@media(max-width:400px){#seaBtn{display:none}}
+
+/* covers for projects without a picture: a lamp-lit night plate with a big plate number */
+.proj-media.ph{background:
+  radial-gradient(70% 90% at 88% 12%,rgba(255,201,103,.22),transparent 60%),
+  repeating-radial-gradient(circle at 88% 12%,transparent 0 26px,rgba(255,201,103,.07) 26px 27px),
+  linear-gradient(165deg,#18263f 0,#0b111b 75%)}
+.proj-media.ph::after{content:"";position:absolute;left:0;right:0;bottom:34%;height:1px;background:linear-gradient(90deg,transparent,rgba(241,235,221,.25),transparent)}
+.ph-no{position:absolute;right:22px;top:12px;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(72px,9vw,120px);line-height:1;color:rgba(255,201,103,.20);letter-spacing:-.03em}
+.proj:hover .proj-media.ph .ph-no{color:rgba(255,201,103,.32);transition:color .5s}
+/* phones: keep the hero to name, line and actions so the sea and lighthouse can be seen */
+@media(max-width:600px){.hero .lead{display:none}.hero-name-vi{margin-bottom:34vh}}
