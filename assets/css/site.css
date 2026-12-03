@@ -228,8 +228,7 @@ h3.sub{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:
 @media(max-width:900px){.about-side{position:static;display:grid;grid-template-columns:170px 1fr;gap:22px}}
 @media(max-width:520px){.about-side{grid-template-columns:1fr}}
 .portrait{padding:10px;background:rgba(241,235,221,.04)}
-.portrait img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:calc(var(--r) - 8px)}
-.portrait figcaption{font-family:var(--display);font-style:italic;font-size:14px;color:var(--faint);padding:10px 4px 2px}
+.portrait img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;border-radius:calc(var(--r) - 8px)}
 .edu{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14.5px}
 @media(max-width:900px){.edu{margin-top:0}}
 .edu dt{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:3px}

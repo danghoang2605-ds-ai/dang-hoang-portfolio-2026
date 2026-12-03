@@ -50,15 +50,6 @@ window.SITE = {
       project: 'groundwater'
     },
     {
-      id: 'cgr', type: 'research',
-      role: 'Undergraduate Researcher', org: 'Center for Geospatial Research', place: 'Athens, GA',
-      start: '2026-08', end: null, dates: 'Aug 2026 – Present',
-      points: [
-        'Building deep learning models on satellite and drone imagery to map wetland species along the Georgia coast and detect change over time, for a coastal carbon modeling study.'
-      ],
-      skills: ['Python', 'PyTorch', 'GeoPandas', 'OpenCV']
-    },
-    {
       id: 'afirm', type: 'research',
       role: 'Product Developer', org: 'Institute for AI, AFIRM Lab', place: 'Athens, GA',
       url: 'https://www.ai.uga.edu/',

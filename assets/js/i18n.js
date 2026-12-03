@@ -163,7 +163,6 @@ window.I18N = {
       "ll.no": "No.",
       "ll.name": "Award",
       "ll.from": "Awarded by",
-      "about.photoCap": "Athens, Georgia.",
       "foot.chart": "Made in Athens, Georgia",
       "buoy.aria": "Unlit buoy on the water. Light it.",
       "buoy.lit": "Buoy lit",
