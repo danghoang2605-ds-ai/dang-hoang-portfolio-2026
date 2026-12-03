@@ -150,6 +150,11 @@
       (p.award ? '<span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>' + esc(p.award) + '</span>' : '') + '</div>' +
       '<h1>' + esc(p.title) + '</h1>' +
       '<p class="lead">' + esc(p.summary) + '</p>' +
+      '<dl class="case-facts">' +
+      (p.role ? '<div><dt>' + esc(t('case.role')) + '</dt><dd>' + esc(p.role) + '</dd></div>' : '') +
+      '<div><dt>' + esc(t('case.tools')) + '</dt><dd>' + p.skills.map(esc).join(', ') + '</dd></div>' +
+      (links ? '<div><dt>' + esc(t('case.links')) + '</dt><dd><ul class="case-links">' + links + '</ul></dd></div>' : '') +
+      '</dl>' +
       (p.results ? '<dl class="results">' + p.results.map((r) => '<div><dt>' + esc(r[1]) + '</dt><dd>' + esc(r[0]) + '</dd></div>').join('') + '</dl>' : '') +
       '</header>' +
       (p.img ? '<figure class="case-img wrap"><img src="assets/img/' + esc(p.img) + '.webp" alt="" width="1400" height="788">' + (p.credit ? '<figcaption><a href="' + esc(p.credit.url) + '" target="_blank" rel="noopener">' + esc(p.credit.text) + '</a></figcaption>' : '') + '</figure>' : '') +
@@ -159,11 +164,7 @@
       '<section><h2>' + esc(t('case.built')) + '</h2><ul class="case-list">' + p.points.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></section>' +
       ds.map((d) => d.html).join('') +
       '</div>' +
-      '<div class="case-side">' +
-      (p.role ? '<div><h2>' + esc(t('case.role')) + '</h2><p>' + esc(p.role) + '</p></div>' : '') +
-      '<div><h2>' + esc(t('case.tools')) + '</h2><div class="tags">' + p.skills.map((s) => '<span class="tag">' + esc(s) + '</span>').join('') + '</div></div>' +
-      (links ? '<div><h2>' + esc(t('case.links')) + '</h2><ul class="case-links">' + links + '</ul></div>' : '') +
-      '</div></div>' +
+      '</div>' +
       '<nav class="wrap case-next" aria-label="' + esc(t('case.next')) + '"><a href="case.html?p=' + encodeURIComponent(next.id) + '"><span class="k">' + esc(t('case.next')) + '</span><span class="v">' + esc(next.short || next.title) + ' →</span></a></nav>' +
       '</article>';
     const im = $('.case-img img', main); if (im) im.addEventListener('error', () => im.parentElement.remove());

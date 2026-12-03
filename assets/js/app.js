@@ -611,15 +611,64 @@
       }
       if (e.key === 'Escape') { stopPresent(); return; }
     }
-    if (dlg.open || pal.open) return;
+    if (dlg.open || pal.open || (pv && pv.open)) return;
     if (e.key === '/') { e.preventDefault(); openPalette(); }
     else if (e.key === 't' || e.key === 'T') { C.toggleTheme(); C.toast(t('toast.theme', { t: document.documentElement.dataset.theme })); }
     else if (e.key === 'p' || e.key === 'P') { if (presenting) stopPresent(); else startPresent(); }
   });
 
+  /* ---------- photo logbook ---------- */
+  const pv = $('#photoDialog'), pvImg = $('#pvImg');
+  const G = S.gallery || [];
+  let pvAt = -1, pvFrom = null;
+  const galSrc = (g) => 'assets/img/gallery/' + g.src + '.webp';
+  function renderGallery() {
+    const ul = $('#gallery-list'); if (!ul) return;
+    ul.innerHTML = G.map((g, i) => '<li class="gal-item rv"' + (g.fp ? ' style="--fp:' + esc(g.fp) + '"' : '') + '><button type="button" class="gal-btn" data-i="' + i + '" aria-label="' + esc(t('gal.open', { n: i + 1, total: G.length }) + ': ' + g.cap) + '">' +
+      '<img src="' + galSrc(g) + '" alt="' + esc(g.alt) + '" width="' + g.w + '" height="' + g.h + '" loading="lazy" decoding="async"></button>' +
+      '<p class="gal-cap"><span class="gal-no">' + String(i + 1).padStart(2, '0') + '</span>' + esc(g.cap) + '</p></li>').join('');
+  }
+  function showPhoto(i) {
+    pvAt = (i + G.length) % G.length;
+    const g = G[pvAt];
+    pvImg.src = galSrc(g); pvImg.alt = g.alt; pvImg.width = g.w; pvImg.height = g.h;
+    $('#pvCap').textContent = g.cap;
+    $('#pvPos').textContent = t('gal.pos', { n: pvAt + 1, total: G.length });
+    const nx = new Image(); nx.src = galSrc(G[(pvAt + 1) % G.length]);
+  }
+  function openPhoto(i, from) {
+    if (!pv) return;
+    pvFrom = from || document.activeElement;
+    showPhoto(i);
+    if (!pv.open) { if (typeof pv.showModal === 'function') pv.showModal(); else pv.setAttribute('open', ''); document.body.style.overflow = 'hidden'; }
+    $('#pvClose').focus();
+  }
+  if (pv) {
+    $('#gallery-list').addEventListener('click', (e) => { const b = e.target.closest('.gal-btn'); if (b) openPhoto(+b.dataset.i, b); });
+    $('#pvPrev').addEventListener('click', () => showPhoto(pvAt - 1));
+    $('#pvNext').addEventListener('click', () => showPhoto(pvAt + 1));
+    $('#pvClose').addEventListener('click', () => pv.close());
+    pv.addEventListener('click', (e) => { if (e.target === pv) pv.close(); });
+    pv.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showPhoto(pvAt - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); showPhoto(pvAt + 1); }
+    });
+    let sx = null, sy = 0;
+    pv.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    pv.addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) showPhoto(pvAt + (dx < 0 ? 1 : -1));
+    });
+    pv.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      if (pvFrom && document.contains(pvFrom)) pvFrom.focus();
+    });
+  }
+
   /* ---------- render + language ---------- */
   function renderAll() {
-    renderNumbers(); renderProjects(); renderExperience(); renderSkills(); renderAbout();
+    renderNumbers(); renderProjects(); renderExperience(); renderSkills(); renderAbout(); renderGallery();
     if (current && dlg.open) renderProject(current);
   }
   renderAll();

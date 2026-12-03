@@ -89,7 +89,6 @@ window.SITE = {
       id: 'medparcours', featured: true,
       title: 'MedParcours AI', award: '1st Place',
       context: 'Vietnamese Students HackAIthon', dates: 'Mar – Sep 2026', img: 'medparcours',
-      credit: { text: 'Treatment chart of Elizabeth Hughes, 1922 · Thomas Fisher Rare Book Library, CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Chart_for_Elizabeth_Hughes_(12308739143).jpg' },
       cats: ['healthcare', 'llm'],
       summary: "Clinical decision support that rebuilds a patient's treatment history from scattered records in 30 seconds, with dosing and contraindication checks run by fixed rules.",
       body: 'I wanted the LLM kept away from anything safety-critical. It reads and summarizes; plain rules decide doses.',
@@ -125,7 +124,7 @@ window.SITE = {
       links: [['PERSEUS', 'https://perseus.uga.edu/']]
     },
     {
-      id: 'clinical', featured: true,
+      id: 'clinical',
       title: 'Chest X-ray & medical record AI', short: 'Clinical AI at FPT',
       context: 'FPT Software, AI Engineer Intern', dates: 'May – Aug 2026', img: 'clinical',
       cats: ['healthcare', 'vision', 'llm'],
@@ -142,9 +141,10 @@ window.SITE = {
       links: []
     },
     {
-      id: 'groundwater', featured: true,
+      id: 'groundwater',
       title: 'Metals in private-well groundwater', short: 'Groundwater metals',
-      context: 'The Dutta Lab', dates: 'Jun 2026 – Present',
+      context: 'The Dutta Lab', dates: 'Jun 2026 – Present', img: 'groundwater',
+      credit: { text: 'Installing a USGS groundwater test well, 1930 · National Archives, public domain', url: 'https://commons.wikimedia.org/wiki/File:Completing_installation_of_ground_water_test_well_No._223_in_drainage_district_No._6._Pea_gravel_is_being_poured_into..._-_NARA_-_298516.jpg' },
       cats: ['geo', 'data'],
       summary: '196,525 USGS records across 1,637 sites, cleaned from 400,000+, to find where the 43M Americans on unregulated private wells may face elevated copper, nickel, cobalt, and zinc.',
       body: 'Private wells are not covered by federal drinking-water rules, so nobody tests most of them. This project asks where testing should start.',
@@ -255,6 +255,18 @@ window.SITE = {
     { group: 'Languages & databases', items: ['Python', 'SQL', 'R', 'Java', 'C/C++', 'Rust', 'JavaScript', 'HTML/CSS', 'MySQL', 'LaTeX'] },
     { group: 'ML & data', items: ['PyTorch', 'TensorFlow', 'Transformers', 'LangChain', 'scikit-learn', 'OpenCV', 'YOLOv8', 'SHAP', 'Pandas', 'GeoPandas'] },
     { group: 'Tools & platforms', items: ['AWS', 'Docker', 'GitHub', 'Power BI', 'JupyterLab', 'Google Colab', 'RStudio', 'Roboflow', 'VS Code'] }
+  ],
+
+  gallery: [
+    { src: 'datafest', w: 1100, h: 822, alt: 'Dang and two teammates presenting a bar chart to a room of judges at the Innovation District', cap: 'ASA DataFest 2026. Presenting the repeat-diagnosis finding that won Best Visualization.' },
+    { src: 'helene', w: 1100, h: 677, alt: 'Dang standing beside a research poster about fallen wood after Hurricane Helene', cap: 'Fallen wood after Hurricane Helene, our PERSEUS poster at UGA GIS Day.' },
+    { src: 'reals', w: 1100, h: 825, alt: 'Dang giving a thumbs up next to a math poster titled The Construction of the Real Numbers', cap: 'The Construction of the Real Numbers, my Directed Reading Program poster.' },
+    { src: 'aiuga', w: 538, h: 380, fp: '50% 30%', alt: 'Six students in suits in front of a brick building', cap: 'AI at UGA executive board, 2026.' },
+    { src: 'alps', w: 960, h: 1280, fp: '50% 72%', alt: 'A large student group holding a Connect Abroad banner in front of snowy mountains', cap: 'Connect Abroad Germany.' },
+    { src: 'vtc', w: 1100, h: 733, alt: 'Dang being interviewed by a VTC reporter in front of a Năm Ngàn Dặm poster', cap: 'Talking to VTC at Năm Ngàn Dặm On Stage, September 2024.' },
+    { src: 'ambassadors', w: 542, h: 297, alt: 'Franklin College student ambassadors posing behind giant red Welcome Dawgs letters', cap: 'Franklin College student ambassadors, first week of classes.' },
+    { src: 'snow', w: 1100, h: 770, alt: 'Dang in a winter coat making peace signs on a snowy campus lawn', cap: 'Snow day on campus. Shot on film.' },
+    { src: 'castle', w: 1100, h: 770, alt: 'Neuschwanstein Castle on a forested cliff', cap: 'Neuschwanstein. Shot on film.' }
   ],
 
   awards: [

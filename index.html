@@ -23,9 +23,9 @@ document.documentElement.dataset.theme=t;})();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261203b">
-<link rel="modulepreload" href="assets/vendor/three.module.min.js?v=20261203b">
-<link rel="modulepreload" href="assets/js/ocean.js?v=20261203b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261203c">
+<link rel="modulepreload" href="assets/vendor/three.module.min.js?v=20261203c">
+<link rel="modulepreload" href="assets/js/ocean.js?v=20261203c">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Dang Hoang","url":"https://danghoang2605-ds-ai.github.io/dang-hoang-portfolio-2026/","jobTitle":"Data Science and Mathematics student","affiliation":{"@type":"CollegeOrUniversity","name":"University of Georgia"},"knowsAbout":["Machine learning","Data science","Geospatial analysis","Computer vision"],"sameAs":["https://github.com/danghoang2605-ds-ai","https://www.linkedin.com/in/dang-hoang-048a6637a/"]}
 </script>
@@ -45,6 +45,7 @@ document.documentElement.dataset.theme=t;})();
       <a href="#work" data-i18n="nav.work">Work</a>
       <a href="#experience" data-i18n="nav.experience">Experience</a>
       <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#gallery" data-i18n="nav.gallery">Photos</a>
       <a href="#skills" data-i18n="nav.skills">Skills</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -73,6 +74,7 @@ document.documentElement.dataset.theme=t;})();
     <a href="#work" data-i18n="nav.work">Work</a>
     <a href="#experience" data-i18n="nav.experience">Experience</a>
     <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#gallery" data-i18n="nav.gallery">Photos</a>
     <a href="#skills" data-i18n="nav.skills">Skills</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
@@ -170,6 +172,17 @@ document.documentElement.dataset.theme=t;})();
     </div>
   </div>
 </div>
+</section>
+
+<!-- ===== gallery ===== -->
+<section id="gallery" class="slide" aria-labelledby="galTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec" id="galTitle" data-i18n="gal.title">Logbook</h2>
+      <p class="sec-note" data-i18n="gal.note">Posters, talks, teams, and a few trips.</p>
+    </div>
+    <ul class="gallery" id="gallery-list"></ul>
+  </div>
 </section>
 
 <!-- ===== skills legend ===== -->
@@ -288,6 +301,17 @@ document.documentElement.dataset.theme=t;})();
   <button class="btn sm" type="button" id="prExit" data-i18n="present.exit">Exit</button>
 </div>
 
+<!-- photo viewer -->
+<dialog class="photo-view" id="photoDialog" aria-labelledby="pvCap">
+  <figure class="pv-fig">
+    <img id="pvImg" alt="">
+    <figcaption><span class="pv-pos" id="pvPos"></span><span id="pvCap"></span></figcaption>
+  </figure>
+  <button class="tool sq pv-prev" type="button" id="pvPrev" data-i18n-attr="aria-label:gal.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="tool sq pv-next" type="button" id="pvNext" data-i18n-attr="aria-label:gal.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <button class="tool sq pv-close" type="button" id="pvClose" data-i18n-attr="aria-label:pd.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</dialog>
+
 <!-- project detail -->
 <dialog class="sheet" id="projDialog" aria-labelledby="pdTitle">
   <div class="sheet-in">
@@ -368,14 +392,14 @@ document.documentElement.dataset.theme=t;})();
   </symbol>
 </svg>
 
-<script src="assets/vendor/lenis.min.js?v=20261203b"></script>
-<script src="assets/js/data.js?v=20261203b"></script>
-<script src="assets/js/i18n.js?v=20261203b"></script>
-<script src="assets/js/core.js?v=20261203b"></script>
-<script src="assets/js/app.js?v=20261203b"></script>
-<script src="assets/js/treasure.js?v=20261203b"></script>
-<script src="assets/js/keeper.js?v=20261203b"></script>
-<script src="assets/js/motion.js?v=20261203b"></script>
-<script type="module" src="assets/js/ocean.js?v=20261203b"></script>
+<script src="assets/vendor/lenis.min.js?v=20261203c"></script>
+<script src="assets/js/data.js?v=20261203c"></script>
+<script src="assets/js/i18n.js?v=20261203c"></script>
+<script src="assets/js/core.js?v=20261203c"></script>
+<script src="assets/js/app.js?v=20261203c"></script>
+<script src="assets/js/treasure.js?v=20261203c"></script>
+<script src="assets/js/keeper.js?v=20261203c"></script>
+<script src="assets/js/motion.js?v=20261203c"></script>
+<script type="module" src="assets/js/ocean.js?v=20261203c"></script>
 </body>
 </html>

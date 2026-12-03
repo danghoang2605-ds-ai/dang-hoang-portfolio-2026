@@ -38,9 +38,21 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   ok(await p.locator('.proj').count() === 8, '8 project cards');
   await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } });
   await p.waitForTimeout(500);
-  const broken = await p.evaluate(() => [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => i.src));
+  const broken = await p.evaluate(() => [...document.images].filter(i => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map(i => i.src));
   ok(broken.length === 0, 'no broken images ' + broken.join(','));
   ok(await p.evaluate(() => document.querySelector('.headshot').naturalWidth > 0), 'headshot loads');
+
+  // photo logbook
+  ok(await p.locator('.gal-item').count() === 9, '9 photos in the logbook');
+  await p.evaluate(async () => { for (const b of document.querySelectorAll('.gal-btn img')) { b.loading = 'eager'; } await Promise.all([...document.querySelectorAll('.gal-btn img')].map(i => i.decode().catch(() => {}))); });
+  ok(await p.evaluate(() => [...document.querySelectorAll('.gal-btn img')].every(i => i.naturalWidth > 0)), 'every logbook photo loads');
+  await p.click('.gal-btn[data-i="0"]');
+  ok(await p.evaluate(() => document.getElementById('photoDialog').open), 'clicking a photo opens the viewer');
+  await p.keyboard.press('ArrowLeft');
+  ok((await p.textContent('#pvPos')).startsWith('9 of 9'), 'arrow keys wrap around in the viewer');
+  await p.keyboard.press('Escape');
+  await p.waitForTimeout(200);
+  ok(await p.evaluate(() => !document.getElementById('photoDialog').open && document.activeElement.classList.contains('gal-btn')), 'Escape closes the viewer and returns focus');
 
   // filter
   await p.click('#filters [data-cat="geo"]');
@@ -199,7 +211,8 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   ok((await cs.textContent('#ddTable')).includes('96%'), 'table holds the data');
   await cs.goto(URL + 'case.html?p=nope', { waitUntil: 'networkidle' });
   ok((await cs.textContent('h1')).includes('does not exist'), 'unknown case id shows a friendly message');
-  await cs.goto(URL + 'case.html?p=medparcours', { waitUntil: 'networkidle' });
+  await cs.goto(URL + 'case.html?p=groundwater', { waitUntil: 'networkidle' });
+  ok(await cs.locator('.case-facts dt').count() >= 2, 'role and tools sit in the header facts line');
   ok(/commons\.wikimedia\.org/.test(await cs.getAttribute('.case-img figcaption a', 'href') || ''), 'temporary photos carry their credit and source link');
   ok(ce.length === 0, 'no errors on case pages ' + JSON.stringify(ce));
 
