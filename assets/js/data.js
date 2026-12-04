@@ -105,7 +105,7 @@ window.SITE = {
     },
     {
       id: 'fallentree', featured: true,
-      title: 'Fallen tree inventory after Hurricane Helene', short: 'Fallen Tree Detection',
+      title: 'Fallen tree inventory after Hurricane Helene', short: 'Fallen trees after Helene',
       context: 'AI@UGA × PERSEUS', dates: 'Jan 2026 – Present', img: 'fallentree',
       cats: ['vision', 'geo'],
       summary: 'Instance segmentation over 7,357 drone images that counts 21,205 storm-felled objects across 478.7 ha and estimates their volume. A quarter of the objects hold 56% of the timber.',

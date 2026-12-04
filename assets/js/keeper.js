@@ -144,5 +144,14 @@
   speak(lit.size === TOTAL ? 'keeper.reward' : 'keeper.hello');
   render();
   if (lit.size === TOTAL && window.ChartHero) window.ChartHero.light();
+  // phones: step aside while the contact form is on screen so the button never covers a field
+  const form = document.querySelector('#contact .form');
+  if (form && 'IntersectionObserver' in window) {
+    const mq = window.matchMedia('(max-width: 700px)');
+    let onForm = false;
+    const sync = () => document.body.classList.toggle('keeper-tuck', onForm && mq.matches && panel.hidden);
+    new IntersectionObserver((es) => { onForm = es[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(form);
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+  }
   window.Keeper = { earn, reset() { lit.clear(); save(); render(); document.body.classList.remove('all-lit'); } };
 })();

@@ -2,7 +2,7 @@
    Dusk (light theme) or night (dark theme) over a shader ocean, a lighthouse on a
    headland with a sweeping beam, and five buoys you can light. Scrolling flies the
    camera along a path; everything eases, nothing jumps. */
-import * as THREE from '../vendor/three.module.min.js?v=20261204b';
+import * as THREE from '../vendor/three.module.min.js?v=20261204c';
 
 const canvas = document.getElementById('ocean');
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;

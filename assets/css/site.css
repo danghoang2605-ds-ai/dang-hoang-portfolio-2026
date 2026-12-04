@@ -124,7 +124,10 @@ h3.sub{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:
 [data-theme="dark"] .i-sun{display:none}
 [data-theme="dark"] .i-moon{display:block}
 .menu-btn{display:none!important}
-.mobile-menu{display:flex;flex-direction:column;padding:6px 18px 16px;background:rgba(7,11,18,.94);backdrop-filter:blur(18px)}
+.mobile-menu{display:flex;flex-direction:column;padding:6px 18px 16px;background:rgba(7,11,18,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--line-2);border-radius:0 0 20px 20px;box-shadow:0 24px 40px rgba(0,0,0,.45),0 0 0 100vmax rgba(3,5,9,.55);clip-path:inset(0 0 -100vmax 0)}
+.mobile-menu:not([hidden]){animation:menuIn .32s var(--spring)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.mobile-menu:not([hidden]){animation:none}}
 .mobile-menu[hidden]{display:none}
 .mobile-menu a{font-family:var(--display);font-size:28px;text-decoration:none;padding:10px 2px;border-bottom:1px solid var(--line)}
 .mobile-menu a:last-child{border-bottom:0}
@@ -658,3 +661,8 @@ html.no-webgl #seaBtn{display:none}
   body.presenting .gal-item:first-child .gal-cap{white-space:normal}
   body.presenting .gal-no{margin-right:6px}
 }
+
+/* phones: keeper steps aside while the contact form is on screen */
+.keeper{transition:opacity .35s var(--ease),transform .45s var(--spring)}
+body.keeper-tuck .keeper{opacity:0;transform:translateY(24px);pointer-events:none}
+body.keeper-tuck .keeper>*{pointer-events:none}
