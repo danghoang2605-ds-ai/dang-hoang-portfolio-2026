@@ -140,25 +140,36 @@
   const placeholder = (p) => '<span class="ph-no" aria-hidden="true">' + String(S.projects.findIndex((x) => x.id === p.id) + 1).padStart(2, '0') + '</span><span class="ph-t">' + esc(p.short || p.title) + '<small>' + esc(p.context) + '</small></span>';
   function projCard(p0) {
     const p = C.proj(p0);
+    const kind = p.lead ? 'lead' : (p.featured ? 'featured' : 'minor');
     const media = p.img
       ? '<div class="proj-media"><img src="assets/img/' + esc(p.img) + '.webp" alt="" loading="lazy" decoding="async" width="1400" height="788">' + (p.credit ? '<span class="credit">' + esc(p.credit.text) + '</span>' : '') + '</div>'
-      : '<div class="proj-media ph" aria-hidden="true">' + placeholder(p) + '</div>';
+      : (p.flow ? '<div class="proj-media is-flow">' + C.flow(p, true) + '</div>' : '<div class="proj-media ph" aria-hidden="true">' + placeholder(p) + '</div>');
     const badge = p.award ? '<span class="badge">' + ICON.award + esc(p.award) + '</span>' : '';
     const no = String(S.projects.indexOf(p0) + 1).padStart(2, '0');
-    return '<article class="proj' + (p.featured ? ' featured' : '') + '" data-id="' + esc(p.id) + '">' +
+    const nRes = kind === 'lead' ? 4 : (kind === 'featured' ? 3 : 2);
+    const results = (p.results || []).slice(0, nRes);
+    const facts = kind === 'minor' ? '' :
+      '<dl class="proj-facts"><div><dt>' + esc(t('work.role')) + '</dt><dd>' + esc(p.role) + '</dd></div>' +
+      (p.approach ? '<div><dt>' + esc(t('work.approach')) + '</dt><dd>' + esc(p.approach) + '</dd></div>' : '') + '</dl>';
+    const ext = (p.links || []).filter((l) => /^https?:/.test(l[1]) || /\.pdf$/i.test(l[1]))
+      .map((l) => '<a class="ext-link" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '<span class="sr"> (' + esc(p.short || p.title) + ')</span></a>').join('');
+    return '<article class="proj ' + kind + (p.featured ? ' featured' : '') + '" data-id="' + esc(p.id) + '">' +
       '<button class="proj-open" type="button" aria-haspopup="dialog">' + media +
       '<div class="proj-body">' +
       '<div class="proj-meta"><span class="inset-no">No. ' + no + '</span><span>' + esc(p.context) + '</span>' + (p.dates ? '<span>' + esc(p.dates) + '</span>' : '') + badge + '</div>' +
       '<h3>' + esc(p.title) + '</h3>' +
-      '<p>' + esc(p.summary) + '</p>' +
+      '<p>' + esc(p.summary) + '</p>' + facts +
+      (results.length ? '<ul class="proj-results">' + results.map((r) => '<li><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></li>').join('') + '</ul>' : '') +
       '<div class="tags">' + p.skills.map((s) => '<span class="tag' + (s === activeSkill ? ' hit' : '') + '" data-skill="' + esc(s) + '">' + esc(s) + '</span>').join('') + '</div>' +
       '</div></button>' +
       '<div class="proj-actions"><span class="more" aria-hidden="true">' + esc(t('work.details')) + ' ' + ICON.arrow + '</span>' +
-      '<a class="case-link" href="' + caseHref(p.id) + '">' + esc(t('work.case')) + '</a></div>' +
+      '<span class="proj-links">' + ext + '<a class="case-link" href="' + caseHref(p.id) + '">' + esc(t('work.case')) + '<span class="sr"> (' + esc(p.short || p.title) + ')</span></a></span></div>' +
       '</article>';
   }
   function renderProjects() {
-    grid.innerHTML = S.projects.map(projCard).join('');
+    const more = S.projects.filter((p) => !p.featured);
+    grid.innerHTML = S.projects.filter((p) => p.featured).map(projCard).join('') +
+      '<h3 class="work-sub" id="workMore">' + esc(t('work.more')) + '</h3>' + more.map(projCard).join('');
     $$('.proj-media img', grid).forEach((img) => img.addEventListener('error', () => {
       const p = C.proj(projById[img.closest('.proj').dataset.id]);
       const m = img.parentElement; m.classList.add('ph'); m.innerHTML = placeholder(p);
@@ -184,7 +195,13 @@
   const visibleProjects = () => S.projects.filter((p) => activeCat === 'all' || p.cats.includes(activeCat));
   function applyProjectFilter() {
     const vis = new Set(visibleProjects().map((p) => p.id));
-    $$('.proj', grid).forEach((c) => c.classList.toggle('dim', !vis.has(c.dataset.id)));
+    $$('.proj', grid).forEach((c) => { c.classList.toggle('dim', !vis.has(c.dataset.id)); c.classList.toggle('wide', false); c.classList.toggle('span-all', false); });
+    /* keep rows even: the first "more" card runs wide when the rest pair up, and an odd last card fills its row */
+    const shown = (sel) => $$(sel, grid).filter((c) => !c.classList.contains('dim'));
+    const fe = shown('.proj.featured:not(.lead)'), mo = shown('.proj.minor');
+    if (fe.length % 2) fe[fe.length - 1].classList.add('span-all');
+    if (mo.length % 2) mo[0].classList.add('wide');
+    $('#workMore').hidden = !mo.length || !shown('.proj.featured').length;
     $('#workCount').textContent = t('work.showing', { n: vis.size, t: S.projects.length }) + (activeCat === 'all' ? '' : ' · ' + C.cat(activeCat));
   }
 
@@ -204,12 +221,15 @@
     }).join('');
     const role = S.experience.find((e) => e.project === p.id);
     pdBody.innerHTML =
+      (p.flow && !p.img ? '<figure class="pd-media is-flow">' + C.flow(p) + '</figure>' : '') +
       (p.img ? '<figure class="pd-media"><img src="assets/img/' + esc(p.img) + '.webp" alt="" width="1400" height="788">' + (p.credit ? '<a class="credit" href="' + esc(p.credit.url) + '" target="_blank" rel="noopener">' + esc(p.credit.text) + '</a>' : '') + '</figure>' : '') +
       '<div class="pd">' +
       '<div class="proj-meta"><span>' + esc(p.context) + '</span>' + (p.dates ? '<span>' + esc(p.dates) + '</span>' : '') +
       (p.award ? '<span class="badge">' + ICON.award + esc(p.award) + '</span>' : '') + '</div>' +
       '<h3 id="pdTitle">' + esc(p.title) + '</h3>' +
       '<p class="intro">' + esc(p.body) + '</p>' +
+      '<dl class="proj-facts"><div><dt>' + esc(t('work.role')) + '</dt><dd>' + esc(p.role) + '</dd></div>' +
+      (p.approach ? '<div><dt>' + esc(t('work.approach')) + '</dt><dd>' + esc(p.approach) + '</dd></div>' : '') + '</dl>' +
       '<ul>' + p.points.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
       '<div class="tags" aria-label="' + esc(t('pd.tools')) + '">' + p.skills.map((s) => '<button type="button" class="tag" data-skill="' + esc(s) + '" title="' + esc(t('pd.see', { s })) + '">' + esc(s) + '</button>').join('') + '</div>' +
       '<div class="pd-links"><a class="btn sm primary" href="' + caseHref(p.id) + '">' + esc(t('pd.case')) + '</a>' + links +
@@ -276,11 +296,12 @@
       const org = e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.org) + '</a>' : esc(e.org);
       return '<li class="tl' + (e.end ? '' : ' now') + '" id="role-' + esc(e.id) + '" data-type="' + esc(e.type) + '" tabindex="-1"' +
         (expType === 'all' || expType === e.type ? '' : ' hidden') + '>' +
-        '<div class="tl-top"><div><span class="tl-role">' + esc(e.role) + '</span> <span class="tl-org">· ' + org + '</span></div>' +
-        '<span class="tl-date">' + esc(e.dates) + ' · ' + esc(e.place) + '</span></div>' +
+        '<p class="tl-eye"><span class="type t-' + esc(e.type) + '">' + esc(t(e.type === 'industry' ? 'exp.industry' : 'exp.research')) + '</span>' +
+        '<span class="tl-date">' + esc(e.dates) + ' · ' + esc(e.place) + '</span></p>' +
+        '<div class="tl-top"><span class="tl-org">' + org + '</span><span class="tl-role">' + esc(e.role) + '</span></div>' +
         (e.context ? '<p class="tl-ctx">' + esc(e.context) + '</p>' : '') +
         '<ul>' + e.points.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
-        '<div class="tl-foot"><span class="type">' + esc(t(e.type === 'industry' ? 'exp.industry' : 'exp.research')) + '</span>' +
+        '<div class="tl-foot">' +
         e.skills.map((s) => '<span class="tag' + (s === activeSkill ? ' hit' : '') + '" data-skill="' + esc(s) + '">' + esc(s) + '</span>').join('') +
         (e.project && projById[e.project] ? '<button class="btn sm" type="button" data-open="' + esc(e.project) + '">' + esc(t('exp.project')) + '</button>' : '') +
         '</div></li>';
@@ -334,13 +355,16 @@
   const usesOf = (skill) => ({ projects: S.projects.filter((p) => p.skills.includes(skill)), roles: S.experience.filter((e) => e.skills.includes(skill)) });
   const groupsEl = $('#skillGroups'), resultEl = $('#skillResult');
   function renderSkills() {
-    groupsEl.innerHTML = S.skills.map((g, gi) =>
-      '<div class="skill-group"><h3>' + esc(C.group(g, gi)) + '</h3><div class="skill-list">' +
-      g.items.map((s) => {
-        const u = usesOf(s), n = u.projects.length + u.roles.length;
-        return '<button class="skill' + (n ? '' : ' zero') + '" type="button" aria-pressed="' + (s === activeSkill) + '" data-skill="' + esc(s) + '">' + esc(s) +
-          (n ? ' <span class="c">' + n + '<span class="sr"> ' + esc(t('skills.uses')) + '</span></span>' : '') + '</button>';
-      }).join('') + '</div></div>').join('');
+    const chip = (s, n) => '<button class="skill' + (n ? '' : ' zero') + '" type="button" aria-pressed="' + (s === activeSkill) + '" data-skill="' + esc(s) + '">' + esc(s) +
+      (n ? ' <span class="c">' + n + '<span class="sr"> ' + esc(t('skills.uses')) + '</span></span>' : '') + '</button>';
+    const count = (s) => { const u = usesOf(s); return u.projects.length + u.roles.length; };
+    const rest = [];
+    groupsEl.innerHTML = S.skills.map((g, gi) => {
+      const used = g.items.filter((s) => count(s)).sort((x, y) => count(y) - count(x));
+      g.items.filter((s) => !count(s)).forEach((s) => rest.push(s));
+      return '<div class="skill-group"><h3>' + esc(C.group(g, gi)) + '</h3><div class="skill-list">' + used.map((s) => chip(s, count(s))).join('') + '</div></div>';
+    }).join('') +
+      (rest.length ? '<div class="skill-group also"><h3>' + esc(t('skills.also')) + '</h3><p class="also-note">' + esc(t('skills.alsoNote')) + '</p><div class="skill-list">' + rest.map((s) => chip(s, 0)).join('') + '</div></div>' : '');
     renderSkillResult();
   }
   function renderSkillResult() {
@@ -375,10 +399,11 @@
   });
 
   /* ---------- awards + leadership ---------- */
+  const AW_SHOW = 6;
   function renderAbout() {
     $('#awards').innerHTML = S.awards.map((a0, i) => {
       const a = C.award(a0, i);
-      return '<tr><td class="ll-no">' + (i + 1) + '</td><td class="ll-t">' + esc(a.t) +
+      return '<tr' + (i >= AW_SHOW ? ' class="aw-more" hidden' : '') + '><td class="ll-no">' + (i + 1) + '</td><td class="ll-t">' + esc(a.t) +
         (a.ref ? ' <button type="button" data-open="' + esc(a.ref) + '">' + esc(t('about.seeProject')) + '</button>' : '') + '</td><td class="ll-s">' + esc(a.s) + '</td></tr>';
     }).join('');
     $('#leadership').innerHTML = S.leadership.map((l0, i) => {
@@ -387,6 +412,17 @@
     }).join('');
   }
   $('#awards').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openProject(b.dataset.open, b); });
+  (function () {
+    const b = $('#awMore'); if (!b) return;
+    const label = (open) => { b.textContent = t(open ? 'about.fewer' : 'about.all', { n: S.awards.length }); b.setAttribute('aria-expanded', String(open)); };
+    label(false);
+    b.hidden = S.awards.length <= AW_SHOW;
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      $$('#awards .aw-more').forEach((r) => { r.hidden = !open; });
+      label(open);
+    });
+  })();
 
   /* ---------- contact form ---------- */
   (function () {
@@ -626,7 +662,7 @@
     const ul = $('#gallery-list'); if (!ul) return;
     ul.innerHTML = G.map((g, i) => '<li class="gal-item rv"' + (g.fp ? ' style="--fp:' + esc(g.fp) + '"' : '') + '><button type="button" class="gal-btn" data-i="' + i + '" aria-label="' + esc(t('gal.open', { n: i + 1, total: G.length }) + ': ' + g.cap) + '">' +
       '<img src="' + galSrc(g) + '" alt="' + esc(g.alt) + '" width="' + g.w + '" height="' + g.h + '" loading="lazy" decoding="async"></button>' +
-      '<p class="gal-cap"><span class="gal-no">' + String(i + 1).padStart(2, '0') + '</span>' + esc(g.cap) + '</p></li>').join('');
+      '<p class="gal-cap"><span class="gal-no">' + String(i + 1).padStart(2, '0') + '</span><span>' + (g.tag ? '<span class="gal-tag">' + esc(g.tag) + '</span>' : '') + esc(g.cap) + '</span></p></li>').join('');
   }
   function showPhoto(i) {
     pvAt = (i + G.length) % G.length;

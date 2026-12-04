@@ -73,10 +73,21 @@
   const onLang = () => {};
   const same = (x) => x;
 
+  /* A small process diagram drawn from a project's `flow` field (data.js).
+     Used where no honest screenshot exists, e.g. client work under NDA. */
+  function flow(p, decorative) {
+    if (!p.flow) return '';
+    const label = p.flow.map((r) => r.label + ': ' + r.nodes.map((n) => n[0] + ' (' + n[1] + ')').join(', then ')).join('. ');
+    return '<div class="flow"' + (decorative ? ' aria-hidden="true"' : ' role="img" aria-label="' + esc(label) + '"') + '>' +
+      p.flow.map((r) => '<div class="flow-row"><span class="flow-k">' + esc(r.label) + '</span><ol>' +
+        r.nodes.map((n) => '<li><b>' + esc(n[0]) + '</b><small>' + esc(n[1]) + '</small></li>').join('') + '</ol></div>').join('') +
+      '</div>';
+  }
+
   window.Core = {
     $, $$, esc, store, REDUCE, t, applyStatic, onLang, lang: 'en',
     proj: same, exp: same, num: same, award: same, lead: same,
     cat: (c) => S.categories[c], group: (g) => g.group,
-    toast, copyText, copyEmail, toggleTheme, init
+    toast, copyText, copyEmail, toggleTheme, init, flow
   };
 })();

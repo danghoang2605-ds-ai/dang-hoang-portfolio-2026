@@ -36,6 +36,11 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
 
   // all projects rendered, all images load
   ok(await p.locator('.proj').count() === 8, '8 project cards');
+  ok(await p.locator('.proj.lead').count() === 1 && await p.locator('.proj.featured').count() === 3, 'one lead project and three featured');
+  ok(await p.evaluate(() => [...document.querySelectorAll('.proj.featured .proj-facts dt')].length >= 6), 'featured cards state role and approach');
+  ok(await p.evaluate(() => { const b = document.querySelector('.proj.lead').getBoundingClientRect(), g = document.querySelector('#projGrid').getBoundingClientRect(); return Math.abs(b.width - g.width) < 2; }), 'lead project spans the full row');
+  ok(await p.locator('.nav-cv[href$=".pdf"]').count() === 1, 'resume link sits in the nav');
+  ok((await p.textContent('.creds')).includes('Morehead Honors College'), 'hero states school and degree');
   await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } });
   await p.waitForTimeout(500);
   const broken = await p.evaluate(() => [...document.images].filter(i => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map(i => i.src));
@@ -220,7 +225,8 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   ok((await cs.textContent('h1')).includes('does not exist'), 'unknown case id shows a friendly message');
   await cs.goto(URL + 'case.html?p=groundwater', { waitUntil: 'networkidle' });
   ok(await cs.locator('.case-facts dt').count() >= 2, 'role and tools sit in the header facts line');
-  ok(/commons\.wikimedia\.org/.test(await cs.getAttribute('.case-img figcaption a', 'href') || ''), 'temporary photos carry their credit and source link');
+  ok(await cs.locator('.case-flow .flow[role="img"] li').count() === 6, 'groundwater case page shows its process diagram with a text alternative');
+  ok((await cs.getAttribute('.case-flow .flow', 'aria-label') || '').includes('402,177'), 'diagram label carries the real numbers');
   ok(ce.length === 0, 'no errors on case pages ' + JSON.stringify(ce));
 
   // chart + keeper + buoys

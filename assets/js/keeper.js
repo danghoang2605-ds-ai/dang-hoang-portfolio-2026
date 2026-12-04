@@ -30,6 +30,7 @@
     countEl.textContent = n + '/' + TOTAL;
     badge.textContent = n + '/' + TOTAL;
     btn.classList.toggle('done', n === TOTAL);
+    btn.classList.toggle('started', n > 0);
     row.innerHTML = Array.from({ length: TOTAL }, (_, i) => {
       const on = lit.has(i + 1);
       return '<li class="' + (on ? 'on' : '') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sym-buoy"/></svg><span class="sr">' +

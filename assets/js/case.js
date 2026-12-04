@@ -152,11 +152,13 @@
       '<p class="lead">' + esc(p.summary) + '</p>' +
       '<dl class="case-facts">' +
       (p.role ? '<div><dt>' + esc(t('case.role')) + '</dt><dd>' + esc(p.role) + '</dd></div>' : '') +
+      (p.approach ? '<div class="wide"><dt>' + esc(t('work.approach')) + '</dt><dd>' + esc(p.approach) + '</dd></div>' : '') +
       '<div><dt>' + esc(t('case.tools')) + '</dt><dd>' + p.skills.map(esc).join(', ') + '</dd></div>' +
       (links ? '<div><dt>' + esc(t('case.links')) + '</dt><dd><ul class="case-links">' + links + '</ul></dd></div>' : '') +
       '</dl>' +
       (p.results ? '<dl class="results">' + p.results.map((r) => '<div><dt>' + esc(r[1]) + '</dt><dd>' + esc(r[0]) + '</dd></div>').join('') + '</dl>' : '') +
       '</header>' +
+      (p.flow && !p.img ? '<figure class="case-img case-flow wrap">' + window.Core.flow(p) + '</figure>' : '') +
       (p.img ? '<figure class="case-img wrap"><img src="assets/img/' + esc(p.img) + '.webp" alt="" width="1400" height="788">' + (p.credit ? '<figcaption><a href="' + esc(p.credit.url) + '" target="_blank" rel="noopener">' + esc(p.credit.text) + '</a></figcaption>' : '') + '</figure>' : '') +
       '<div class="wrap case-grid">' +
       '<div class="case-body">' +

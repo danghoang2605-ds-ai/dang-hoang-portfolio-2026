@@ -26,9 +26,9 @@ document.documentElement.dataset.theme=t;})();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=20261204d">
-<link rel="modulepreload" href="assets/vendor/three.module.min.js?v=20261204d">
-<link rel="modulepreload" href="assets/js/ocean.js?v=20261204d">
+<link rel="stylesheet" href="assets/css/site.css?v=20261204e">
+<link rel="modulepreload" href="assets/vendor/three.module.min.js?v=20261204e">
+<link rel="modulepreload" href="assets/js/ocean.js?v=20261204e">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Dang Hoang","url":"https://danghoang2605-ds-ai.github.io/dang-hoang-portfolio-2026/","jobTitle":"Data Science and Computer Science student","affiliation":{"@type":"CollegeOrUniversity","name":"University of Georgia"},"knowsAbout":["Machine learning","Data science","Geospatial analysis","Computer vision"],"sameAs":["https://github.com/danghoang2605-ds-ai","https://www.linkedin.com/in/dang-hoang-048a6637a/"]}
 </script>
@@ -48,11 +48,12 @@ document.documentElement.dataset.theme=t;})();
       <a href="#work" data-i18n="nav.work">Work</a>
       <a href="#experience" data-i18n="nav.experience">Experience</a>
       <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#gallery" data-i18n="nav.gallery">Photos</a>
       <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#gallery" data-i18n="nav.gallery">Photos</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="nav-tools">
+      <a class="nav-cv" href="DangHoang_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i18n="nav.resume">Resume</span></a>
       <button class="tool" id="openPalette" type="button" data-i18n-attr="aria-label:nav.searchAria">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
         <span class="tool-t" data-i18n="nav.search">Search</span>
@@ -77,9 +78,10 @@ document.documentElement.dataset.theme=t;})();
     <a href="#work" data-i18n="nav.work">Work</a>
     <a href="#experience" data-i18n="nav.experience">Experience</a>
     <a href="#about" data-i18n="nav.about">About</a>
-    <a href="#gallery" data-i18n="nav.gallery">Photos</a>
     <a href="#skills" data-i18n="nav.skills">Skills</a>
+    <a href="#gallery" data-i18n="nav.gallery">Photos</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <a class="mm-cv" href="DangHoang_Resume.pdf" target="_blank" rel="noopener"><span data-i18n="nav.resume">Resume</span> <small>PDF</small></a>
   </nav>
 </header>
 
@@ -91,13 +93,18 @@ document.documentElement.dataset.theme=t;})();
     <h1 id="heroName"><span class="hn-first">Dang</span> <span class="hn-last">Hoang</span></h1>
     <p class="hero-note"><span class="hand"><span lang="vi">Hải Đăng</span> <span data-i18n="hero.means">means lighthouse</span></span><svg class="hand-arrow" viewBox="0 0 96 44" aria-hidden="true"><path d="M3 34 C 22 44, 58 40, 84 12"/><path d="M71 10.5 L85 10 L83.5 24"/></svg></p>
     <p class="thesis"><span data-i18n="hero.h1a">I build ML systems for </span><em data-i18n="hero.h1b">storms, water and patients</em><span data-i18n="hero.h1c">.</span></p>
+    <ul class="creds">
+      <li><span class="ck" data-i18n="cred.school">University of Georgia</span><span data-i18n="cred.schoolV">Morehead Honors College</span></li>
+      <li><span class="ck" data-i18n="cred.degree">B.S., Class of 2028</span><span data-i18n="cred.degreeV">Data Science &amp; Computer Science (AI)</span></li>
+      <li><span class="ck" data-i18n="cred.gpa">4.0 GPA</span><span data-i18n="cred.gpaV">Presidential Scholar</span></li>
+    </ul>
     <p class="lead" data-i18n="hero.lead"></p>
     <div class="cta-row">
-      <a class="btn primary" href="#work" data-i18n="hero.cta">See the work</a>
-      <a class="btn" href="DangHoang_Resume.pdf" target="_blank" rel="noopener" data-i18n="hero.resume">Resume (PDF)</a>
-      <button class="btn" type="button" data-copy-email data-i18n="hero.copy">Copy email</button>
+      <a class="btn primary" href="#work"><span data-i18n="hero.cta">View selected work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="DangHoang_Resume.pdf" target="_blank" rel="noopener"><span data-i18n="hero.cv">Resume</span> <small class="btn-k">PDF</small></a>
+      <span class="btn-pair"><a class="btn" href="mailto:danghai.hoang.work@gmail.com" data-i18n="hero.email">Email me</a><button class="btn icon" type="button" data-copy-email data-i18n-attr="aria-label:hero.copy;title:hero.copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></span>
     </div>
-    <p class="cart-foot"><span data-i18n="hero.loc">Athens, Georgia</span> · <a href="https://github.com/danghoang2605-ds-ai" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/dang-hoang-048a6637a/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p class="cart-foot"><span data-i18n="hero.loc">Athens, Georgia</span> · <a href="https://www.linkedin.com/in/dang-hoang-048a6637a/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/danghoang2605-ds-ai" target="_blank" rel="noopener">GitHub</a></p>
   </div>
   <p class="scroll-cue" aria-hidden="true"><span data-i18n="hero.scroll">Scroll to sail</span><i></i></p>
 </section>
@@ -156,7 +163,7 @@ document.documentElement.dataset.theme=t;})();
         <dt data-i18n="edu.school">School</dt><dd data-i18n="edu.schoolV">University of Georgia, Morehead Honors College</dd>
         <dt data-i18n="edu.dates">Dates</dt><dd>Aug 2025 – May 2028</dd>
         <dt data-i18n="edu.gpa">GPA</dt><dd data-i18n="edu.gpaV">4.0, Presidential Scholar</dd>
-        <dt data-i18n="edu.course">Coursework</dt><dd data-i18n="edu.courseV">Software Development, Multivariable Calculus, Regression Analysis, Linear Algebra, Probability</dd>
+        <dt data-i18n="edu.course">Coursework</dt><dd data-i18n="edu.courseV">Software Development, Regression Analysis, Linear Algebra, Probability</dd>
       </dl>
     </div>
     <div class="about-main">
@@ -170,22 +177,12 @@ document.documentElement.dataset.theme=t;})();
         <thead><tr><th scope="col" data-i18n="ll.no">No.</th><th scope="col" data-i18n="ll.name">Award</th><th scope="col" data-i18n="ll.from">Awarded by</th></tr></thead>
         <tbody id="awards"></tbody>
       </table>
+      <button class="btn sm aw-toggle" id="awMore" type="button" aria-controls="awards" aria-expanded="false" hidden></button>
       <h3 class="sub" data-i18n="about.leadership">Leadership</h3>
       <ul class="lead-list" id="leadership"></ul>
     </div>
   </div>
 </div>
-</section>
-
-<!-- ===== gallery ===== -->
-<section id="gallery" class="slide" aria-labelledby="galTitle">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec" id="galTitle" data-i18n="gal.title">Logbook</h2>
-      <p class="sec-note" data-i18n="gal.note">Posters, talks, teams, and a few trips.</p>
-    </div>
-    <ul class="gallery" id="gallery-list"></ul>
-  </div>
 </section>
 
 <!-- ===== skills legend ===== -->
@@ -203,6 +200,17 @@ document.documentElement.dataset.theme=t;})();
 </div>
 </section>
 
+<!-- ===== gallery ===== -->
+<section id="gallery" class="slide" aria-labelledby="galTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec" id="galTitle" data-i18n="gal.title">Logbook</h2>
+      <p class="sec-note" data-i18n="gal.note">Posters, talks, teams, and a few trips.</p>
+    </div>
+    <ul class="gallery" id="gallery-list"></ul>
+  </div>
+</section>
+
 <!-- ===== contact ===== -->
 <section id="contact" class="slide" aria-labelledby="contactTitle">
   <div class="wrap contact-grid">
@@ -213,11 +221,11 @@ document.documentElement.dataset.theme=t;})();
         <a class="email" href="mailto:danghai.hoang.work@gmail.com">danghai.hoang.work@gmail.com</a>
         <button class="btn sm" type="button" data-copy-email data-i18n="contact.copy">Copy</button>
       </div>
-      <p class="cart-foot">
-        <a href="https://www.linkedin.com/in/dang-hoang-048a6637a/" target="_blank" rel="noopener">LinkedIn</a> ·
-        <a href="https://github.com/danghoang2605-ds-ai" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="DangHoang_Resume.pdf" target="_blank" rel="noopener" data-i18n="hero.resume">Resume (PDF)</a>
-      </p>
+      <ul class="reach">
+        <li><a href="https://www.linkedin.com/in/dang-hoang-048a6637a/" target="_blank" rel="noopener"><span class="rk">LinkedIn</span><span class="rv">in/dang-hoang</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="DangHoang_Resume.pdf" target="_blank" rel="noopener"><span class="rk" data-i18n="nav.resume">Resume</span><span class="rv" data-i18n="contact.cvV">One page, PDF</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://github.com/danghoang2605-ds-ai" target="_blank" rel="noopener"><span class="rk">GitHub</span><span class="rv">danghoang2605-ds-ai</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+      </ul>
     </div>
     <form class="form" id="contactForm" novalidate>
       <div class="field">
@@ -395,14 +403,14 @@ document.documentElement.dataset.theme=t;})();
   </symbol>
 </svg>
 
-<script src="assets/vendor/lenis.min.js?v=20261204d"></script>
-<script src="assets/js/data.js?v=20261204d"></script>
-<script src="assets/js/i18n.js?v=20261204d"></script>
-<script src="assets/js/core.js?v=20261204d"></script>
-<script src="assets/js/app.js?v=20261204d"></script>
-<script src="assets/js/treasure.js?v=20261204d"></script>
-<script src="assets/js/keeper.js?v=20261204d"></script>
-<script src="assets/js/motion.js?v=20261204d"></script>
-<script type="module" src="assets/js/ocean.js?v=20261204d"></script>
+<script src="assets/vendor/lenis.min.js?v=20261204e"></script>
+<script src="assets/js/data.js?v=20261204e"></script>
+<script src="assets/js/i18n.js?v=20261204e"></script>
+<script src="assets/js/core.js?v=20261204e"></script>
+<script src="assets/js/app.js?v=20261204e"></script>
+<script src="assets/js/treasure.js?v=20261204e"></script>
+<script src="assets/js/keeper.js?v=20261204e"></script>
+<script src="assets/js/motion.js?v=20261204e"></script>
+<script type="module" src="assets/js/ocean.js?v=20261204e"></script>
 </body>
 </html>

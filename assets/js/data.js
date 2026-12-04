@@ -88,25 +88,7 @@ window.SITE = {
   /* cats: healthcare | vision | llm | geo | data | apps */
   projects: [
     {
-      id: 'medparcours', featured: true,
-      title: 'MedParcours AI', award: '1st Place',
-      context: 'Vietnamese Students HackAIthon', dates: 'Mar – Sep 2026', img: 'medparcours',
-      cats: ['healthcare', 'llm'],
-      summary: "Clinical decision support that rebuilds a patient's treatment history from scattered records in 30 seconds, with dosing and contraindication checks run by fixed rules.",
-      body: 'I wanted the LLM kept away from anything safety-critical. It reads and summarizes; plain rules decide doses.',
-      points: [
-        "Rebuilds a patient's treatment history from fragmented records in 30 seconds.",
-        'A deterministic rule engine runs dosing and contraindication checks, so they never depend on generated text.',
-        'Integrated 8+ APIs, including OCR and speech-to-text, so intake runs from an ID scan and voice notes instead of manual typing.',
-        'Top technical score in the competition: 86.5/100.'
-      ],
-      role: 'Built the decision support system and integrated the intake APIs (OCR, speech-to-text).',
-      results: [['30 s', 'to rebuild a treatment history'], ['86.5/100', 'top technical score'], ['8+', 'APIs integrated (OCR, speech-to-text)']],
-      skills: ['Python', 'JavaScript', 'Transformers'],
-      links: [['GitHub', 'https://github.com/danghoang2605-ds-ai/medparcours-ai']]
-    },
-    {
-      id: 'fallentree', featured: true,
+      id: 'fallentree', featured: true, lead: true,
       title: 'Fallen tree inventory after Hurricane Helene', short: 'Fallen trees after Helene',
       context: 'AI@UGA × PERSEUS', dates: 'Jan 2026 – Present', img: 'fallentree',
       cats: ['vision', 'geo'],
@@ -121,15 +103,39 @@ window.SITE = {
         'First-author manuscript in preparation for Forests (MDPI). Our public web map won Third Prize at GIS Day at UGA 2026.'
       ],
       role: 'Project manager and ML engineer for a 5-person team; first author on the manuscript.',
+      approach: 'YOLOv8-seg and Mask R-CNN segment stems on raw drone photos. Mask skeletons turn each stem into a frustum to estimate its volume.',
       results: [['21,205', 'storm-felled objects counted'], ['14,237 m³', 'estimated timber volume'], ['478.7 ha', 'surveyed from drone imagery'], ['56%', 'of volume in 25% of objects']],
       demo: 'frustum',
       skills: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV', 'Roboflow', 'Google Colab', 'GeoPandas', 'ArcGIS'],
       links: [['PERSEUS', 'https://perseus.uga.edu/']]
     },
     {
-      id: 'clinical',
+      id: 'medparcours', featured: true,
+      title: 'MedParcours AI', award: '1st Place',
+      context: 'Vietnamese Students HackAIthon', dates: 'Mar – Sep 2026', img: 'medparcours',
+      cats: ['healthcare', 'llm'],
+      summary: "Clinical decision support that rebuilds a patient's treatment history from scattered records in 30 seconds, with dosing and contraindication checks run by fixed rules.",
+      body: 'I wanted the LLM kept away from anything safety-critical. It reads and summarizes; plain rules decide doses.',
+      points: [
+        "Rebuilds a patient's treatment history from fragmented records in 30 seconds.",
+        'A deterministic rule engine runs dosing and contraindication checks, so they never depend on generated text.',
+        'Integrated 8+ APIs, including OCR and speech-to-text, so intake runs from an ID scan and voice notes instead of manual typing.',
+        'Top technical score in the competition: 86.5/100.'
+      ],
+      role: 'Built the decision support system and integrated the intake APIs (OCR, speech-to-text).',
+      approach: 'An LLM reads and summarizes the records. A deterministic rule engine, not the model, runs dosing and drug-safety checks.',
+      results: [['30 s', 'to rebuild a treatment history'], ['86.5/100', 'top technical score'], ['8+', 'APIs integrated (OCR, speech-to-text)']],
+      skills: ['Python', 'JavaScript', 'Transformers'],
+      links: [['GitHub', 'https://github.com/danghoang2605-ds-ai/medparcours-ai']]
+    },
+    {
+      id: 'clinical', featured: true,
       title: 'Chest X-ray & medical record AI', short: 'Clinical AI at FPT',
-      context: 'FPT Software, AI Engineer Intern', dates: 'May – Aug 2026', img: 'clinical',
+      context: 'FPT Software, AI Engineer Intern', dates: 'May – Aug 2026',
+      flow: [
+        { label: 'Imaging', nodes: [['Chest X-ray', 'scan in'], ['YOLO + ResNet', 'detection'], ['AWS inference', '~35% lower latency'], ['Flags', 'nodule, pneumonia, effusion']] },
+        { label: 'Records', nodes: [['Scanned records', '12,000+ documents'], ['LangChain RAG', 'extraction'], ['EHR + ICD-10', '94% accuracy']] }
+      ],
       cats: ['healthcare', 'vision', 'llm'],
       summary: 'Chest X-ray pipelines (YOLO, ResNet) at 93% detection accuracy, and RAG extraction across 12,000+ scanned medical records at 94% accuracy.',
       body: 'Internship work on a healthcare AI team. Client details stay private, so this is the high-level version.',
@@ -139,6 +145,7 @@ window.SITE = {
         'LangChain RAG extraction over 12,000+ scanned records at 94% accuracy replaced manual entry for EHR digitization and ICD-10 claims.'
       ],
       role: 'AI engineer intern on the healthcare AI team.',
+      approach: 'YOLO and ResNet detection on chest X-rays, served from AWS, plus LangChain RAG that turns scanned records into EHR fields.',
       results: [['93%', 'detection accuracy'], ['~35%', 'lower per-image latency on AWS'], ['94%', 'extraction accuracy on 12,000+ records']],
       skills: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV', 'LangChain', 'AWS'],
       links: []
@@ -146,8 +153,11 @@ window.SITE = {
     {
       id: 'groundwater',
       title: 'Metals in U.S. groundwater', short: 'Groundwater metals',
-      context: 'The Dutta Lab', dates: 'Jun 2026 – Present', img: 'groundwater',
-      credit: { text: 'Installing a USGS groundwater test well, 1930 · National Archives, public domain', url: 'https://commons.wikimedia.org/wiki/File:Completing_installation_of_ground_water_test_well_No._223_in_drainage_district_No._6._Pea_gravel_is_being_poured_into..._-_NARA_-_298516.jpg' },
+      context: 'The Dutta Lab', dates: 'Jun 2026 – Present',
+      flow: [
+        { label: 'Data', nodes: [['USGS Water Quality Portal', '402,177 raw rows'], ['Cleaning pipeline', '46 parameters'], ['196,525 records', '1,637 sites, 1954 to 2024']] },
+        { label: 'Analysis', nodes: [['Kruskal-Wallis', 'by pH group'], ['Theil-Sen, PCA, K-Means', 'trends and structure'], ['pH is the main control', 'copper ~30x below pH 4.5']] }
+      ],
       cats: ['geo', 'data'],
       summary: '402,177 raw USGS rows cleaned into 196,525 records across 1,637 sites and 70 years. pH turned out to be the main control on copper, nickel, cobalt, and zinc in U.S. subsurface water.',
       body: 'Metal levels in groundwater vary a lot from site to site. Before modeling anything, I wanted to know which single factor explains most of that spread.',
@@ -158,28 +168,10 @@ window.SITE = {
         'Distance to 898 USGS mineral deposits shows a Simpson’s paradox: the overall trend reverses once the data are split by group.'
       ],
       role: 'Undergraduate research assistant: built the cleaning pipeline and ran the analysis.',
+      approach: 'Clean the raw portal export first, then test before modeling: Kruskal-Wallis by pH group, Theil-Sen trends, PCA, and K-Means.',
       results: [['196,525', 'records kept from 402,177 raw rows'], ['1,637', 'monitoring sites, 1954 to 2024'], ['~30x', 'more copper below pH 4.5']],
       skills: ['Python', 'Pandas', 'GeoPandas', 'scikit-learn', 'SQL'],
       links: [['Dutta Lab', 'https://duttalab.franklinresearch.uga.edu/']]
-    },
-    {
-      id: 'orion',
-      title: 'Orion: UGA semantic course map', short: 'Orion',
-      award: 'Honorable Mention',
-      context: 'UGA GenAI Competition v3.0', dates: 'Feb – Apr 2026', img: 'orion',
-      cats: ['llm', 'data', 'apps'],
-      summary: 'Maps all 14,092 UGA courses by topic with sentence-transformers and UMAP, so students can find related courses across departments. Shipped in a 7-day sprint at zero hosting cost.',
-      body: 'The course catalog is searched one page at a time. Orion lays every course out by meaning instead of by department.',
-      points: [
-        'Reverse-engineered the UGA Bulletin API to pull all 14,092 courses.',
-        'Embedded course descriptions with sentence-transformers and projected them with UMAP into a browsable graph (React, Cytoscape).',
-        'A RAG assistant answers course-planning questions in plain English.',
-        'Serverless build, shipped in 7 days, with zero hosting cost.'
-      ],
-      role: 'Reverse-engineered the Bulletin API and built the course map and the RAG assistant.',
-      results: [['14,092', 'courses mapped'], ['7 days', 'from idea to launch'], ['$0', 'hosting cost']],
-      skills: ['Python', 'Transformers', 'JavaScript'],
-      links: [['GitHub', 'https://github.com/ugacogsci/semantic-course-map']]
     },
     {
       id: 'datafest',
@@ -200,6 +192,25 @@ window.SITE = {
       demo: 'datafest',
       skills: ['R', 'RStudio', 'SQL'],
       links: [['Slides (PDF)', 'datafest.pdf']]
+    },
+    {
+      id: 'orion',
+      title: 'Orion: UGA semantic course map', short: 'Orion',
+      award: 'Honorable Mention',
+      context: 'UGA GenAI Competition v3.0', dates: 'Feb – Apr 2026', img: 'orion',
+      cats: ['llm', 'data', 'apps'],
+      summary: 'Maps all 14,092 UGA courses by topic with sentence-transformers and UMAP, so students can find related courses across departments. Shipped in a 7-day sprint at zero hosting cost.',
+      body: 'The course catalog is searched one page at a time. Orion lays every course out by meaning instead of by department.',
+      points: [
+        'Reverse-engineered the UGA Bulletin API to pull all 14,092 courses.',
+        'Embedded course descriptions with sentence-transformers and projected them with UMAP into a browsable graph (React, Cytoscape).',
+        'A RAG assistant answers course-planning questions in plain English.',
+        'Serverless build, shipped in 7 days, with zero hosting cost.'
+      ],
+      role: 'Reverse-engineered the Bulletin API and built the course map and the RAG assistant.',
+      results: [['14,092', 'courses mapped'], ['7 days', 'from idea to launch'], ['$0', 'hosting cost']],
+      skills: ['Python', 'Transformers', 'JavaScript'],
+      links: [['GitHub', 'https://github.com/ugacogsci/semantic-course-map']]
     },
     {
       id: 'budgetmate',
@@ -261,15 +272,15 @@ window.SITE = {
   ],
 
   gallery: [
-    { src: 'datafest', w: 1100, h: 822, alt: 'Dang and two teammates presenting a bar chart to a room of judges at the Innovation District', cap: 'ASA DataFest 2026. Presenting the repeat-diagnosis finding that won Best Visualization.' },
-    { src: 'helene', w: 1100, h: 677, alt: 'Dang standing beside a research poster about fallen wood after Hurricane Helene', cap: 'Fallen wood after Hurricane Helene, our PERSEUS poster at UGA GIS Day.' },
-    { src: 'reals', w: 1100, h: 825, alt: 'Dang giving a thumbs up next to a math poster titled The Construction of the Real Numbers', cap: 'The Construction of the Real Numbers, my Directed Reading Program poster.' },
-    { src: 'aiuga', w: 538, h: 380, fp: '50% 30%', alt: 'Six students in suits in front of a brick building', cap: 'AI at UGA executive board, 2026.' },
-    { src: 'alps', w: 960, h: 1280, fp: '50% 72%', alt: 'A large student group holding a Connect Abroad banner in front of snowy mountains', cap: 'Connect Abroad Germany.' },
-    { src: 'vtc', w: 1100, h: 733, alt: 'Dang being interviewed by a VTC reporter in front of a Năm Ngàn Dặm poster', cap: 'Talking to VTC at Năm Ngàn Dặm On Stage, September 2024.' },
-    { src: 'ambassadors', w: 542, h: 297, alt: 'Franklin College student ambassadors posing behind giant red Welcome Dawgs letters', cap: 'Franklin College student ambassadors, first week of classes.' },
-    { src: 'snow', w: 1100, h: 770, alt: 'Dang in a winter coat making peace signs on a snowy campus lawn', cap: 'Snow day on campus. Shot on film.' },
-    { src: 'castle', w: 1100, h: 770, alt: 'Neuschwanstein Castle on a forested cliff', cap: 'Neuschwanstein. Shot on film.' }
+    { src: 'datafest', tag: 'Talk', w: 1100, h: 822, alt: 'Dang and two teammates presenting a bar chart to a room of judges at the Innovation District', cap: 'ASA DataFest 2026. Presenting the repeat-diagnosis finding that won Best Visualization.' },
+    { src: 'helene', tag: 'Poster', w: 1100, h: 677, alt: 'Dang standing beside a research poster about fallen wood after Hurricane Helene', cap: 'Fallen wood after Hurricane Helene, our PERSEUS poster at UGA GIS Day.' },
+    { src: 'reals', tag: 'Poster', w: 1100, h: 825, alt: 'Dang giving a thumbs up next to a math poster titled The Construction of the Real Numbers', cap: 'The Construction of the Real Numbers, my Directed Reading Program poster.' },
+    { src: 'aiuga', tag: 'Team', w: 538, h: 380, fp: '50% 30%', alt: 'Six students in suits in front of a brick building', cap: 'AI at UGA executive board, 2026.' },
+    { src: 'alps', tag: 'Travel', w: 960, h: 1280, fp: '50% 72%', alt: 'A large student group holding a Connect Abroad banner in front of snowy mountains', cap: 'Connect Abroad Germany.' },
+    { src: 'vtc', tag: 'Press', w: 1100, h: 733, alt: 'Dang being interviewed by a VTC reporter in front of a Năm Ngàn Dặm poster', cap: 'Talking to VTC at Năm Ngàn Dặm On Stage, September 2024.' },
+    { src: 'ambassadors', tag: 'Team', w: 542, h: 297, alt: 'Franklin College student ambassadors posing behind giant red Welcome Dawgs letters', cap: 'Franklin College student ambassadors, first week of classes.' },
+    { src: 'snow', tag: 'Campus', w: 1100, h: 770, alt: 'Dang in a winter coat making peace signs on a snowy campus lawn', cap: 'Snow day on campus. Shot on film.' },
+    { src: 'castle', tag: 'Travel', w: 1100, h: 770, alt: 'Neuschwanstein Castle on a forested cliff', cap: 'Neuschwanstein. Shot on film.' }
   ],
 
   awards: [
