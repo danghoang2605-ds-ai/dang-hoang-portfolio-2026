@@ -45,7 +45,7 @@ ul,ol{list-style:none}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
 @media(max-width:700px){.wrap{padding:0 18px}}
 section{padding:140px 0;position:relative;scroll-margin-top:64px}
-@media(max-width:700px){section{padding:96px 0}}
+@media(max-width:700px){section{padding:64px 0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-60px;z-index:400;background:var(--lamp);color:var(--lamp-ink);padding:10px 16px;border-radius:999px;font-weight:600}
 .skip:focus{top:12px}
@@ -639,3 +639,22 @@ html.no-webgl #seaBtn{display:none}
 .photo-view[open] .pv-fig{animation:materialize .45s var(--spring)}
 @media(max-width:640px){.photo-view{padding:60px 12px 84px}.pv-prev,.pv-next{top:auto;bottom:18px;translate:none}.pv-prev{left:calc(50% - 56px)}.pv-next{right:calc(50% - 56px)}.pv-fig img{max-height:calc(100dvh - 220px)}}
 @media(prefers-reduced-motion:reduce){.gal-btn img{transition:none}.photo-view[open] .pv-fig{animation:none}}
+
+/* dusk: shade the text column so copy reads against the bright horizon */
+[data-theme="light"] .sea-veil{background:linear-gradient(90deg,rgba(26,16,30,.62) 0,rgba(26,16,30,.42) 38%,rgba(26,16,30,0) 62%),linear-gradient(180deg,transparent 0,transparent 35%,var(--veil) 100%);opacity:1}
+[data-theme="light"] .hero .hero-note{color:#ffd88a;text-shadow:0 1px 10px rgba(30,14,24,.7)}
+[data-theme="light"] .hero .lead,[data-theme="light"] .hero .thesis{text-shadow:0 1px 18px rgba(30,14,24,.75)}
+@media(max-width:700px){[data-theme="light"] .sea-veil{background:linear-gradient(180deg,rgba(26,16,30,.35) 0,rgba(26,16,30,.15) 40%,rgba(26,16,30,.55) 70%,var(--veil) 100%)}}
+
+/* presenting: the logbook fits one screen (2x2 lead photo + 8 small = 6x2 cells) */
+@media(min-width:901px){
+  body.presenting #gallery .sec-head{margin-bottom:28px}
+  body.presenting .gallery{grid-template-columns:repeat(6,1fr);gap:12px}
+  body.presenting .gal-item{padding:6px 6px 0;border-radius:14px;min-width:0}
+  body.presenting .gal-item:first-child{grid-column:span 2;grid-row:span 2}
+  body.presenting .gal-item:first-child .gal-btn{flex:1;aspect-ratio:auto}
+  body.presenting .gal-btn{border-radius:9px}
+  body.presenting .gal-cap{font-size:12px;padding:7px 2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  body.presenting .gal-item:first-child .gal-cap{white-space:normal}
+  body.presenting .gal-no{margin-right:6px}
+}
