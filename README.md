@@ -2,7 +2,7 @@
 
 **Live site:** https://danghoang2605-ds-ai.github.io/dang-hoang-portfolio-2026/
 
-Personal portfolio for Dang Hoang, Data Science & Mathematics at the University of Georgia. Plain HTML, CSS, and JavaScript on GitHub Pages. No build step.
+Personal portfolio for Dang Hoang, Data Science & Computer Science (AI) at the University of Georgia. Plain HTML, CSS, and JavaScript on GitHub Pages. No build step.
 
 ## What's on the page
 

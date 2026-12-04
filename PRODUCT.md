@@ -1,7 +1,7 @@
 # Dang Hoang portfolio
 
 ## What it is
-Personal portfolio of Dang Hoang (Hải Đăng), a sophomore in Data Science & Mathematics at UGA's Morehead Honors College, originally from Vietnam. ML work in healthcare (chest X-ray, clinical records, MedParcours), geospatial research (Hurricane Helene fallen-tree inventory from drone imagery, private-well groundwater metals), and student tools (Orion course map, BudgetMate).
+Personal portfolio of Dang Hoang (Hải Đăng), a sophomore in Data Science & Computer Science (AI) at UGA's Morehead Honors College, originally from Vietnam. ML work in healthcare (chest X-ray, clinical records, MedParcours), geospatial research (Hurricane Helene fallen-tree inventory from drone imagery, metals in U.S. groundwater), and student tools (Orion course map, BudgetMate).
 
 ## Audience and scene
 - UGA Foundation Fellowship committee: Dang presents the site live, on a projector or laptop, and reviewers revisit it alone afterward.

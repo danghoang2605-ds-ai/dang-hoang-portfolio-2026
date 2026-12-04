@@ -88,7 +88,7 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   ok((await p.textContent('#skillResult')).includes('YOLOv8'), 'skill result lists YOLOv8');
   const hits = await p.locator('.proj .tag.hit').count();
   ok(hits === 3, 'YOLOv8 highlighted on 3 project cards (got ' + hits + ')');
-  ok(await p.locator('.tl .tag.hit').count() === 2, 'YOLOv8 highlighted on 2 roles');
+  ok(await p.locator('.tl .tag.hit').count() === 3, 'YOLOv8 highlighted on 3 roles');
   // toggle off
   await p.click('.skill[data-skill="YOLOv8"]');
   ok(await p.locator('.tag.hit').count() === 0, 'clicking the skill again clears it');

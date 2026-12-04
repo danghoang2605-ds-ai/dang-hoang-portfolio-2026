@@ -31,10 +31,11 @@ window.SITE = {
       url: 'https://perseus.uga.edu/',
       start: '2026-01', end: null, dates: 'Jan 2026 – Present',
       points: [
-        'Lead a 5-person team building a drone pipeline (YOLOv8, Mask R-CNN) that turns a single flight into a per-hectare debris heatmap, so recovery crews see the damage without weeks of hazardous ground surveys.',
-        'Inventoried 21,205 storm-felled objects (14,237 m³) across 478.7 ha after Hurricane Helene. The pipeline can rerun on future storms to prioritize timber salvage and flag downed fuel that raises wildfire risk. First author on a manuscript for Forests (MDPI).'
+        'Lead a 5-person team building a drone pipeline (YOLOv8-seg, Mask R-CNN) on a 15,809-instance dataset we annotated ourselves. It inventoried 21,205 storm-felled objects (14,237 m³) across 478.7 ha after Hurricane Helene.',
+        'Rebuilt the evaluation in pycocotools and found 4 protocol artifacts that made one model look 3.3x better than it was (0.92x once fixed). First author on a manuscript in preparation for Forests (MDPI); our public web map won Third Prize at GIS Day at UGA 2026.',
+        'Developing camera calibration for a 15-camera campus traffic study (225 hours of 4K video, 76,652 vehicle turns), starting with a plumb-line lens-distortion estimator validated on 10 synthetic tests.'
       ],
-      skills: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV', 'Roboflow', 'Google Colab', 'GeoPandas'],
+      skills: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV', 'Roboflow', 'Google Colab', 'GeoPandas', 'ArcGIS'],
       project: 'fallentree'
     },
     {
@@ -43,10 +44,10 @@ window.SITE = {
       url: 'https://duttalab.franklinresearch.uga.edu/',
       start: '2026-06', end: null, dates: 'Jun 2026 – Present',
       points: [
-        'Built a nationwide groundwater dataset of 196,525 USGS records across 1,637 sites, cleaned from more than 400,000, to flag where the 43M Americans on unregulated private wells may face elevated copper, nickel, cobalt, and zinc.',
-        'Modeling metal levels from distance to mines, land cover, soil texture, and population with gradient boosting against linear regression and SHAP. Case studies cover Montana smelting and Pennsylvania acid mine drainage.'
+        'Built a pipeline that cleaned 402,177 raw USGS Water Quality Portal rows into 196,525 records (46 parameters, 1,637 sites, 1954 to 2024) to study copper, nickel, cobalt, and zinc in U.S. subsurface water.',
+        'Identified pH as the main control (Kruskal-Wallis; copper about 30x higher below pH 4.5) using Theil-Sen trends, PCA, and K-Means, and found a Simpson’s paradox in distance to 898 USGS mineral deposits.'
       ],
-      skills: ['Python', 'Pandas', 'GeoPandas', 'scikit-learn', 'SHAP', 'SQL', 'JupyterLab'],
+      skills: ['Python', 'Pandas', 'GeoPandas', 'scikit-learn', 'SQL', 'JupyterLab'],
       project: 'groundwater'
     },
     {
@@ -63,12 +64,13 @@ window.SITE = {
     },
     {
       id: 'drive', type: 'research',
-      role: 'Autonomous Vehicle Researcher', org: 'DRIVE, Vertically Integrated Projects', place: 'Athens, GA',
-      start: '2026-05', end: null, dates: 'May 2026 – Present',
+      role: 'Undergraduate Researcher, Pedestrian Safety', org: 'VIPR DRIVE, University of Georgia', place: 'Athens, GA',
+      start: '2026-08', end: null, dates: 'Aug 2026 – Present',
       points: [
-        'Faculty-led team building LiDAR and camera perception pipelines for onboard and roadside sensing.'
+        'Built a roadside pedestrian-safety prototype on real 4K intersection footage after two of three teammates left: YOLO tracking, geofenced crosswalks, and debounced alerts for people crossing against the signal.',
+        'Raised traffic-signal state accuracy from as low as 4/9 to 9/9 across 6 signal heads, and built a Python/Pandas scorecard for latency (median, p95), FPS, ID switches, and alert delivery.'
       ],
-      skills: ['Python', 'PyTorch', 'OpenCV']
+      skills: ['Python', 'YOLOv8', 'OpenCV', 'Pandas']
     },
     {
       id: 'isofh', type: 'industry',
@@ -96,10 +98,10 @@ window.SITE = {
         "Rebuilds a patient's treatment history from fragmented records in 30 seconds.",
         'A deterministic rule engine runs dosing and contraindication checks, so they never depend on generated text.',
         'Integrated 8+ APIs, including OCR and speech-to-text, so intake runs from an ID scan and voice notes instead of manual typing.',
-        'Top proposal score in the competition: 86.5/100.'
+        'Top technical score in the competition: 86.5/100.'
       ],
       role: 'Built the decision support system and integrated the intake APIs (OCR, speech-to-text).',
-      results: [['30 s', 'to rebuild a treatment history'], ['86.5/100', 'top proposal score'], ['8+', 'APIs integrated (OCR, speech-to-text)']],
+      results: [['30 s', 'to rebuild a treatment history'], ['86.5/100', 'top technical score'], ['8+', 'APIs integrated (OCR, speech-to-text)']],
       skills: ['Python', 'JavaScript', 'Transformers'],
       links: [['GitHub', 'https://github.com/danghoang2605-ds-ai/medparcours-ai']]
     },
@@ -112,15 +114,16 @@ window.SITE = {
       body: 'One drone flight becomes a per-hectare debris map. Recovery crews get a damage picture without weeks of ground surveys, and the same pipeline can run again after the next storm.',
       points: [
         'YOLOv8 and Mask R-CNN segmentation pipelines over 7,357 post-hurricane drone images.',
-        'Roboflow polygon annotation plus cross-photo matching on raw, ungeoreferenced imagery to avoid counting the same tree twice.',
+        'Trained on a 15,809-instance dataset we annotated in Roboflow, with cross-photo matching on raw, ungeoreferenced imagery to avoid counting the same tree twice.',
         'Geometric post-processing (mask skeletons with orthogonal width profiles) estimates each stem as a frustum to get volume: 14,237 m³ in total.',
         'A geometric classifier separates merchantable stems from debris. 25% of objects hold 56% of the volume, which tells salvage crews where to start.',
-        'Written up as a first-author manuscript for Forests (MDPI).'
+        'Rebuilt the evaluation in pycocotools and found 4 protocol artifacts that made one model look 3.3x better than it was. Fixed, the gap was 0.92x.',
+        'First-author manuscript in preparation for Forests (MDPI). Our public web map won Third Prize at GIS Day at UGA 2026.'
       ],
       role: 'Project manager and ML engineer for a 5-person team; first author on the manuscript.',
       results: [['21,205', 'storm-felled objects counted'], ['14,237 m³', 'estimated timber volume'], ['478.7 ha', 'surveyed from drone imagery'], ['56%', 'of volume in 25% of objects']],
       demo: 'frustum',
-      skills: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV', 'Roboflow', 'Google Colab', 'GeoPandas'],
+      skills: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV', 'Roboflow', 'Google Colab', 'GeoPandas', 'ArcGIS'],
       links: [['PERSEUS', 'https://perseus.uga.edu/']]
     },
     {
@@ -142,21 +145,21 @@ window.SITE = {
     },
     {
       id: 'groundwater',
-      title: 'Metals in private-well groundwater', short: 'Groundwater metals',
+      title: 'Metals in U.S. groundwater', short: 'Groundwater metals',
       context: 'The Dutta Lab', dates: 'Jun 2026 – Present', img: 'groundwater',
       credit: { text: 'Installing a USGS groundwater test well, 1930 · National Archives, public domain', url: 'https://commons.wikimedia.org/wiki/File:Completing_installation_of_ground_water_test_well_No._223_in_drainage_district_No._6._Pea_gravel_is_being_poured_into..._-_NARA_-_298516.jpg' },
       cats: ['geo', 'data'],
-      summary: '196,525 USGS records across 1,637 sites, cleaned from 400,000+, to find where the 43M Americans on unregulated private wells may face elevated copper, nickel, cobalt, and zinc.',
-      body: 'Private wells are not covered by federal drinking-water rules, so nobody tests most of them. This project asks where testing should start.',
+      summary: '402,177 raw USGS rows cleaned into 196,525 records across 1,637 sites and 70 years. pH turned out to be the main control on copper, nickel, cobalt, and zinc in U.S. subsurface water.',
+      body: 'Metal levels in groundwater vary a lot from site to site. Before modeling anything, I wanted to know which single factor explains most of that spread.',
       points: [
-        'Assembled and cleaned a nationwide USGS dataset: 196,525 records at 1,637 sites.',
-        'Features include distance to mines, land use and land cover, soil texture, and population.',
-        'Comparing gradient boosting with linear regression, and using SHAP to explain which features drive each prediction.',
-        'Case studies: Montana smelting and Pennsylvania acid mine drainage.'
+        'Cleaned 402,177 raw USGS Water Quality Portal rows into 196,525 records: 46 parameters, 1,637 sites, 1954 to 2024.',
+        'Kruskal-Wallis tests point to pH as the main control. Copper runs about 30x higher below pH 4.5.',
+        'Theil-Sen trends, PCA, and K-Means clustering describe how the metals move together over time and space.',
+        'Distance to 898 USGS mineral deposits shows a Simpson’s paradox: the overall trend reverses once the data are split by group.'
       ],
-      role: 'Undergraduate research assistant: built the dataset and the models.',
-      results: [['196,525', 'USGS records after cleaning'], ['1,637', 'monitoring sites'], ['43M', 'Americans rely on private wells']],
-      skills: ['Python', 'Pandas', 'GeoPandas', 'scikit-learn', 'SHAP', 'SQL'],
+      role: 'Undergraduate research assistant: built the cleaning pipeline and ran the analysis.',
+      results: [['196,525', 'records kept from 402,177 raw rows'], ['1,637', 'monitoring sites, 1954 to 2024'], ['~30x', 'more copper below pH 4.5']],
+      skills: ['Python', 'Pandas', 'GeoPandas', 'scikit-learn', 'SQL'],
       links: [['Dutta Lab', 'https://duttalab.franklinresearch.uga.edu/']]
     },
     {
@@ -244,7 +247,7 @@ window.SITE = {
   /* Numbers that link back to the work they came from */
   numbers: [
     { n: '21,205', label: 'storm-felled objects inventoried from drone imagery', ref: 'fallentree' },
-    { n: '196,525', label: 'USGS groundwater records cleaned for metal modeling', ref: 'groundwater' },
+    { n: '196,525', label: 'USGS groundwater records cleaned from 402,177 raw rows', ref: 'groundwater' },
     { n: '7.6M', label: 'patient encounters analyzed in 48 hours at DataFest', ref: 'datafest' },
     { n: '15 → 3 min', label: 'physician report time with LLM-drafted notes at iSOFH', ref: 'exp:isofh' },
     { n: '93%', label: 'chest X-ray detection accuracy after moving inference to AWS', ref: 'clinical' },
@@ -254,7 +257,7 @@ window.SITE = {
   skills: [
     { group: 'Languages & databases', items: ['Python', 'SQL', 'R', 'Java', 'C/C++', 'Rust', 'JavaScript', 'HTML/CSS', 'MySQL', 'LaTeX'] },
     { group: 'ML & data', items: ['PyTorch', 'TensorFlow', 'Transformers', 'LangChain', 'scikit-learn', 'OpenCV', 'YOLOv8', 'SHAP', 'Pandas', 'GeoPandas'] },
-    { group: 'Tools & platforms', items: ['AWS', 'Docker', 'GitHub', 'Power BI', 'JupyterLab', 'Google Colab', 'RStudio', 'Roboflow', 'VS Code'] }
+    { group: 'Tools & platforms', items: ['AWS', 'Docker', 'GitHub', 'Power BI', 'JupyterLab', 'Google Colab', 'RStudio', 'Roboflow', 'ArcGIS', 'VS Code'] }
   ],
 
   gallery: [
@@ -272,6 +275,7 @@ window.SITE = {
   awards: [
     { t: 'First Place, Vietnamese Students HackAIthon', s: 'MedParcours AI, 2026', ref: 'medparcours' },
     { t: 'Best Visualization, ASA DataFest 2026', s: 'Out of 24 teams, UGA Department of Statistics', ref: 'datafest' },
+    { t: 'Third Prize, GIS Day at UGA 2026', s: 'Public web map of the Helene inventory', ref: 'fallentree' },
     { t: 'Honorable Mention, UGA GenAI Competition v3.0', s: 'Orion semantic course map', ref: 'orion' },
     { t: 'Gold Medal, INOVA 2024', s: '48th International Invention Show, SmartSight', ref: 'smartsight' },
     { t: 'Classic City Scholarship', s: '$80,000, The University of Georgia' },
