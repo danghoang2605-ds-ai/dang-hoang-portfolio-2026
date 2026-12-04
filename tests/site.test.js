@@ -42,6 +42,13 @@ const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!
   ok(broken.length === 0, 'no broken images ' + broken.join(','));
   ok(await p.evaluate(() => document.querySelector('.headshot').naturalWidth > 0), 'headshot loads');
 
+  // number cards: the value and label never run into the corner arrow
+  ok(await p.evaluate(() => [...document.querySelectorAll('.num-btn')].every(b => {
+    const g = b.querySelector('.go').getBoundingClientRect();
+    return ['.n', '.l'].every(sel => { const r = document.createRange(); r.selectNodeContents(b.querySelector(sel)); return [...r.getClientRects()].every(c => c.right <= g.left || c.left >= g.right || c.bottom <= g.top || c.top >= g.bottom); });
+  })), 'number cards: text clears the arrow');
+  ok((await (await ctx.request.get(URL + 'assets/img/og-cover.jpg')).status()) === 200, 'share image exists');
+
   // photo logbook
   ok(await p.locator('.gal-item').count() === 9, '9 photos in the logbook');
   await p.evaluate(async () => { for (const b of document.querySelectorAll('.gal-btn img')) { b.loading = 'eager'; } await Promise.all([...document.querySelectorAll('.gal-btn img')].map(i => i.decode().catch(() => {}))); });

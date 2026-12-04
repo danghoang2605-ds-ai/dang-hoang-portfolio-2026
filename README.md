@@ -20,6 +20,7 @@ A real-time 3D sea (WebGL, Three.js) sits behind the whole site: a lighthouse on
 - Project, role and award content: `assets/js/data.js`. Interface text (headings, buttons, the keeper's lines, the letter): `assets/js/i18n.js`.
 - Skill names in a project's `skills` list must match the names in `skills` for the explorer to link them.
 - Project images go in `assets/img/<img>.webp`; a project with no image gets a lamp-lit plate cover. Groundwater uses a public-domain archive photo; its source is in `assets/img/CREDITS.md`, and the `credit` field in `data.js` prints the credit line. Delete the `credit` field when you swap in your own photo.
+- Full-size source images live in `originals/`; the site never loads them.
 - Logbook photos go in `assets/img/gallery/<src>.webp` and are listed in `gallery` in `data.js` with their size, alt text and caption. `fp` sets the crop focus (CSS `object-position`) for photos that don't fit 4:3.
 
 **Contact form setup (one time):** send yourself a test message from the live site. FormSubmit emails an activation link to danghai.hoang.work@gmail.com; click it, and every later message arrives in your inbox.
